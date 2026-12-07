@@ -1,0 +1,11 @@
+{
+  "name": "FelicidadeparaTodos2027",
+  "description": "Imported from GitHub: minhafelicidadebr/yale-minhafelicidade-julho",
+  "permissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

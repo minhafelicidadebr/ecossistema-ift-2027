@@ -1,0 +1,1137 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // PILLAR 1: GLOBAL DEFAULT-DENY SAFETY NET
+    // =========================================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // PHASE 3: HARDENED GLOBAL PRIMITIVES
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'auditoriadeprompt@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedNumber(val, minVal, maxVal) {
+      return (val is int || val is float) && val >= minVal && val <= maxVal;
+    }
+
+    function isValidStringList(val, maxSize) {
+      return val is list &&
+        val.size() <= maxSize &&
+        (val.size() == 0 || (val[0] is string && val[0].size() <= 128));
+    }
+
+    // Atomicity Guarantee (Pillar 7): supports both atomic WriteBatch onboarding
+    // and subsequent standalone writes under /users/{userId}/*.
+    function userProfileExistsAfter(userId) {
+      return existsAfter(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // =========================================================================
+    // VALIDATION BLUEPRINTS (PHASE 4 — ANTI-UPDATE-GAP HELPERS)
+    // =========================================================================
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'totalPoints', 'streakDays', 'activeApp', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'photoUrl', 'role', 'totalPoints', 'streakDays', 'activeApp', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        isBoundedString(data.displayName, 1, 120) &&
+        (!('photoUrl' in data) || isBoundedString(data.photoUrl, 0, 500)) &&
+        data.role in ['student', 'teacher', 'gestor_educacional', 'hr_manager', 'admin'] &&
+        isBoundedNumber(data.totalPoints, 0, 1000000) &&
+        isBoundedNumber(data.streakDays, 0, 10000) &&
+        data.activeApp in ['formacao_7_eixos', 'bem_estar_jovens', 'nr1_corporativo'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'lgpdConsentAt', 'updatedAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        isBoundedString(data.email, 3, 180) &&
+        (!('lgpdConsentAt' in data) || isBoundedString(data.lgpdConsentAt, 0, 40)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAccessibilityPrefs(data, userId) {
+      return data.keys().hasAll(['uid', 'textScale', 'wideSpacing', 'highContrast', 'reducedMotion', 'focusReading', 'speechRate', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'textScale', 'wideSpacing', 'highContrast', 'reducedMotion', 'focusReading', 'speechRate', 'updatedAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        data.textScale in [100, 112, 125] &&
+        data.wideSpacing is bool &&
+        data.highContrast is bool &&
+        data.reducedMotion is bool &&
+        data.focusReading is bool &&
+        data.speechRate in [0.9, 1, 1.2] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPermaAssessment(data, userId) {
+      return data.keys().hasAll(['uid', 'axisId', 'pScore', 'eScore', 'rScore', 'mScore', 'aScore', 'vScore', 'overallScore', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'axisId', 'pScore', 'eScore', 'rScore', 'mScore', 'aScore', 'vScore', 'overallScore', 'topFocusPillar', 'createdAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        isBoundedString(data.axisId, 1, 40) &&
+        isBoundedNumber(data.pScore, 0, 100) &&
+        isBoundedNumber(data.eScore, 0, 100) &&
+        isBoundedNumber(data.rScore, 0, 100) &&
+        isBoundedNumber(data.mScore, 0, 100) &&
+        isBoundedNumber(data.aScore, 0, 100) &&
+        isBoundedNumber(data.vScore, 0, 100) &&
+        isBoundedNumber(data.overallScore, 0, 100) &&
+        (!('topFocusPillar' in data) || isBoundedString(data.topFocusPillar, 0, 80)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAxisProgress(data, userId) {
+      return data.keys().hasAll(['uid', 'axisNumber', 'completedActivities', 'earnedBadges', 'totalPoints', 'streakDays', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'axisNumber', 'completedActivities', 'earnedBadges', 'totalPoints', 'streakDays', 'lastModuleIdx', 'updatedAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        isBoundedNumber(data.axisNumber, 1, 7) &&
+        isValidStringList(data.completedActivities, 80) &&
+        isValidStringList(data.earnedBadges, 40) &&
+        isBoundedNumber(data.totalPoints, 0, 100000) &&
+        isBoundedNumber(data.streakDays, 0, 10000) &&
+        (!('lastModuleIdx' in data) || isBoundedNumber(data.lastModuleIdx, 0, 10)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLabProgress(data, userId) {
+      return data.keys().hasAll(['uid', 'xp', 'streak', 'lastActiveDate', 'totalAwards', 'byTool', 'dailyXp', 'claimedKeys', 'dailyToolCounts', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'xp', 'streak', 'lastActiveDate', 'totalAwards', 'byTool', 'dailyXp', 'claimedKeys', 'dailyToolCounts', 'updatedAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        isBoundedNumber(data.xp, 0, 1000000) &&
+        isBoundedNumber(data.streak, 0, 10000) &&
+        isBoundedString(data.lastActiveDate, 0, 20) &&
+        isBoundedNumber(data.totalAwards, 0, 100000) &&
+        data.byTool is map && data.byTool.size() <= 30 &&
+        data.dailyXp is map && data.dailyXp.size() <= 120 &&
+        data.claimedKeys is map && data.claimedKeys.size() <= 400 &&
+        data.dailyToolCounts is map && data.dailyToolCounts.size() <= 200 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidYouthActivity(data, userId) {
+      return data.keys().hasAll(['uid', 'moduleId', 'activityType', 'xpEarned', 'completed', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'moduleId', 'activityType', 'activityId', 'score', 'xpEarned', 'completed', 'createdAt', 'updatedAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        isBoundedString(data.moduleId, 1, 64) &&
+        isBoundedString(data.activityType, 1, 40) &&
+        (!('activityId' in data) || isBoundedString(data.activityId, 0, 80)) &&
+        (!('score' in data) || isBoundedNumber(data.score, 0, 1000)) &&
+        isBoundedNumber(data.xpEarned, 0, 500) &&
+        data.completed is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidHabitJournal(data, userId) {
+      return data.keys().hasAll(['uid', 'toolType', 'title', 'content', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'toolType', 'title', 'content', 'score', 'createdAt', 'updatedAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        data.toolType in ['gratitude', 'emotion', 'challenge21', 'hypothesis', 'mission', 'protocol7d'] &&
+        isBoundedString(data.title, 1, 160) &&
+        isBoundedString(data.content, 0, 1200) &&
+        (!('score' in data) || isBoundedNumber(data.score, 0, 100)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNr1Workspace(data, userId) {
+      return data.keys().hasAll(['uid', 'companyName', 'employeesBand', 'status', 'readinessScore', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'companyName', 'employeesBand', 'activeCycleId', 'status', 'readinessScore', 'createdAt', 'updatedAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        isBoundedString(data.companyName, 2, 160) &&
+        isBoundedString(data.employeesBand, 1, 60) &&
+        (!('activeCycleId' in data) || isBoundedString(data.activeCycleId, 0, 80)) &&
+        data.status in ['draft', 'active', 'archived'] &&
+        isBoundedNumber(data.readinessScore, 0, 100) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrganization(data) {
+      return data.keys().hasAll(['ownerUid', 'name', 'segment', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerUid', 'name', 'segment', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.name, 2, 160) &&
+        data.segment in ['escola', 'empresa', 'consultoria'] &&
+        data.status in ['active', 'archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrgMember(data, orgId, memberUid) {
+      return data.keys().hasAll(['uid', 'orgId', 'role', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'orgId', 'role', 'status', 'createdAt', 'updatedAt']) &&
+        data.uid == memberUid &&
+        data.orgId == orgId &&
+        isValidId(data.uid) &&
+        isValidId(data.orgId) &&
+        data.role in ['member', 'teacher', 'hr_manager', 'org_admin'] &&
+        data.status in ['active', 'revoked'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNr1SurveyResponse(data) {
+      return data.keys().hasAll(['cycleId', 'unitLabel', 'avgScore', 'scores', 'submittedAt']) &&
+        data.keys().hasOnly(['cycleId', 'unitLabel', 'avgScore', 'scores', 'submittedAt']) &&
+        isValidId(data.cycleId) &&
+        isBoundedString(data.unitLabel, 1, 100) &&
+        isBoundedNumber(data.avgScore, 0, 100) &&
+        data.scores is map && data.scores.size() >= 1 && data.scores.size() <= 30 &&
+        data.submittedAt is timestamp;
+    }
+
+    function isValidPermaLead(data) {
+      return data.keys().hasAll(['ownerUid', 'name', 'email', 'audience', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerUid', 'name', 'email', 'audience', 'status', 'overallScore', 'topFocusPillar', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.name, 2, 120) &&
+        isBoundedString(data.email, 3, 180) &&
+        data.audience in ['pessoal', 'escola', 'empresa'] &&
+        data.status in ['iniciado', 'concluido'] &&
+        (!('overallScore' in data) || isBoundedNumber(data.overallScore, 0, 100)) &&
+        (!('topFocusPillar' in data) || isBoundedString(data.topFocusPillar, 0, 80)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSaasQuote(data) {
+      return data.keys().hasAll(['ownerUid', 'contactName', 'email', 'segment', 'billingCycle', 'selectedApps', 'monthlyTotalBrl', 'createdAt']) &&
+        data.keys().hasOnly(['ownerUid', 'contactName', 'email', 'organization', 'segment', 'billingCycle', 'selectedApps', 'monthlyTotalBrl', 'createdAt']) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.contactName, 2, 120) &&
+        isBoundedString(data.email, 3, 180) &&
+        (!('organization' in data) || isBoundedString(data.organization, 0, 160)) &&
+        data.segment in ['individual', 'escola', 'empresa', 'consultoria'] &&
+        data.billingCycle in ['mensal', 'anual'] &&
+        isValidStringList(data.selectedApps, 3) &&
+        data.selectedApps.size() >= 1 &&
+        isBoundedNumber(data.monthlyTotalBrl, 0, 1000000) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidHexColor(val) {
+      return val is string && val.size() == 7 && val.matches('^#[0-9A-Fa-f]{6}$');
+    }
+
+    function isValidWhiteLabelProfile(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'mode', 'orgName', 'city', 'state', 'heroTitle',
+          'primaryHex', 'secondaryHex', 'accentHex', 'heroPresetId',
+          'crestInitials', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid', 'mode', 'orgName', 'city', 'state', 'tagline',
+          'heroTitle', 'heroSubtitle', 'primaryHex', 'secondaryHex',
+          'accentHex', 'heroPresetId', 'crestInitials', 'diagnosticSummary',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerUid) &&
+        data.mode in ['prefeitura', 'empresa'] &&
+        isBoundedString(data.orgName, 2, 140) &&
+        isBoundedString(data.city, 2, 100) &&
+        isBoundedString(data.state, 2, 40) &&
+        (!('tagline' in data) || isBoundedString(data.tagline, 0, 180)) &&
+        isBoundedString(data.heroTitle, 2, 180) &&
+        (!('heroSubtitle' in data) || isBoundedString(data.heroSubtitle, 0, 360)) &&
+        isValidHexColor(data.primaryHex) &&
+        isValidHexColor(data.secondaryHex) &&
+        isValidHexColor(data.accentHex) &&
+        isBoundedString(data.heroPresetId, 1, 40) &&
+        isBoundedString(data.crestInitials, 1, 6) &&
+        (!('diagnosticSummary' in data) || isBoundedString(data.diagnosticSummary, 0, 800)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBrasiliaTriageLead(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'name', 'email', 'sectorId', 'raId', 'interestType', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid', 'name', 'email', 'whatsapp', 'organization',
+          'sectorId', 'raId', 'interestType', 'createdAt'
+        ]) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.name, 2, 120) &&
+        isBoundedString(data.email, 3, 180) &&
+        (!('whatsapp' in data) || isBoundedString(data.whatsapp, 0, 32)) &&
+        (!('organization' in data) || isBoundedString(data.organization, 0, 140)) &&
+        data.sectorId in ['cidadao', 'educacao', 'empresas', 'saude', 'governo', 'sociedade-civil'] &&
+        isBoundedString(data.raId, 2, 60) &&
+        data.raId.matches('^[a-z0-9\\-]+$') &&
+        data.interestType in ['triagem', 'guia-90-dias', 'parceiro-marketplace', 'adesao-institucional'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidResearchUnlock(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'trackId', 'instrumentType', 'consentVersion', 'consentAccepted',
+          'minorGuardianAcknowledged', 'raId', 'overallScore', 'status', 'unlockedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'trackId', 'instrumentType', 'consentVersion', 'consentAccepted',
+          'minorGuardianAcknowledged', 'raId', 'overallScore', 'status', 'unlockedAt'
+        ]) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        data.trackId in ['jovens_5_modulos', 'formacao_7_eixos'] &&
+        data.instrumentType in ['bem_estar_pessoal', 'fib_t', 'fib_cidades'] &&
+        isBoundedString(data.consentVersion, 4, 48) &&
+        data.consentAccepted == true &&
+        data.minorGuardianAcknowledged is bool &&
+        isBoundedString(data.raId, 2, 60) &&
+        data.raId.matches('^[a-z0-9\\-]+$') &&
+        isBoundedNumber(data.overallScore, 0, 100) &&
+        data.status == 'unlocked' &&
+        data.unlockedAt is timestamp;
+    }
+
+    function isValidResearchSurveyResponse(data) {
+      return data.keys().hasAll([
+          'instrumentType', 'trackId', 'raId', 'sectorId', 'ageTrack',
+          'consentVersion', 'scores', 'overallScore', 'submittedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'instrumentType', 'trackId', 'raId', 'sectorId', 'ageTrack',
+          'consentVersion', 'scores', 'overallScore', 'submittedAt'
+        ]) &&
+        data.instrumentType in ['bem_estar_pessoal', 'fib_t', 'fib_cidades'] &&
+        data.trackId in ['jovens_5_modulos', 'formacao_7_eixos'] &&
+        isBoundedString(data.raId, 2, 60) &&
+        data.raId.matches('^[a-z0-9\\-]+$') &&
+        data.sectorId in ['cidadao', 'educacao', 'empresas', 'saude', 'governo', 'sociedade-civil'] &&
+        data.ageTrack in ['jovem', 'adulto'] &&
+        isBoundedString(data.consentVersion, 4, 48) &&
+        data.scores is map && data.scores.size() == 6 &&
+        data.scores.keys().hasOnly(['p', 'e', 'r', 'm', 'a', 'v']) &&
+        isBoundedNumber(data.overallScore, 0, 100) &&
+        data.submittedAt is timestamp;
+    }
+
+    function isValidEcosystemLead(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'category', 'stage', 'name', 'organization', 'email',
+          'supportType', 'sourcePage', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid', 'category', 'stage', 'name', 'organization', 'role',
+          'email', 'whatsapp', 'cityState', 'supportType', 'message',
+          'sourcePage', 'createdAt'
+        ]) &&
+        isValidId(data.ownerUid) &&
+        data.category in ['parceiro_educacao', 'escola_piloto', 'perma_v', 'institucional'] &&
+        data.stage in ['novo', 'em_contato', 'proposta', 'parceiro_ativo'] &&
+        isBoundedString(data.name, 2, 120) &&
+        isBoundedString(data.organization, 2, 140) &&
+        (!('role' in data) || isBoundedString(data.role, 0, 80)) &&
+        isBoundedString(data.email, 5, 140) &&
+        (!('whatsapp' in data) || isBoundedString(data.whatsapp, 0, 40)) &&
+        (!('cityState' in data) || isBoundedString(data.cityState, 0, 80)) &&
+        data.supportType in [
+          'beneficios_roleta', 'oferecimento_diplominha', 'patrocinio_escolas',
+          'apoio_cultural_teds', 'escola_piloto_2027', 'outro'
+        ] &&
+        (!('message' in data) || isBoundedString(data.message, 0, 800)) &&
+        isBoundedString(data.sourcePage, 1, 120) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidClassKudo(data, kudoId) {
+      return data.keys().hasAll([
+          'id', 'senderUid', 'senderName', 'senderClassId', 'recipientId',
+          'recipientName', 'recipientClassId', 'viaStrength', 'permaPillar',
+          'giftKind', 'giftTitle', 'message', 'senderPublicConsent',
+          'recipientStatus', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'senderUid', 'senderName', 'senderClassId', 'recipientId',
+          'recipientName', 'recipientClassId', 'viaStrength', 'permaPillar',
+          'giftKind', 'giftTitle', 'message', 'senderPublicConsent',
+          'recipientStatus', 'updatedAt'
+        ]) &&
+        data.id == kudoId &&
+        isValidId(data.id) &&
+        isValidId(data.senderUid) &&
+        isBoundedString(data.senderName, 2, 120) &&
+        isBoundedString(data.senderClassId, 2, 64) &&
+        isBoundedString(data.recipientId, 2, 128) &&
+        isBoundedString(data.recipientName, 2, 120) &&
+        isBoundedString(data.recipientClassId, 2, 64) &&
+        isBoundedString(data.viaStrength, 2, 80) &&
+        data.permaPillar in ['P', 'E', 'R', 'M', 'A', 'V'] &&
+        data.giftKind in ['poema', 'video_ted', 'cartao_via'] &&
+        isBoundedString(data.giftTitle, 2, 160) &&
+        isBoundedString(data.message, 8, 180) &&
+        data.senderPublicConsent is bool &&
+        data.recipientStatus in ['pending_private', 'approved_public', 'kept_private', 'hidden_reported'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFamilyProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'relationshipRole', 'consentVersion',
+          'lgpdConsentAccepted', 'lgpdArt14Aware', 'authProvider', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'relationshipRole', 'schoolOrCity',
+          'consentVersion', 'lgpdConsentAccepted', 'lgpdArt14Aware', 'authProvider',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == uid &&
+        isValidId(data.uid) &&
+        isBoundedString(data.displayName, 2, 120) &&
+        isBoundedString(data.email, 5, 180) &&
+        data.relationshipRole in ['mae', 'pai', 'responsavel', 'avo_familiar', 'educador_amigo'] &&
+        (!('schoolOrCity' in data) || isBoundedString(data.schoolOrCity, 0, 100)) &&
+        isBoundedString(data.consentVersion, 4, 48) &&
+        data.lgpdConsentAccepted == true &&
+        data.lgpdArt14Aware == true &&
+        data.authProvider in ['google', 'quick_email'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFamilyEngagement(data, engagementId) {
+      return data.keys().hasAll([
+          'id', 'familyUid', 'familyName', 'relationshipRole', 'eventType',
+          'giftKind', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'familyUid', 'familyName', 'relationshipRole', 'eventType',
+          'giftKind', 'tedId', 'fromStudentName', 'schoolOrCity', 'createdAt'
+        ]) &&
+        data.id == engagementId &&
+        isValidId(data.id) &&
+        isValidId(data.familyUid) &&
+        isBoundedString(data.familyName, 2, 120) &&
+        data.relationshipRole in ['mae', 'pai', 'responsavel', 'avo_familiar', 'educador_amigo'] &&
+        data.eventType in ['invite_opened', 'lgpd_consent_accepted', 'ted_watched', 'poem_guide_opened', 'school_interest_clicked'] &&
+        data.giftKind in ['ted', 'poema', 'diploma', 'gentileza'] &&
+        (!('tedId' in data) || isBoundedString(data.tedId, 0, 80)) &&
+        (!('fromStudentName' in data) || isBoundedString(data.fromStudentName, 0, 80)) &&
+        (!('schoolOrCity' in data) || isBoundedString(data.schoolOrCity, 0, 100)) &&
+        data.createdAt is timestamp;
+    }
+
+    // =========================================================================
+    // COLLECTION 1: TRUSTED ADMIN ALLOWLIST (CLIENT WRITES DENIED)
+    // =========================================================================
+    match /admins/{adminUid} {
+      allow get: if isVerified() && isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isVerified() && request.auth.token.email == 'auditoriadeprompt@gmail.com';
+      allow create, update, delete: if false;
+    }
+
+    // =========================================================================
+    // COLLECTION 2: CANONICAL USER PROFILES & SUBCOLLECTIONS (3 APPS)
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isVerified() && request.auth.token.email == 'auditoriadeprompt@gmail.com';
+
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (isOwner(userId) && incoming().role == 'student') ||
+          isAdmin()
+        );
+
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'totalPoints', 'streakDays', 'activeApp', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(userId) && isAdmin();
+
+      // 2.1 Split Collection PII Isolation
+      match /private/{docId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'profile' &&
+          isValidUserPrivateInfo(incoming(), userId) &&
+          incoming().updatedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(docId) &&
+          isValidUserPrivateInfo(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['email', 'lgpdConsentAt', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(userId) && isValidId(docId) && isAdmin();
+      }
+
+      // 2.2 Accessibility Preferences Sync
+      match /preferences/{prefId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(prefId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(prefId) &&
+          prefId == 'accessibility' &&
+          isValidAccessibilityPrefs(incoming(), userId) &&
+          incoming().updatedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(prefId) &&
+          isValidAccessibilityPrefs(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['textScale', 'wideSpacing', 'highContrast', 'reducedMotion', 'focusReading', 'speechRate', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(userId) && isValidId(prefId) && (isOwner(userId) || isAdmin());
+      }
+
+      // 2.3 App 1: PERMA+V 24-Item Assessments
+      match /permaAssessments/{assessmentId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(assessmentId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(assessmentId) &&
+          isValidPermaAssessment(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(userId) && isValidId(assessmentId) && (isOwner(userId) || isAdmin());
+      }
+
+      // 2.4 App 1: 7 Axes Progression
+      match /axisProgress/{axisId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(axisId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(axisId) &&
+          isValidAxisProgress(incoming(), userId) &&
+          incoming().updatedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(axisId) &&
+          isValidAxisProgress(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().axisNumber == existing().axisNumber &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['completedActivities', 'earnedBadges', 'totalPoints', 'streakDays', 'lastModuleIdx', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(userId) && isValidId(axisId) && isAdmin();
+      }
+
+      // 2.5 App 1: Scientific Lab (9 Instruments) Unified Progress
+      match /labProgress/{docId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'main' &&
+          isValidLabProgress(incoming(), userId) &&
+          incoming().updatedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(docId) &&
+          isValidLabProgress(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['xp', 'streak', 'lastActiveDate', 'totalAwards', 'byTool', 'dailyXp', 'claimedKeys', 'dailyToolCounts', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(userId) && isValidId(docId) && isAdmin();
+      }
+
+      // 2.6 App 2: Bem-Estar Educacional para Jovens Activities
+      match /youthActivities/{activityDocId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(activityDocId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(activityDocId) &&
+          isValidYouthActivity(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(activityDocId) &&
+          isValidYouthActivity(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['score', 'xpEarned', 'completed', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(userId) && isValidId(activityDocId) && (isOwner(userId) || isAdmin());
+      }
+
+      // 2.7 App 1 & App 2: Wellbeing Habit Journal
+      match /habitJournal/{entryId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(entryId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(entryId) &&
+          isValidHabitJournal(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(entryId) &&
+          isValidHabitJournal(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().toolType == existing().toolType &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'score', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(userId) && isValidId(entryId) && (isOwner(userId) || isAdmin());
+      }
+
+      // 2.8 App 3: NR-1 Corporate Playbook Workspaces (Terminal State Locking on archived)
+      match /nr1Workspaces/{workspaceId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(workspaceId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(workspaceId) &&
+          isValidNr1Workspace(incoming(), userId) &&
+          incoming().status in ['draft', 'active'] &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(workspaceId) &&
+          isValidNr1Workspace(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              existing().status != 'archived' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['companyName', 'employeesBand', 'activeCycleId', 'status', 'readinessScore', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(userId) && isValidId(workspaceId) && isAdmin();
+      }
+
+      // 2.9 Scientific Research TCLE & Free Course Unlock Pass (Owner-only private record)
+      match /researchUnlocks/{unlockId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(unlockId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(unlockId) &&
+          unlockId in ['jovens_5_modulos', 'formacao_7_eixos'] &&
+          isValidResearchUnlock(incoming(), userId) &&
+          incoming().trackId == unlockId &&
+          incoming().unlockedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExistsAfter(userId);
+
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(userId) && isValidId(unlockId) && isAdmin();
+      }
+    }
+
+    // =========================================================================
+    // COLLECTION 3: MULTI-TENANT ORGANIZATIONS & MEMBERS (MASTER GATE)
+    // =========================================================================
+    match /organizations/{orgId} {
+      allow get: if isVerified() && isValidId(orgId) && (
+        existing().ownerUid == request.auth.uid ||
+        exists(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)) ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        resource.data.ownerUid == request.auth.uid ||
+        request.auth.token.email == 'auditoriadeprompt@gmail.com'
+      );
+
+      allow create: if isVerified() &&
+        isValidId(orgId) &&
+        isValidOrganization(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'active' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(orgId) &&
+        isValidOrganization(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid &&
+            existing().status != 'archived' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'segment', 'status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(orgId) && isAdmin();
+
+      match /members/{memberUid} {
+        allow get: if isVerified() && isValidId(orgId) && isValidId(memberUid) && (
+          isOwner(memberUid) ||
+          get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerUid == request.auth.uid ||
+          isAdmin()
+        );
+        allow list: if isVerified() && (
+          resource.data.uid == request.auth.uid ||
+          request.auth.token.email == 'auditoriadeprompt@gmail.com'
+        );
+
+        allow create: if isVerified() &&
+          isValidId(orgId) &&
+          isValidId(memberUid) &&
+          isValidOrgMember(incoming(), orgId, memberUid) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (
+            get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerUid == request.auth.uid ||
+            isAdmin()
+          );
+
+        allow update: if isVerified() &&
+          isValidId(orgId) &&
+          isValidId(memberUid) &&
+          isValidOrgMember(incoming(), orgId, memberUid) &&
+          incoming().uid == existing().uid &&
+          incoming().orgId == existing().orgId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerUid == request.auth.uid &&
+              existing().status != 'revoked' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['role', 'status', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(orgId) && isValidId(memberUid) && isAdmin();
+      }
+
+      // 3.2 Class Kudos Mural (LGPD Art. 14 Double-Consent State Machine)
+      match /classKudos/{kudoId} {
+        allow get: if isVerified() && isValidId(orgId) && isValidId(kudoId) && (
+          existing().senderUid == request.auth.uid ||
+          (existing().senderPublicConsent == true && existing().recipientStatus == 'approved_public') ||
+          isAdmin()
+        );
+        allow list: if isVerified() && (
+          resource.data.senderUid == request.auth.uid ||
+          (resource.data.senderPublicConsent == true && resource.data.recipientStatus == 'approved_public') ||
+          request.auth.token.email == 'auditoriadeprompt@gmail.com'
+        );
+
+        allow create: if isVerified() &&
+          isValidId(orgId) &&
+          isValidId(kudoId) &&
+          isValidClassKudo(incoming(), kudoId) &&
+          incoming().senderUid == request.auth.uid &&
+          incoming().recipientStatus == 'pending_private' &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isVerified() &&
+          isValidId(orgId) &&
+          isValidId(kudoId) &&
+          isValidClassKudo(incoming(), kudoId) &&
+          incoming().id == existing().id &&
+          incoming().senderUid == existing().senderUid &&
+          incoming().senderPublicConsent == existing().senderPublicConsent &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['recipientStatus', 'updatedAt']) &&
+              (incoming().recipientStatus != 'approved_public' || existing().senderPublicConsent == true)
+            )
+          );
+
+        allow delete: if isVerified() && isValidId(orgId) && isValidId(kudoId) && isAdmin();
+      }
+    }
+
+    // =========================================================================
+    // COLLECTION 4: APP 3 NR-1 K-ANONYMOUS PSYCHOSOCIAL SURVEYS (ZERO PII)
+    // =========================================================================
+    match /nr1SurveyResponses/{responseId} {
+      allow get: if isVerified() && isValidId(responseId) && isAdmin();
+      allow list: if isVerified() && request.auth.token.email == 'auditoriadeprompt@gmail.com';
+
+      allow create: if isVerified() &&
+        isValidId(responseId) &&
+        isValidNr1SurveyResponse(incoming()) &&
+        incoming().submittedAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // COLLECTION 5: PERMA+V LEADS (OWNER OR ADMIN READ, TERMINAL LOCK)
+    // =========================================================================
+    match /permaLeads/{leadId} {
+      allow get: if isVerified() && isValidId(leadId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        resource.data.ownerUid == request.auth.uid ||
+        request.auth.token.email == 'auditoriadeprompt@gmail.com'
+      );
+
+      allow create: if isVerified() &&
+        isValidId(leadId) &&
+        isValidPermaLead(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(leadId) &&
+        isValidPermaLead(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid &&
+            existing().status != 'concluido' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'overallScore', 'topFocusPillar', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(leadId) && isAdmin();
+    }
+
+    // =========================================================================
+    // COLLECTION 6: 3-APP SAAS QUOTES (OWNER OR ADMIN READ, IMMUTABLE)
+    // =========================================================================
+    match /saasQuotes/{quoteId} {
+      allow get: if isVerified() && isValidId(quoteId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        resource.data.ownerUid == request.auth.uid ||
+        request.auth.token.email == 'auditoriadeprompt@gmail.com'
+      );
+
+      allow create: if isVerified() &&
+        isValidId(quoteId) &&
+        isValidSaasQuote(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(quoteId) && isAdmin();
+    }
+
+    // =========================================================================
+    // COLLECTION 7: WHITE-LABEL MUNICIPAL & CORPORATE NR-1 PROFILES
+    // =========================================================================
+    match /whiteLabelProfiles/{profileId} {
+      allow get: if isVerified() && isValidId(profileId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        resource.data.ownerUid == request.auth.uid ||
+        request.auth.token.email == 'auditoriadeprompt@gmail.com'
+      );
+
+      allow create: if isVerified() &&
+        isValidId(profileId) &&
+        isValidWhiteLabelProfile(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(profileId) &&
+        isValidWhiteLabelProfile(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'mode', 'orgName', 'city', 'state', 'tagline',
+              'heroTitle', 'heroSubtitle', 'primaryHex', 'secondaryHex',
+              'accentHex', 'heroPresetId', 'crestInitials',
+              'diagnosticSummary', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(profileId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+    }
+
+    // =========================================================================
+    // COLLECTION 8: BRASÍLIA-DF TRIAGE & PARTNER ADHESION LEADS (IMMUTABLE)
+    // =========================================================================
+    match /brasiliaTriageLeads/{leadId} {
+      allow get: if isVerified() && isValidId(leadId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        resource.data.ownerUid == request.auth.uid ||
+        request.auth.token.email == 'auditoriadeprompt@gmail.com'
+      );
+
+      allow create: if isVerified() &&
+        isValidId(leadId) &&
+        isValidBrasiliaTriageLead(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(leadId) && isAdmin();
+    }
+
+    // =========================================================================
+    // COLLECTION 9: ANONYMIZED SOCIAL RESEARCH RESPONSES (ZERO PII, IMMUTABLE)
+    // =========================================================================
+    match /researchSurveyResponses/{responseId} {
+      allow get: if isVerified() && isValidId(responseId) && isAdmin();
+      allow list: if isVerified() && request.auth.token.email == 'auditoriadeprompt@gmail.com';
+
+      allow create: if isVerified() &&
+        isValidId(responseId) &&
+        isValidResearchSurveyResponse(incoming()) &&
+        incoming().submittedAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // COLLECTION 10: UNIFIED ECOSYSTEM LEADS (PARCEIROS DA EDUCAÇÃO & ESCOLAS)
+    // =========================================================================
+    match /ecosystemLeads/{leadId} {
+      allow get: if isVerified() && isValidId(leadId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        resource.data.ownerUid == request.auth.uid ||
+        request.auth.token.email == 'auditoriadeprompt@gmail.com'
+      );
+
+      allow create: if isVerified() &&
+        isValidId(leadId) &&
+        isValidEcosystemLead(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().stage == 'novo' &&
+        incoming().createdAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(leadId) &&
+        isAdmin() &&
+        isValidEcosystemLead(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt;
+
+      allow delete: if isVerified() && isValidId(leadId) && isAdmin();
+    }
+
+    // =========================================================================
+    // COLLECTION 11: FAMILY PORTAL PROFILES (LGPD ART. 7 & ART. 14 CONSENT)
+    // =========================================================================
+    match /familyProfiles/{uid} {
+      allow get: if isVerified() && isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isVerified() && (
+        resource.data.uid == request.auth.uid ||
+        request.auth.token.email == 'auditoriadeprompt@gmail.com'
+      );
+
+      allow create: if isVerified() &&
+        isValidId(uid) &&
+        isOwner(uid) &&
+        isValidFamilyProfile(incoming(), uid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(uid) &&
+        isValidFamilyProfile(incoming(), uid) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'relationshipRole', 'schoolOrCity', 'consentVersion', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    // =========================================================================
+    // COLLECTION 12: FAMILY PORTAL ENGAGEMENT TELEMETRY (IMMUTABLE)
+    // =========================================================================
+    match /familyEngagements/{engagementId} {
+      allow get: if isVerified() && isValidId(engagementId) && (
+        existing().familyUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        resource.data.familyUid == request.auth.uid ||
+        request.auth.token.email == 'auditoriadeprompt@gmail.com'
+      );
+
+      allow create: if isVerified() &&
+        isValidId(engagementId) &&
+        isValidFamilyEngagement(incoming(), engagementId) &&
+        incoming().familyUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(engagementId) && isAdmin();
+    }
+  }
+}

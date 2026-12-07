@@ -1,0 +1,1133 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe canonical user profile shared across the 3 apps (Formação 7 Eixos, Bem-Estar Educacional para Jovens, and NR-1 Corporativo). PII such as email is isolated in the private subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User display name shown in dashboards."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional avatar URL from Google Auth."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher", "gestor_educacional", "hr_manager", "admin"],
+          "description": "RBAC role. Self-registration is strictly restricted to student."
+        },
+        "totalPoints": {
+          "type": "number",
+          "description": "Unified IFT/XP points aggregated across modules and lab."
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Current active learning streak in days."
+        },
+        "activeApp": {
+          "type": "string",
+          "enum": ["formacao_7_eixos", "bem_estar_jovens", "nr1_corporativo"],
+          "description": "Most recently used app within the 3-app ecosystem."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "role", "totalPoints", "streakDays", "activeApp", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII document for a user (Split Collection pattern).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180
+        },
+        "lgpdConsentAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "UserAccessibilityPrefs": {
+      "title": "UserAccessibilityPrefs",
+      "description": "Persisted cross-device accessibility and reading preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "textScale": {
+          "type": "number",
+          "enum": [100, 112, 125]
+        },
+        "wideSpacing": {
+          "type": "boolean"
+        },
+        "highContrast": {
+          "type": "boolean"
+        },
+        "reducedMotion": {
+          "type": "boolean"
+        },
+        "focusReading": {
+          "type": "boolean"
+        },
+        "speechRate": {
+          "type": "number",
+          "enum": [0.9, 1, 1.2]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "textScale", "wideSpacing", "highContrast", "reducedMotion", "focusReading", "speechRate", "updatedAt"]
+    },
+    "PermaAssessmentDoc": {
+      "title": "PermaAssessmentDoc",
+      "description": "App 1 (Formação 7 Eixos) PERMA+V 24-item diagnostic record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "axisId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "pScore": { "type": "number" },
+        "eScore": { "type": "number" },
+        "rScore": { "type": "number" },
+        "mScore": { "type": "number" },
+        "aScore": { "type": "number" },
+        "vScore": { "type": "number" },
+        "overallScore": { "type": "number" },
+        "topFocusPillar": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "axisId", "pScore", "eScore", "rScore", "mScore", "aScore", "vScore", "overallScore", "createdAt"]
+    },
+    "AxisProgressDoc": {
+      "title": "AxisProgressDoc",
+      "description": "App 1 (Formação 7 Eixos) per-axis module, dynamics, badge, and IFT progression.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "axisNumber": { "type": "number" },
+        "completedActivities": { "type": "array" },
+        "earnedBadges": { "type": "array" },
+        "totalPoints": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "lastModuleIdx": { "type": "number" },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "axisNumber", "completedActivities", "earnedBadges", "totalPoints", "streakDays", "updatedAt"]
+    },
+    "LabProgressDoc": {
+      "title": "LabProgressDoc",
+      "description": "App 1 (Laboratório Científico — 9 Instruments) unified idempotent XP, streak, and tool usage snapshot.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "xp": { "type": "number" },
+        "streak": { "type": "number" },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "totalAwards": { "type": "number" },
+        "byTool": { "type": "object" },
+        "dailyXp": { "type": "object" },
+        "claimedKeys": { "type": "object" },
+        "dailyToolCounts": { "type": "object" },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "xp", "streak", "lastActiveDate", "totalAwards", "byTool", "dailyXp", "claimedKeys", "dailyToolCounts", "updatedAt"]
+    },
+    "YouthActivityDoc": {
+      "title": "YouthActivityDoc",
+      "description": "App 2 (Bem-Estar Educacional para Jovens) module activity completion and XP record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "activityType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "activityId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "score": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "moduleId", "activityType", "xpEarned", "completed", "createdAt", "updatedAt"]
+    },
+    "HabitJournalDoc": {
+      "title": "HabitJournalDoc",
+      "description": "App 1 & App 2 daily wellbeing practices (Gratitude, Emotion Tracker, Challenge 21, Hypotheses, Social Missions, 7-Day Protocol).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "toolType": {
+          "type": "string",
+          "enum": ["gratitude", "emotion", "challenge21", "hypothesis", "mission", "protocol7d"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "score": { "type": "number" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "toolType", "title", "content", "createdAt", "updatedAt"]
+    },
+    "OrganizationDoc": {
+      "title": "OrganizationDoc",
+      "description": "App 2 & App 3 institutional tenant (school network or corporate organization).",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "segment": {
+          "type": "string",
+          "enum": ["escola", "empresa", "consultoria"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "name", "segment", "status", "createdAt", "updatedAt"]
+    },
+    "OrganizationMemberDoc": {
+      "title": "OrganizationMemberDoc",
+      "description": "Membership record tying a verified user to an organization (Master Gate).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member", "teacher", "hr_manager", "org_admin"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "revoked"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "orgId", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Nr1WorkspaceDoc": {
+      "title": "Nr1WorkspaceDoc",
+      "description": "App 3 (NR-1 & Playbook de Bem-Estar no Trabalho) organization workspace for GRO/PGR cycles and DRIVER actions.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "employeesBand": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "activeCycleId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "active", "archived"]
+        },
+        "readinessScore": { "type": "number" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "companyName", "employeesBand", "status", "readinessScore", "createdAt", "updatedAt"]
+    },
+    "Nr1AnonymousSurveyDoc": {
+      "title": "Nr1AnonymousSurveyDoc",
+      "description": "App 3 (NR-1) k-anonymous psychosocial survey submission. Contains zero PII.",
+      "type": "object",
+      "properties": {
+        "cycleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "avgScore": { "type": "number" },
+        "scores": { "type": "object" },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["cycleId", "unitLabel", "avgScore", "scores", "submittedAt"]
+    },
+    "PermaLeadDoc": {
+      "title": "PermaLeadDoc",
+      "description": "PERMA+V Express diagnostic lead record with owner/admin-only visibility.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180
+        },
+        "audience": {
+          "type": "string",
+          "enum": ["pessoal", "escola", "empresa"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["iniciado", "concluido"]
+        },
+        "overallScore": { "type": "number" },
+        "topFocusPillar": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "name", "email", "audience", "status", "createdAt", "updatedAt"]
+    },
+    "SaasQuoteDoc": {
+      "title": "SaasQuoteDoc",
+      "description": "Composable 3-App SaaS quote request with owner/admin-only visibility.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "segment": {
+          "type": "string",
+          "enum": ["individual", "escola", "empresa", "consultoria"]
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["mensal", "anual"]
+        },
+        "selectedApps": { "type": "array" },
+        "monthlyTotalBrl": { "type": "number" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "contactName", "email", "segment", "billingCycle", "selectedApps", "monthlyTotalBrl", "createdAt"]
+    },
+    "AdminRoleDoc": {
+      "title": "AdminRoleDoc",
+      "description": "Trusted server/console-managed admin registry. Client writes are strictly forbidden.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "WhiteLabelProfileDoc": {
+      "title": "WhiteLabelProfileDoc",
+      "description": "Authenticated municipal or corporate NR-1 White-Label visual identity and territorial summary.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["prefeitura", "empresa"]
+        },
+        "orgName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "heroTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 360
+        },
+        "primaryHex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "maxLength": 7
+        },
+        "secondaryHex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "maxLength": 7
+        },
+        "accentHex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "maxLength": 7
+        },
+        "heroPresetId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "crestInitials": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "diagnosticSummary": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "mode",
+        "orgName",
+        "city",
+        "state",
+        "heroTitle",
+        "primaryHex",
+        "secondaryHex",
+        "accentHex",
+        "heroPresetId",
+        "crestInitials",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BrasiliaTriageLeadDoc": {
+      "title": "BrasiliaTriageLeadDoc",
+      "description": "Brasília-DF Cidade Feliz triage and partner adhesion lead owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "sectorId": {
+          "type": "string",
+          "enum": ["cidadao", "educacao", "empresas", "saude", "governo", "sociedade-civil"]
+        },
+        "raId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "interestType": {
+          "type": "string",
+          "enum": ["triagem", "guia-90-dias", "parceiro-marketplace", "adesao-institucional"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "name", "email", "sectorId", "raId", "interestType", "createdAt"]
+    },
+    "ResearchUnlockDoc": {
+      "title": "ResearchUnlockDoc",
+      "description": "Private user TCLE consent record and free full-course unlock pass granted upon completing a scientific wellbeing survey.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "enum": ["jovens_5_modulos", "formacao_7_eixos"]
+        },
+        "instrumentType": {
+          "type": "string",
+          "enum": ["bem_estar_pessoal", "fib_t", "fib_cidades"]
+        },
+        "consentVersion": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 48
+        },
+        "consentAccepted": {
+          "type": "boolean"
+        },
+        "minorGuardianAcknowledged": {
+          "type": "boolean"
+        },
+        "raId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "overallScore": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unlocked"]
+        },
+        "unlockedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "trackId",
+        "instrumentType",
+        "consentVersion",
+        "consentAccepted",
+        "minorGuardianAcknowledged",
+        "raId",
+        "overallScore",
+        "status",
+        "unlockedAt"
+      ]
+    },
+    "ResearchSurveyResponseDoc": {
+      "title": "ResearchSurveyResponseDoc",
+      "description": "Strictly anonymized (zero PII) social science survey response tagged by Administrative Region (RA) and profile for aggregated societal insights.",
+      "type": "object",
+      "properties": {
+        "instrumentType": {
+          "type": "string",
+          "enum": ["bem_estar_pessoal", "fib_t", "fib_cidades"]
+        },
+        "trackId": {
+          "type": "string",
+          "enum": ["jovens_5_modulos", "formacao_7_eixos"]
+        },
+        "raId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "sectorId": {
+          "type": "string",
+          "enum": ["cidadao", "educacao", "empresas", "saude", "governo", "sociedade-civil"]
+        },
+        "ageTrack": {
+          "type": "string",
+          "enum": ["jovem", "adulto"]
+        },
+        "consentVersion": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 48
+        },
+        "scores": {
+          "type": "object"
+        },
+        "overallScore": {
+          "type": "number"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "instrumentType",
+        "trackId",
+        "raId",
+        "sectorId",
+        "ageTrack",
+        "consentVersion",
+        "scores",
+        "overallScore",
+        "submittedAt"
+      ]
+    },
+    "EcosystemLeadDoc": {
+      "title": "EcosystemLeadDoc",
+      "description": "Unified ecosystem partnership and school pilot lead (Parceiros da Educação, Escolas Piloto 2027, Institucional) with strict owner/admin PII isolation.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["parceiro_educacao", "escola_piloto", "perma_v", "institucional"]
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["novo", "em_contato", "proposta", "parceiro_ativo"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 140
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "cityState": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "supportType": {
+          "type": "string",
+          "enum": ["beneficios_roleta", "oferecimento_diplominha", "patrocinio_escolas", "apoio_cultural_teds", "escola_piloto_2027", "outro"]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "sourcePage": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "category", "stage", "name", "organization", "email", "supportType", "sourcePage", "createdAt"]
+    },
+    "ClassKudoDoc": {
+      "title": "ClassKudoDoc",
+      "description": "Class Kudos & Kindness Mural recognition record enforcing LGPD Art. 14 Double-Consent (senderPublicConsent + recipientStatus == approved_public).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "senderClassId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "recipientId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "recipientClassId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "viaStrength": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "permaPillar": {
+          "type": "string",
+          "enum": ["P", "E", "R", "M", "A", "V"]
+        },
+        "giftKind": {
+          "type": "string",
+          "enum": ["poema", "video_ted", "cartao_via"]
+        },
+        "giftTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 180
+        },
+        "senderPublicConsent": {
+          "type": "boolean"
+        },
+        "recipientStatus": {
+          "type": "string",
+          "enum": ["pending_private", "approved_public", "kept_private", "hidden_reported"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "senderUid", "senderName", "senderClassId", "recipientId", "recipientName", "recipientClassId", "viaStrength", "permaPillar", "giftKind", "giftTitle", "message", "senderPublicConsent", "recipientStatus", "updatedAt"]
+    },
+    "FamilyProfileDoc": {
+      "title": "FamilyProfileDoc",
+      "description": "Authenticated family member profile with auditable LGPD Art. 7 and Art. 14 consent for the Ponte Família-Escola portal.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180
+        },
+        "relationshipRole": {
+          "type": "string",
+          "enum": ["mae", "pai", "responsavel", "avo_familiar", "educador_amigo"]
+        },
+        "schoolOrCity": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "consentVersion": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 48
+        },
+        "lgpdConsentAccepted": {
+          "type": "boolean"
+        },
+        "lgpdArt14Aware": {
+          "type": "boolean"
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "quick_email"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "relationshipRole", "consentVersion", "lgpdConsentAccepted", "lgpdArt14Aware", "authProvider", "createdAt", "updatedAt"]
+    },
+    "FamilyEngagementDoc": {
+      "title": "FamilyEngagementDoc",
+      "description": "Immutable family participation telemetry event (invite opened, LGPD consent, TED watched, poem guide opened) for Ponte Família-Escola.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "familyUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "familyName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "relationshipRole": {
+          "type": "string",
+          "enum": ["mae", "pai", "responsavel", "avo_familiar", "educador_amigo"]
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["invite_opened", "lgpd_consent_accepted", "ted_watched", "poem_guide_opened", "school_interest_clicked"]
+        },
+        "giftKind": {
+          "type": "string",
+          "enum": ["ted", "poema", "diploma", "gentileza"]
+        },
+        "tedId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "fromStudentName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "schoolOrCity": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "familyUid", "familyName", "relationshipRole", "eventType", "giftKind", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Canonical profile for authenticated users across all 3 apps."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Split-collection isolated PII (email and LGPD consent metadata)."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserAccessibilityPrefs" },
+      "description": "Synced accessibility preferences across devices."
+    },
+    "/users/{userId}/permaAssessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/PermaAssessmentDoc" },
+      "description": "App 1 PERMA+V 24-item diagnostic history."
+    },
+    "/users/{userId}/axisProgress/{axisId}": {
+      "schema": { "$ref": "#/entities/AxisProgressDoc" },
+      "description": "App 1 progression per Axis (Eixo 1 to Eixo 7)."
+    },
+    "/users/{userId}/labProgress/{docId}": {
+      "schema": { "$ref": "#/entities/LabProgressDoc" },
+      "description": "App 1 Scientific Lab (9 instruments) unified progress snapshot."
+    },
+    "/users/{userId}/youthActivities/{activityDocId}": {
+      "schema": { "$ref": "#/entities/YouthActivityDoc" },
+      "description": "App 2 (Bem-Estar Educacional para Jovens) activity completion and XP."
+    },
+    "/users/{userId}/habitJournal/{entryId}": {
+      "schema": { "$ref": "#/entities/HabitJournalDoc" },
+      "description": "Daily wellbeing practice entries (gratitude, emotions, 21-day challenge, hypotheses, missions)."
+    },
+    "/users/{userId}/nr1Workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Nr1WorkspaceDoc" },
+      "description": "App 3 (NR-1 Corporativo) GRO/PGR workspace and DRIVER cycle metadata."
+    },
+    "/users/{userId}/researchUnlocks/{unlockId}": {
+      "schema": { "$ref": "#/entities/ResearchUnlockDoc" },
+      "description": "User's private TCLE consent and free course unlock pass granted by scientific research participation."
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/OrganizationDoc" },
+      "description": "Multi-tenant school network or corporate organization."
+    },
+    "/organizations/{orgId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/OrganizationMemberDoc" },
+      "description": "Organization membership subcollection governed by Master Gate."
+    },
+    "/organizations/{orgId}/classKudos/{kudoId}": {
+      "schema": { "$ref": "#/entities/ClassKudoDoc" },
+      "description": "Class Kudos Mural recognitions governed by LGPD Art. 14 Double-Consent."
+    },
+    "/nr1SurveyResponses/{responseId}": {
+      "schema": { "$ref": "#/entities/Nr1AnonymousSurveyDoc" },
+      "description": "App 3 k-anonymous NR-1 psychosocial survey responses (zero PII, admin-only read)."
+    },
+    "/researchSurveyResponses/{responseId}": {
+      "schema": { "$ref": "#/entities/ResearchSurveyResponseDoc" },
+      "description": "Strictly anonymized social research survey responses (zero PII, immutable, admin-only read for k-anonymous territorial reports)."
+    },
+    "/permaLeads/{leadId}": {
+      "schema": { "$ref": "#/entities/PermaLeadDoc" },
+      "description": "PERMA+V Express diagnostic leads (owner or admin read only)."
+    },
+    "/ecosystemLeads/{leadId}": {
+      "schema": { "$ref": "#/entities/EcosystemLeadDoc" },
+      "description": "Unified Parceiros da Educação & Escolas Piloto 2027 leads (owner or admin read only)."
+    },
+    "/saasQuotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/SaasQuoteDoc" },
+      "description": "3-App SaaS institutional quote requests (owner or admin read only)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRoleDoc" },
+      "description": "Trusted admin allowlist (client writes strictly denied)."
+    },
+    "/whiteLabelProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/WhiteLabelProfileDoc" },
+      "description": "Municipal (Cidade Feliz) and Corporate (NR-1) Portal com a Sua Marca brand identities owned by authenticated managers."
+    },
+    "/brasiliaTriageLeads/{leadId}": {
+      "schema": { "$ref": "#/entities/BrasiliaTriageLeadDoc" },
+      "description": "Brasília-DF triage and partner adhesion leads (owner or admin read only, immutable)."
+    },
+    "/familyProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/FamilyProfileDoc" },
+      "description": "Family Welcome Portal profile with LGPD Art. 7 & Art. 14 consent (owner or admin read only)."
+    },
+    "/familyEngagements/{engagementId}": {
+      "schema": { "$ref": "#/entities/FamilyEngagementDoc" },
+      "description": "Immutable family participation telemetry events for Ponte Família-Escola (owner or admin read only)."
+    }
+  }
+}

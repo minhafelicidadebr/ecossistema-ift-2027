@@ -1,0 +1,21 @@
+# Exclude local caches, IDE/agent artifacts, test reports and non-runtime docs from Cloud Run builds
+.git
+.gitignore
+.aistudio
+.cache
+.playwright-cli
+.vscode
+.idea
+.kiro
+.lovable
+.github
+docs
+supabase
+*.log
+npm-debug.log*
+*.tsbuildinfo
+trust1-*
+firestore.rules.test.ts
+security_spec.md
+CLAUDE.md
+README.md

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Minha Felicidade — Floresce o nosso bem-estar</title>
+  <meta name="description"
+    content="Minha Felicidade: plataforma educacional SaaS independente de ciência do bem-estar para redes escolares, educadores e adolescentes brasileiros.">
+
+  <meta name="keywords"
+    content="ciência do bem-estar, educação socioemocional, redes escolares, psicologia positiva, adolescentes, SaaS educacional" />
+  <meta name="author" content="Instituto Felicidade Para Todos" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- PWA & App Store Mobile Capabilities -->
+  <meta name="theme-color" content="#0F141D" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Felicidade" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <!-- OpenGraph & Twitter Social Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Minha Felicidade" />
+  <meta property="og:title" content="Minha Felicidade — Floresce o nosso bem-estar" />
+  <meta property="og:description"
+    content="Plataforma educacional SaaS de ciência do bem-estar para redes escolares e adolescentes brasileiros, com aulas, práticas guiadas e tutoria com IA." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Minha Felicidade — Floresce o nosso bem-estar" />
+  <meta name="twitter:description"
+    content="Plataforma educacional SaaS de ciência do bem-estar para redes escolares e adolescentes brasileiros." />
+
+  <!-- Schema.org Structured Data (WebApplication + Course) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Minha Felicidade",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "All",
+          "inLanguage": "pt-BR",
+          "description": "Plataforma educacional SaaS independente de ciência do bem-estar para redes escolares, educadores e adolescentes brasileiros.",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Instituto Felicidade Para Todos",
+            "url": "https://www.felicidadeparatodos.com.br"
+          }
+        },
+        {
+          "@type": "Course",
+          "name": "Ciência do Bem-Estar para Adolescentes",
+          "description": "Jornada pedagógica independente baseada em evidências de ciência do bem-estar para escolas e adolescentes brasileiros.",
+          "provider": {
+            "@type": "Organization",
+            "name": "Instituto Felicidade Para Todos",
+            "url": "https://www.felicidadeparatodos.com.br"
+          },
+          "inLanguage": "pt-BR",
+          "hasCourseInstance": {
+            "@type": "CourseInstance",
+            "courseMode": "online",
+            "duration": "P5W"
+          }
+        }
+      ]
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      if (p === '/ciencia-do-bem-estar' || p === '/ciencia-do-bem-estar/') {
+        document.documentElement.classList.add('dark');
+      } else if (p === '/' || p === '') {
+        document.documentElement.classList.remove('dark');
+      } else if (localStorage.getItem('mf_theme_v2') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
