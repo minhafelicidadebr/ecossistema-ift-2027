@@ -640,7 +640,7 @@ async function startServer() {
     recommendedAxis: z.string().trim().max(140).nullable().optional(),
   });
 
-  app.post("/api/leads/perma-v", (req, res) => {
+  app.post("/api/leads/perma-v", async (req, res) => {
     const parsed = permaLeadSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
@@ -650,7 +650,7 @@ async function startServer() {
     }
 
     try {
-      const saved = upsertPermaLead({
+      const saved = await upsertPermaLead({
         leadId: parsed.data.leadId,
         name: parsed.data.name,
         email: parsed.data.email,
@@ -709,13 +709,13 @@ async function startServer() {
     next();
   };
 
-  app.get("/api/admin/leads", requireAdminLeadsAuth, (_req, res) => {
-    const leads = listPermaLeads();
+  app.get("/api/admin/leads", requireAdminLeadsAuth, async (_req, res) => {
+    const leads = await listPermaLeads();
     res.json({ leads });
   });
 
-  app.get("/api/admin/leads/export.csv", requireAdminLeadsAuth, (_req, res) => {
-    const leads = listPermaLeads();
+  app.get("/api/admin/leads/export.csv", requireAdminLeadsAuth, async (_req, res) => {
+    const leads = await listPermaLeads();
     const csv = serializePermaLeadsToCsv(leads);
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader(
@@ -726,13 +726,13 @@ async function startServer() {
     res.send(csv);
   });
 
-  app.delete("/api/admin/leads/:id", requireAdminLeadsAuth, (req, res) => {
+  app.delete("/api/admin/leads/:id", requireAdminLeadsAuth, async (req, res) => {
     const id = typeof req.params.id === "string" ? req.params.id.trim() : "";
     if (!id || id.length > 64) {
       res.status(400).json({ error: "Identificador inválido." });
       return;
     }
-    const deleted = deletePermaLead(id);
+    const deleted = await deletePermaLead(id);
     if (!deleted) {
       res.status(404).json({ error: "Lead não encontrado." });
       return;
@@ -741,9 +741,9 @@ async function startServer() {
   });
 
   // ─── Central Unificada de Leads do Ecossistema (Parceiros da Educação, Escolas Piloto 2027, Institucional) ───
-  app.post("/api/leads/ecosystem", (req, res) => {
+  app.post("/api/leads/ecosystem", async (req, res) => {
     try {
-      const result = createEcosystemLead(req.body);
+      const result = await createEcosystemLead(req.body);
       if (!result.ok || !result.lead) {
         res.status(400).json({ ok: false, error: result.error || "Dados inválidos." });
         return;
@@ -755,7 +755,7 @@ async function startServer() {
     }
   });
 
-  app.get("/api/admin/ecosystem-leads", requireAdminLeadsAuth, (req, res) => {
+  app.get("/api/admin/ecosystem-leads", requireAdminLeadsAuth, async (req, res) => {
     const category =
       typeof req.query.category === "string"
         ? (req.query.category as EcosystemLeadCategory | "todos")
@@ -765,11 +765,11 @@ async function startServer() {
         ? (req.query.stage as EcosystemLeadStage | "todos")
         : "todos";
     const q = typeof req.query.q === "string" ? req.query.q : undefined;
-    const leads = listEcosystemLeads({ category, stage, q });
+    const leads = await listEcosystemLeads({ category, stage, q });
     res.json({ leads });
   });
 
-  app.patch("/api/admin/ecosystem-leads/:id", requireAdminLeadsAuth, (req, res) => {
+  app.patch("/api/admin/ecosystem-leads/:id", requireAdminLeadsAuth, async (req, res) => {
     const id = typeof req.params.id === "string" ? req.params.id.trim() : "";
     if (!id || id.length > 64) {
       res.status(400).json({ error: "Identificador inválido." });
@@ -784,7 +784,7 @@ async function startServer() {
       res.status(400).json({ error: "Dados de atualização inválidos." });
       return;
     }
-    const result = updateEcosystemLead(id, parsed.data);
+    const result = await updateEcosystemLead(id, parsed.data);
     if (!result.ok || !result.lead) {
       res.status(404).json({ error: result.error || "Lead não encontrado." });
       return;
@@ -792,13 +792,13 @@ async function startServer() {
     res.json({ ok: true, lead: result.lead });
   });
 
-  app.delete("/api/admin/ecosystem-leads/:id", requireAdminLeadsAuth, (req, res) => {
+  app.delete("/api/admin/ecosystem-leads/:id", requireAdminLeadsAuth, async (req, res) => {
     const id = typeof req.params.id === "string" ? req.params.id.trim() : "";
     if (!id || id.length > 64) {
       res.status(400).json({ error: "Identificador inválido." });
       return;
     }
-    const deleted = deleteEcosystemLead(id);
+    const deleted = await deleteEcosystemLead(id);
     if (!deleted) {
       res.status(404).json({ error: "Lead não encontrado." });
       return;
@@ -806,7 +806,7 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  app.get("/api/admin/ecosystem-leads/export.csv", requireAdminLeadsAuth, (req, res) => {
+  app.get("/api/admin/ecosystem-leads/export.csv", requireAdminLeadsAuth, async (req, res) => {
     const category =
       typeof req.query.category === "string"
         ? (req.query.category as EcosystemLeadCategory | "todos")
@@ -815,7 +815,7 @@ async function startServer() {
       typeof req.query.stage === "string"
         ? (req.query.stage as EcosystemLeadStage | "todos")
         : "todos";
-    const csv = exportEcosystemLeadsCsv({ category, stage });
+    const csv = await exportEcosystemLeadsCsv({ category, stage });
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
@@ -826,9 +826,9 @@ async function startServer() {
   });
 
   // ─── Ponte Família–Escola: Telemetria de Participação das Famílias ───
-  app.post("/api/family/engagements", (req, res) => {
+  app.post("/api/family/engagements", async (req, res) => {
     try {
-      const result = createFamilyEngagement(req.body);
+      const result = await createFamilyEngagement(req.body);
       if (!result.ok || !result.record) {
         res.status(400).json({ ok: false, error: result.error || "Dados inválidos." });
         return;
@@ -840,12 +840,12 @@ async function startServer() {
     }
   });
 
-  app.get("/api/admin/family-engagements", requireAdminLeadsAuth, (_req, res) => {
-    res.json({ engagements: listFamilyEngagements() });
+  app.get("/api/admin/family-engagements", requireAdminLeadsAuth, async (_req, res) => {
+    res.json({ engagements: await listFamilyEngagements() });
   });
 
-  app.get("/api/admin/family-engagements/export.csv", requireAdminLeadsAuth, (_req, res) => {
-    const csv = exportFamilyEngagementsCsv(listFamilyEngagements());
+  app.get("/api/admin/family-engagements/export.csv", requireAdminLeadsAuth, async (_req, res) => {
+    const csv = exportFamilyEngagementsCsv(await listFamilyEngagements());
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
@@ -855,7 +855,7 @@ async function startServer() {
     res.send(csv);
   });
 
-  app.delete("/api/admin/family-engagements/:id", requireAdminLeadsAuth, (req, res) => {
+  app.delete("/api/admin/family-engagements/:id", requireAdminLeadsAuth, async (req, res) => {
     const id = typeof req.params.id === "string" ? req.params.id.trim() : "";
     if (!id || id.length > 64) {
       res.status(400).json({ error: "Identificador inválido." });

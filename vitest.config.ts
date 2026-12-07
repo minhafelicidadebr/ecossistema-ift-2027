@@ -8,7 +8,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
-    include: ["src/**/*.{test,spec}.{ts,tsx}", "firestore.rules.test.ts"],
+    include: ["src/**/*.{test,spec}.{ts,tsx}", "server/**/*.test.ts", "firestore.rules.test.ts"],
   },
   resolve: {
     alias: {

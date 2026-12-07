@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { getRecordStore, isEphemeralProductionRuntime } from "../storage/record-store.ts";
 
 export interface Nr1LeadRecord {
   id: string;
@@ -60,62 +61,33 @@ export interface SaasQuoteRecord {
   createdAt: string;
 }
 
-interface Nr1StoreData {
-  leads: Nr1LeadRecord[];
-  surveyResponses: Nr1SurveyResponseRecord[];
-  documents: Nr1DocumentRecord[];
-  subscriptions: Nr1SubscriptionIntentRecord[];
-  saasQuotes: SaasQuoteRecord[];
+// Só a senha administrativa reivindicada em desenvolvimento fica em arquivo.
+// Os registros (leads, respostas, documentos, intenções, cotações) vão para o
+// armazenamento persistente (Supabase em produção) via getRecordStore().
+interface Nr1AdminAuthFile {
   adminPasscodeHash?: { salt: string; hash: string };
 }
 
 const DATA_DIR = path.resolve(process.cwd(), ".data");
-const NR1_STORE_FILE = path.join(DATA_DIR, "nr1-corporate-store.json");
+const NR1_ADMIN_AUTH_FILE = path.join(DATA_DIR, "nr1-admin-auth.json");
 const SESSION_SECRET =
   process.env.NR1_SESSION_SECRET?.trim() || crypto.randomBytes(32).toString("hex");
 const K_ANONYMITY_THRESHOLD = 5;
 
-function ensureStore(): Nr1StoreData {
+function readAdminAuth(): Nr1AdminAuthFile {
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(NR1_STORE_FILE)) {
-      const initial: Nr1StoreData = {
-        leads: [],
-        surveyResponses: [],
-        documents: [],
-        subscriptions: [],
-        saasQuotes: [],
-      };
-      fs.writeFileSync(NR1_STORE_FILE, JSON.stringify(initial, null, 2), "utf8");
-      return initial;
-    }
-    const parsed = JSON.parse(fs.readFileSync(NR1_STORE_FILE, "utf8")) as Partial<Nr1StoreData>;
-    return {
-      leads: Array.isArray(parsed.leads) ? parsed.leads : [],
-      surveyResponses: Array.isArray(parsed.surveyResponses) ? parsed.surveyResponses : [],
-      documents: Array.isArray(parsed.documents) ? parsed.documents : [],
-      subscriptions: Array.isArray(parsed.subscriptions) ? parsed.subscriptions : [],
-      saasQuotes: Array.isArray(parsed.saasQuotes) ? parsed.saasQuotes : [],
-      adminPasscodeHash: parsed.adminPasscodeHash,
-    };
+    if (!fs.existsSync(NR1_ADMIN_AUTH_FILE)) return {};
+    return JSON.parse(fs.readFileSync(NR1_ADMIN_AUTH_FILE, "utf8")) as Nr1AdminAuthFile;
   } catch {
-    return {
-      leads: [],
-      surveyResponses: [],
-      documents: [],
-      subscriptions: [],
-      saasQuotes: [],
-    };
+    return {};
   }
 }
 
-function saveStore(data: Nr1StoreData): void {
+function saveAdminAuth(data: Nr1AdminAuthFile): void {
   if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
   }
-  fs.writeFileSync(NR1_STORE_FILE, JSON.stringify(data, null, 2), "utf8");
+  fs.writeFileSync(NR1_ADMIN_AUTH_FILE, JSON.stringify(data, null, 2), { encoding: "utf8", mode: 0o600 });
 }
 
 function hashPasscode(passcode: string, salt = crypto.randomBytes(16).toString("hex")) {
@@ -132,10 +104,16 @@ function timingSafeEqualStr(a: string, b: string): boolean {
 
 export function getNr1AdminAuthStatus() {
   const envPass = process.env.NR1_ADMIN_PASSCODE?.trim();
-  const store = ensureStore();
+  if (envPass) return { configured: true, source: "env" };
+  if (isEphemeralProductionRuntime()) {
+    // Em produção a senha vem só de NR1_ADMIN_PASSCODE; sem ela, fica fechado
+    // (e não "unclaimed", que convidaria qualquer visitante a reivindicar).
+    return { configured: false, source: "env_required" };
+  }
+  const auth = readAdminAuth();
   return {
-    configured: Boolean(envPass || store.adminPasscodeHash),
-    source: envPass ? "env" : store.adminPasscodeHash ? "claimed" : "unclaimed",
+    configured: Boolean(auth.adminPasscodeHash),
+    source: auth.adminPasscodeHash ? "claimed" : "unclaimed",
   };
 }
 
@@ -143,12 +121,14 @@ export function claimNr1AdminPasscode(passcode: string): { ok: true } | { ok: fa
   if (process.env.NR1_ADMIN_PASSCODE?.trim()) {
     return { ok: false, error: "Senha administrativa já definida via variável de ambiente." };
   }
-  const store = ensureStore();
-  if (store.adminPasscodeHash) {
+  if (isEphemeralProductionRuntime()) {
+    return { ok: false, error: "Em produção, defina a senha administrativa NR-1 pela variável NR1_ADMIN_PASSCODE." };
+  }
+  const auth = readAdminAuth();
+  if (auth.adminPasscodeHash) {
     return { ok: false, error: "Senha administrativa NR-1 já configurada." };
   }
-  store.adminPasscodeHash = hashPasscode(passcode);
-  saveStore(store);
+  saveAdminAuth({ adminPasscodeHash: hashPasscode(passcode) });
   return { ok: true };
 }
 
@@ -157,10 +137,11 @@ export function verifyNr1AdminPasscode(passcode: string): boolean {
   if (envPass) {
     return timingSafeEqualStr(passcode, envPass);
   }
-  const store = ensureStore();
-  if (!store.adminPasscodeHash) return false;
-  const candidate = hashPasscode(passcode, store.adminPasscodeHash.salt);
-  return timingSafeEqualStr(candidate.hash, store.adminPasscodeHash.hash);
+  if (isEphemeralProductionRuntime()) return false;
+  const { adminPasscodeHash } = readAdminAuth();
+  if (!adminPasscodeHash) return false;
+  const candidate = hashPasscode(passcode, adminPasscodeHash.salt);
+  return timingSafeEqualStr(candidate.hash, adminPasscodeHash.hash);
 }
 
 export function issueNr1AdminToken(): string {
@@ -192,34 +173,34 @@ export function verifyNr1AdminToken(authHeader?: string): boolean {
   }
 }
 
-export function addNr1Lead(input: Omit<Nr1LeadRecord, "id" | "createdAt">): Nr1LeadRecord {
-  const store = ensureStore();
+export async function addNr1Lead(input: Omit<Nr1LeadRecord, "id" | "createdAt">): Promise<Nr1LeadRecord> {
   const record: Nr1LeadRecord = {
     ...input,
     id: `nr1_lead_${crypto.randomBytes(6).toString("hex")}`,
     createdAt: new Date().toISOString(),
   };
-  store.leads.unshift(record);
-  saveStore(store);
+  await getRecordStore().put("nr1_leads", record.id, record);
   return record;
 }
 
-export function listNr1Leads(): Nr1LeadRecord[] {
-  return ensureStore().leads;
+export async function listNr1Leads(): Promise<Nr1LeadRecord[]> {
+  return getRecordStore().list<Nr1LeadRecord>("nr1_leads");
 }
 
-export function recordNr1SurveyResponse(
+async function listSurveyResponsesForToken(token: string): Promise<Nr1SurveyResponseRecord[]> {
+  return getRecordStore().list<Nr1SurveyResponseRecord>("nr1_survey_responses", { match: { token } });
+}
+
+export async function recordNr1SurveyResponse(
   input: Omit<Nr1SurveyResponseRecord, "id" | "submittedAt">,
-): { id: string; countForToken: number; suppressedForPrivacy: boolean } {
-  const store = ensureStore();
+): Promise<{ id: string; countForToken: number; suppressedForPrivacy: boolean }> {
   const record: Nr1SurveyResponseRecord = {
     ...input,
     id: `nr1_resp_${crypto.randomBytes(6).toString("hex")}`,
     submittedAt: new Date().toISOString(),
   };
-  store.surveyResponses.push(record);
-  saveStore(store);
-  const countForToken = store.surveyResponses.filter((r) => r.token === input.token).length;
+  await getRecordStore().put("nr1_survey_responses", record.id, record);
+  const countForToken = (await listSurveyResponsesForToken(input.token)).length;
   return {
     id: record.id,
     countForToken,
@@ -227,8 +208,7 @@ export function recordNr1SurveyResponse(
   };
 }
 
-export function getNr1SurveyAggregate(token: string) {
-  const responses = ensureStore().surveyResponses.filter((r) => r.token === token);
+export function aggregateNr1SurveyResponses(token: string, responses: Nr1SurveyResponseRecord[]) {
   const count = responses.length;
   if (count < K_ANONYMITY_THRESHOLD) {
     return {
@@ -264,50 +244,50 @@ export function getNr1SurveyAggregate(token: string) {
   };
 }
 
-export function saveNr1Document(doc: Omit<Nr1DocumentRecord, "id" | "generatedAt">): Nr1DocumentRecord {
-  const store = ensureStore();
+export async function getNr1SurveyAggregate(token: string) {
+  return aggregateNr1SurveyResponses(token, await listSurveyResponsesForToken(token));
+}
+
+export async function saveNr1Document(
+  doc: Omit<Nr1DocumentRecord, "id" | "generatedAt">,
+): Promise<Nr1DocumentRecord> {
   const record: Nr1DocumentRecord = {
     ...doc,
     id: `nr1_doc_${crypto.randomBytes(6).toString("hex")}`,
     generatedAt: new Date().toISOString(),
   };
-  store.documents.unshift(record);
-  saveStore(store);
+  await getRecordStore().put("nr1_documents", record.id, record);
   return record;
 }
 
-export function listNr1Documents(): Nr1DocumentRecord[] {
-  return ensureStore().documents;
+export async function listNr1Documents(): Promise<Nr1DocumentRecord[]> {
+  return getRecordStore().list<Nr1DocumentRecord>("nr1_documents");
 }
 
-export function createNr1SubscriptionIntent(
+export async function createNr1SubscriptionIntent(
   input: Omit<Nr1SubscriptionIntentRecord, "id" | "createdAt">,
-): Nr1SubscriptionIntentRecord {
-  const store = ensureStore();
+): Promise<Nr1SubscriptionIntentRecord> {
   const record: Nr1SubscriptionIntentRecord = {
     ...input,
     id: `nr1_sub_${crypto.randomBytes(6).toString("hex")}`,
     createdAt: new Date().toISOString(),
   };
-  store.subscriptions.unshift(record);
-  saveStore(store);
+  await getRecordStore().put("nr1_subscription_intents", record.id, record);
   return record;
 }
 
-export function saveSaasQuote(input: Omit<SaasQuoteRecord, "id" | "createdAt">): SaasQuoteRecord {
-  const store = ensureStore();
+export async function saveSaasQuote(input: Omit<SaasQuoteRecord, "id" | "createdAt">): Promise<SaasQuoteRecord> {
   const record: SaasQuoteRecord = {
     ...input,
     id: `saas_quote_${crypto.randomBytes(6).toString("hex")}`,
     createdAt: new Date().toISOString(),
   };
-  store.saasQuotes.unshift(record);
-  saveStore(store);
+  await getRecordStore().put("saas_quotes", record.id, record);
   return record;
 }
 
-export function listSaasQuotes(): SaasQuoteRecord[] {
-  return ensureStore().saasQuotes;
+export async function listSaasQuotes(): Promise<SaasQuoteRecord[]> {
+  return getRecordStore().list<SaasQuoteRecord>("saas_quotes");
 }
 
 export function sanitizeCsvCell(value: unknown): string {

@@ -842,3 +842,21 @@ banco vazio; os cinco arquivos runtime aplicáveis passaram **121/121**
       estiver em `status = 'failed'`, reabre-o para `status = 'pending'` (`last_error = NULL`),
       preservando `role`, `school_id`, `class_id`, cotas de vagas e deduplicação, e
       registrando auditoria em `data_access_logs` (`purpose = 'recover_failed_invite_delivery'`).
+
+57. `supabase/migrations/20261207120000_server_record_store.sql` —
+    Persistência dos registros do servidor Express (antes em `data/*.json` e
+    `.data/*.json`, apagados a cada publicação no Cloud Run):
+    - **Tabelas sem acesso de cliente:** `server_records` (coleção + id + `jsonb`) e
+      `server_store_secret` (só o SHA-256 do segredo) com RLS ligada, nenhuma policy e
+      `REVOKE ALL ... FROM PUBLIC, anon, authenticated`.
+    - **Sem service role:** o servidor chama `server_record_put/list/delete` com a chave
+      anon + `IFT_SERVER_STORE_SECRET`. As três RPCs são `SECURITY DEFINER`,
+      `SET search_path = public`, e começam por `assert_server_store_secret(p_secret)`,
+      que falha fechado (`42501`) sem segredo configurado, com segredo curto ou errado.
+      `EXECUTE` só para `anon` e `service_role`; nunca `authenticated`.
+    - **Configuração:** gravar o hash com o `INSERT ... ON CONFLICT` comentado na migration
+      e `NOTIFY pgrst, 'reload schema';`. Rotação = novo `INSERT ... ON CONFLICT` + trocar
+      a variável no Cloud Run.
+    - **Senhas de admin em produção:** com `K_SERVICE` ou `NODE_ENV=production`, as rotas
+      de "primeira senha" de leads e NR-1 ficam fechadas; a senha vem só de
+      `ADMIN_LEADS_PASSCODE` e `NR1_ADMIN_PASSCODE`.

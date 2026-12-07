@@ -1,6 +1,5 @@
 import crypto from "crypto";
-import fs from "fs";
-import path from "path";
+import { getRecordStore } from "./storage/record-store.ts";
 import { z } from "zod";
 import {
   FAMILY_LGPD_CONSENT_VERSION,
@@ -10,9 +9,7 @@ import {
   type FamilyRelationshipRole,
 } from "../src/lib/family/familyPortalEngine.ts";
 
-const DATA_DIR = path.resolve(process.cwd(), "data");
-const STORE_PATH = path.join(DATA_DIR, "family-engagements.json");
-const MAX_RECORDS = 3000;
+const COLLECTION = "family_engagements";
 
 export interface StoredFamilyEngagement {
   id: string;
@@ -28,11 +25,6 @@ export interface StoredFamilyEngagement {
   fromStudentName: string;
   schoolOrCity: string;
   consentVersion: string;
-}
-
-interface FamilyStoreFile {
-  version: 1;
-  engagements: StoredFamilyEngagement[];
 }
 
 const familyEngagementInputSchema = z.object({
@@ -58,41 +50,11 @@ const familyEngagementInputSchema = z.object({
   consentVersion: z.string().trim().max(48).optional().default(FAMILY_LGPD_CONSENT_VERSION),
 });
 
-function ensureStoreDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-}
-
-function readStore(): FamilyStoreFile {
-  ensureStoreDir();
-  if (!fs.existsSync(STORE_PATH)) {
-    return { version: 1, engagements: [] };
-  }
-  try {
-    const raw = fs.readFileSync(STORE_PATH, "utf8");
-    const parsed = JSON.parse(raw) as Partial<FamilyStoreFile>;
-    if (Array.isArray(parsed.engagements)) {
-      return { version: 1, engagements: parsed.engagements };
-    }
-    return { version: 1, engagements: [] };
-  } catch {
-    return { version: 1, engagements: [] };
-  }
-}
-
-function writeStoreAtomic(data: FamilyStoreFile) {
-  ensureStoreDir();
-  const tmpPath = `${STORE_PATH}.${crypto.randomBytes(4).toString("hex")}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
-  fs.renameSync(tmpPath, STORE_PATH);
-}
-
-export function createFamilyEngagement(rawBody: unknown): {
+export async function createFamilyEngagement(rawBody: unknown): Promise<{
   ok: boolean;
   record?: StoredFamilyEngagement;
   error?: string;
-} {
+}> {
   const parsed = familyEngagementInputSchema.safeParse(rawBody);
   if (!parsed.success) {
     return {
@@ -117,27 +79,16 @@ export function createFamilyEngagement(rawBody: unknown): {
     consentVersion: sanitizeInviteText(parsed.data.consentVersion, 48) || FAMILY_LGPD_CONSENT_VERSION,
   };
 
-  const store = readStore();
-  store.engagements.unshift(record);
-  if (store.engagements.length > MAX_RECORDS) {
-    store.engagements = store.engagements.slice(0, MAX_RECORDS);
-  }
-  writeStoreAtomic(store);
-
+  await getRecordStore().put(COLLECTION, record.id, record);
   return { ok: true, record };
 }
 
-export function listFamilyEngagements(): StoredFamilyEngagement[] {
-  return readStore().engagements;
+export async function listFamilyEngagements(): Promise<StoredFamilyEngagement[]> {
+  return getRecordStore().list<StoredFamilyEngagement>(COLLECTION);
 }
 
-export function deleteFamilyEngagement(id: string): boolean {
-  const store = readStore();
-  const before = store.engagements.length;
-  store.engagements = store.engagements.filter((item) => item.id !== id);
-  if (store.engagements.length === before) return false;
-  writeStoreAtomic(store);
-  return true;
+export async function deleteFamilyEngagement(id: string): Promise<boolean> {
+  return getRecordStore().remove(COLLECTION, id);
 }
 
 function escapeCsvCell(value: string): string {

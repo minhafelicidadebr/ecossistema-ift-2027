@@ -1,6 +1,5 @@
 import crypto from "crypto";
-import fs from "fs";
-import path from "path";
+import { getRecordStore } from "./storage/record-store.ts";
 import {
   cleanBoundedText,
   formatEcosystemLeadsCsv,
@@ -10,50 +9,13 @@ import {
   type EcosystemLeadStage,
 } from "../src/lib/leads/ecosystemLeadsEngine.ts";
 
-const DATA_DIR = path.resolve(process.cwd(), "data");
-const STORE_PATH = path.join(DATA_DIR, "ecosystem-leads.json");
-const MAX_LEADS_STORED = 2000;
+const COLLECTION = "ecosystem_leads";
 
-interface EcosystemLeadsFile {
-  version: 1;
-  leads: EcosystemLeadRecord[];
-}
-
-function ensureStoreDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-}
-
-function readStore(): EcosystemLeadsFile {
-  ensureStoreDir();
-  if (!fs.existsSync(STORE_PATH)) {
-    return { version: 1, leads: [] };
-  }
-  try {
-    const raw = fs.readFileSync(STORE_PATH, "utf8");
-    const parsed = JSON.parse(raw) as Partial<EcosystemLeadsFile>;
-    if (Array.isArray(parsed.leads)) {
-      return { version: 1, leads: parsed.leads };
-    }
-    return { version: 1, leads: [] };
-  } catch {
-    return { version: 1, leads: [] };
-  }
-}
-
-function writeStoreAtomic(data: EcosystemLeadsFile) {
-  ensureStoreDir();
-  const tmpPath = `${STORE_PATH}.${crypto.randomBytes(4).toString("hex")}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
-  fs.renameSync(tmpPath, STORE_PATH);
-}
-
-export function createEcosystemLead(rawBody: unknown): {
+export async function createEcosystemLead(rawBody: unknown): Promise<{
   ok: boolean;
   lead?: EcosystemLeadRecord;
   error?: string;
-} {
+}> {
   const validated = validateEcosystemLeadInput(rawBody);
   if (!validated.ok || !validated.data) {
     return { ok: false, error: validated.error || "Dados inválidos." };
@@ -78,23 +40,16 @@ export function createEcosystemLead(rawBody: unknown): {
     internalNotes: "",
   };
 
-  const store = readStore();
-  store.leads.unshift(lead);
-  if (store.leads.length > MAX_LEADS_STORED) {
-    store.leads = store.leads.slice(0, MAX_LEADS_STORED);
-  }
-  writeStoreAtomic(store);
-
+  await getRecordStore().put(COLLECTION, lead.id, lead);
   return { ok: true, lead };
 }
 
-export function listEcosystemLeads(filters?: {
+export async function listEcosystemLeads(filters?: {
   category?: EcosystemLeadCategory | "todos";
   stage?: EcosystemLeadStage | "todos";
   q?: string;
-}): EcosystemLeadRecord[] {
-  const store = readStore();
-  let items = [...store.leads];
+}): Promise<EcosystemLeadRecord[]> {
+  let items = await getRecordStore().list<EcosystemLeadRecord>(COLLECTION);
 
   if (filters?.category && filters.category !== "todos") {
     items = items.filter((l) => l.category === filters.category);
@@ -117,13 +72,13 @@ export function listEcosystemLeads(filters?: {
   return items;
 }
 
-export function updateEcosystemLead(
+export async function updateEcosystemLead(
   id: string,
   patch: { stage?: EcosystemLeadStage; internalNotes?: string },
-): { ok: boolean; lead?: EcosystemLeadRecord; error?: string } {
-  const store = readStore();
-  const idx = store.leads.findIndex((l) => l.id === id);
-  if (idx === -1) {
+): Promise<{ ok: boolean; lead?: EcosystemLeadRecord; error?: string }> {
+  const store = getRecordStore();
+  const current = (await store.list<EcosystemLeadRecord>(COLLECTION, { match: { id }, limit: 1 }))[0];
+  if (!current) {
     return { ok: false, error: "Lead não encontrado." };
   }
 
@@ -133,7 +88,6 @@ export function updateEcosystemLead(
     "proposta",
     "parceiro_ativo",
   ];
-  const current = store.leads[idx];
   const nextStage =
     patch.stage && validStages.includes(patch.stage)
       ? patch.stage
@@ -150,24 +104,18 @@ export function updateEcosystemLead(
     updatedAt: new Date().toISOString(),
   };
 
-  store.leads[idx] = updated;
-  writeStoreAtomic(store);
+  await store.put(COLLECTION, id, updated);
   return { ok: true, lead: updated };
 }
 
-export function deleteEcosystemLead(id: string): boolean {
-  const store = readStore();
-  const before = store.leads.length;
-  store.leads = store.leads.filter((l) => l.id !== id);
-  if (store.leads.length === before) return false;
-  writeStoreAtomic(store);
-  return true;
+export async function deleteEcosystemLead(id: string): Promise<boolean> {
+  return getRecordStore().remove(COLLECTION, id);
 }
 
-export function exportEcosystemLeadsCsv(filters?: {
+export async function exportEcosystemLeadsCsv(filters?: {
   category?: EcosystemLeadCategory | "todos";
   stage?: EcosystemLeadStage | "todos";
   q?: string;
-}): string {
-  return formatEcosystemLeadsCsv(listEcosystemLeads(filters));
+}): Promise<string> {
+  return formatEcosystemLeadsCsv(await listEcosystemLeads(filters));
 }

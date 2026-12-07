@@ -317,7 +317,7 @@ export function createNr1Router(): express.Router {
     title: z.string().trim().max(180).optional(),
   });
 
-  router.post("/documents/generate", (req, res) => {
+  router.post("/documents/generate", async (req, res) => {
     const parsed = docGenSchema.safeParse(req.body ?? {});
     if (!parsed.success) {
       res.status(400).json({ error: "Parâmetros inválidos para geração documental." });
@@ -330,7 +330,7 @@ export function createNr1Router(): express.Router {
       dossie_aep: "Dossiê de Avaliação Ergonômica Preliminar (AEP)",
     };
     const title = parsed.data.title || kindLabels[parsed.data.kind] || `Documento Técnico NR-1 (${parsed.data.kind})`;
-    const saved = saveNr1Document({
+    const saved = await saveNr1Document({
       cycleId: parsed.data.cycle_id ?? "pilot-cycle-2026-q1",
       kind: parsed.data.kind,
       title,
@@ -355,8 +355,8 @@ export function createNr1Router(): express.Router {
     res.status(201).json({ ok: true, document: saved });
   });
 
-  router.get("/documents", (_req, res) => {
-    res.json({ documents: listNr1Documents() });
+  router.get("/documents", async (_req, res) => {
+    res.json({ documents: await listNr1Documents() });
   });
 
   router.post("/documents/pdf", (req, res) => {
@@ -388,7 +388,7 @@ export function createNr1Router(): express.Router {
     scores: z.record(z.string().max(60), z.number().min(0).max(100)),
   });
 
-  router.post("/respond/:token", (req, res) => {
+  router.post("/respond/:token", async (req, res) => {
     const token = typeof req.params.token === "string" ? req.params.token.trim().slice(0, 80) : "";
     if (!token || !/^[a-zA-Z0-9_-]{4,80}$/.test(token)) {
       res.status(400).json({ error: "Token de pesquisa inválido." });
@@ -399,7 +399,7 @@ export function createNr1Router(): express.Router {
       res.status(400).json({ error: "Respostas inválidas." });
       return;
     }
-    const saved = recordNr1SurveyResponse({
+    const saved = await recordNr1SurveyResponse({
       token,
       unitLabel: parsed.data.unitLabel,
       scores: parsed.data.scores,
@@ -407,13 +407,13 @@ export function createNr1Router(): express.Router {
     res.status(201).json({ ok: true, ...saved });
   });
 
-  router.get("/respond/:token/aggregate", (req, res) => {
+  router.get("/respond/:token/aggregate", async (req, res) => {
     const token = typeof req.params.token === "string" ? req.params.token.trim().slice(0, 80) : "";
     if (!token || !/^[a-zA-Z0-9_-]{4,80}$/.test(token)) {
       res.status(400).json({ error: "Token inválido." });
       return;
     }
-    res.json(getNr1SurveyAggregate(token));
+    res.json(await getNr1SurveyAggregate(token));
   });
 
   // 7. Isolated Corporate B2B Lead Intake
@@ -427,13 +427,13 @@ export function createNr1Router(): express.Router {
     notes: z.string().trim().max(600).optional(),
   });
 
-  router.post("/leads", (req, res) => {
+  router.post("/leads", async (req, res) => {
     const parsed = nr1LeadSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: parsed.error.issues[0]?.message || "Dados corporativos inválidos." });
       return;
     }
-    const saved = addNr1Lead(parsed.data);
+    const saved = await addNr1Lead(parsed.data);
     res.status(201).json({ ok: true, leadId: saved.id, createdAt: saved.createdAt });
   });
 
@@ -452,7 +452,7 @@ export function createNr1Router(): express.Router {
     nr1_enterprise: 3490,
   };
 
-  router.post("/billing/subscription", (req, res) => {
+  router.post("/billing/subscription", async (req, res) => {
     const parsed = subscriptionSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: "Dados de assinatura corporativa inválidos." });
@@ -460,7 +460,7 @@ export function createNr1Router(): express.Router {
     }
     const base = PLAN_PRICES[parsed.data.planCode] ?? 990;
     const amountBrl = parsed.data.billingCycle === "anual" ? Math.round(base * 0.82 * 12) : base;
-    const intent = createNr1SubscriptionIntent({
+    const intent = await createNr1SubscriptionIntent({
       planCode: parsed.data.planCode,
       companyName: parsed.data.companyName,
       email: parsed.data.email,
@@ -533,12 +533,12 @@ export function createNr1Router(): express.Router {
     next();
   };
 
-  router.get("/admin/leads", requireNr1Admin, (_req, res) => {
-    res.json({ leads: listNr1Leads() });
+  router.get("/admin/leads", requireNr1Admin, async (_req, res) => {
+    res.json({ leads: await listNr1Leads() });
   });
 
-  router.get("/admin/leads/export.csv", requireNr1Admin, (_req, res) => {
-    const csv = serializeNr1LeadsCsv(listNr1Leads());
+  router.get("/admin/leads/export.csv", requireNr1Admin, async (_req, res) => {
+    const csv = serializeNr1LeadsCsv(await listNr1Leads());
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader("Content-Disposition", 'attachment; filename="leads-corporativos-nr1.csv"');
     res.setHeader("Cache-Control", "no-store");

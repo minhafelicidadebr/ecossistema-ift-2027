@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { getRecordStore, isEphemeralProductionRuntime } from "./storage/record-store.ts";
 
 export type PermaZone = "atencao" | "desenvolvimento" | "forca";
 
@@ -35,7 +36,7 @@ interface AdminAuthRecord {
 }
 
 const DATA_DIR = path.resolve(process.cwd(), "data");
-const LEADS_FILE = path.resolve(DATA_DIR, "perma-leads.json");
+const COLLECTION = "perma_leads";
 const ADMIN_AUTH_FILE = path.resolve(DATA_DIR, "admin-leads-auth.json");
 
 // In-memory session signing key (persists for server lifetime; env override supported).
@@ -91,11 +92,24 @@ export function getAdminAuthStatus(): { configuredViaEnv: boolean; needsSetup: b
   if (envConfigured) {
     return { configuredViaEnv: true, needsSetup: false };
   }
+  if (isEphemeralProductionRuntime()) {
+    // Fechado: sem senha por variável de ambiente, ninguém entra nem reivindica.
+    return { configuredViaEnv: false, needsSetup: false };
+  }
   const stored = getStoredAuth();
   return { configuredViaEnv: false, needsSetup: !stored };
 }
 
 export function setupInitialAdminPasscode(passcode: string): { ok: boolean; error?: string } {
+  // Em produção (Cloud Run) o disco é temporário: uma senha "reivindicada" em
+  // arquivo sumiria na próxima publicação e a rota de setup reabriria para
+  // qualquer visitante. Em produção a senha vem só de ADMIN_LEADS_PASSCODE.
+  if (isEphemeralProductionRuntime()) {
+    return {
+      ok: false,
+      error: "Em produção, defina a senha administrativa pela variável ADMIN_LEADS_PASSCODE.",
+    };
+  }
   const status = getAdminAuthStatus();
   if (status.configuredViaEnv) {
     return { ok: false, error: "Senha administrativa já configurada via variável de ambiente." };
@@ -128,6 +142,7 @@ export function verifyAdminPasscode(passcode: string): boolean {
     return crypto.timingSafeEqual(a, b);
   }
 
+  if (isEphemeralProductionRuntime()) return false;
   const stored = getStoredAuth();
   if (!stored) return false;
   const derived = crypto.scryptSync(clean, stored.salt, 64);
@@ -175,8 +190,8 @@ export function verifyAdminBearerToken(authHeader?: string): boolean {
 
 // ─── Leads CRUD & Safe CSV Export ───────────────────────────────────────────
 
-export function listPermaLeads(): PermaLeadRecord[] {
-  const leads = readJsonSafe<PermaLeadRecord[]>(LEADS_FILE, []);
+export async function listPermaLeads(): Promise<PermaLeadRecord[]> {
+  const leads = await getRecordStore().list<PermaLeadRecord>(COLLECTION);
   return leads.sort((a, b) => (b.updatedAt || b.createdAt).localeCompare(a.updatedAt || a.createdAt));
 }
 
@@ -195,18 +210,20 @@ export interface UpsertPermaLeadInput {
   source?: string;
 }
 
-export function upsertPermaLead(input: UpsertPermaLeadInput): PermaLeadRecord {
-  const leads = readJsonSafe<PermaLeadRecord[]>(LEADS_FILE, []);
+export async function upsertPermaLead(input: UpsertPermaLeadInput): Promise<PermaLeadRecord> {
+  const store = getRecordStore();
   const now = new Date().toISOString();
   const normalizedEmail = input.email.trim().toLowerCase();
   const cleanName = input.name.trim();
 
-  const existingIndex = input.leadId
-    ? leads.findIndex((l) => l.id === input.leadId)
-    : leads.findIndex((l) => l.email === normalizedEmail && l.status === "iniciado");
+  const prev = (
+    await store.list<PermaLeadRecord>(COLLECTION, {
+      match: input.leadId ? { id: input.leadId } : { email: normalizedEmail, status: "iniciado" },
+      limit: 1,
+    })
+  )[0];
 
-  if (existingIndex >= 0) {
-    const prev = leads[existingIndex];
+  if (prev) {
     const updated: PermaLeadRecord = {
       ...prev,
       updatedAt: now,
@@ -230,8 +247,7 @@ export function upsertPermaLead(input: UpsertPermaLeadInput): PermaLeadRecord {
       recommendedAxis:
         input.recommendedAxis !== undefined ? input.recommendedAxis : prev.recommendedAxis,
     };
-    leads[existingIndex] = updated;
-    writeJsonAtomic(LEADS_FILE, leads);
+    await store.put(COLLECTION, updated.id, updated);
     return updated;
   }
 
@@ -259,17 +275,12 @@ export function upsertPermaLead(input: UpsertPermaLeadInput): PermaLeadRecord {
     source: input.source || "teste_cientifico_felicidade_perma_v",
   };
 
-  leads.unshift(created);
-  writeJsonAtomic(LEADS_FILE, leads.slice(0, 5000));
+  await store.put(COLLECTION, created.id, created);
   return created;
 }
 
-export function deletePermaLead(id: string): boolean {
-  const leads = readJsonSafe<PermaLeadRecord[]>(LEADS_FILE, []);
-  const next = leads.filter((l) => l.id !== id);
-  if (next.length === leads.length) return false;
-  writeJsonAtomic(LEADS_FILE, next);
-  return true;
+export async function deletePermaLead(id: string): Promise<boolean> {
+  return getRecordStore().remove(COLLECTION, id);
 }
 
 function escapeCsvCell(value: string | number | null | undefined): string {
