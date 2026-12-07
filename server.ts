@@ -27,6 +27,7 @@ import {
   verifyAdminBearerToken,
   verifyAdminPasscode,
 } from "./server/perma-leads-store.ts";
+import { requireAlegriaAccess } from "./server/alegria-access.ts";
 import {
   createEcosystemLead,
   deleteEcosystemLead,
@@ -446,7 +447,10 @@ async function startServer() {
   });
 
   // 1. Unified Context-Aware Structured Chat (Dock across all 3 apps)
-  app.post("/api/alegria/chat", async (req, res) => {
+  // IA só com login e cota diária do plano (ver server/alegria-access.ts).
+  const alegriaAccess = requireAlegriaAccess();
+
+  app.post("/api/alegria/chat", alegriaAccess, async (req, res) => {
     try {
       const bodyObj = (req.body ?? {}) as Record<string, unknown>;
       const rawMessage = typeof bodyObj.message === "string" ? bodyObj.message.trim().slice(0, 1200) : "";
@@ -522,7 +526,7 @@ async function startServer() {
   });
 
   // 2. Real-Time SSE Streaming Chat (Hero AlegrIA LIVE, /alegria, Curso 7 Eixos study hero)
-  app.post("/api/alegria/stream", async (req, res) => {
+  app.post("/api/alegria/stream", alegriaAccess, async (req, res) => {
     const bodyObj = (req.body ?? {}) as Record<string, unknown>;
     const messages = sanitizeHistory(bodyObj.messages);
     const pathname = typeof bodyObj.pathname === "string" ? bodyObj.pathname.slice(0, 200) : "/ciencia-do-bem-estar";

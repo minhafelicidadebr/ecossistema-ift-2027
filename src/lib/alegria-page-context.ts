@@ -3,6 +3,7 @@ import {
   type CuratedKnowledgeEntry,
   type KnowledgeEntryIconKey,
 } from "@/lib/alegria-knowledge-bank";
+import { getAlegriaAuthHeaders } from "@/lib/alegria-auth-headers";
 
 export type EcosystemAppId = "portal" | "bem-estar" | "curso-7-eixos" | "escolas" | "demo" | "dashboard";
 export type ChatMenuTab = "pagina" | "comparar" | "pratica" | "escolas";
@@ -1536,7 +1537,7 @@ export async function requestAlegriaStructuredReply(params: {
   try {
     const res = await fetch("/api/alegria/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await getAlegriaAuthHeaders()) },
       body: JSON.stringify(params),
     });
     if (res.ok) {

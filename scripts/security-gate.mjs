@@ -432,6 +432,26 @@ if (existsSync(alegriaPage)) {
   }
 }
 
+// As rotas de IA do servidor Express (Cloud Run) chamam o Gemini direto: sem
+// esta guarda, qualquer visitante gera custo sem teto. Exige login + cota do
+// plano via enforce_ai_usage_limit, com o JWT do próprio usuário (sem service role).
+const expressServer = "server.ts";
+if (existsSync(expressServer)) {
+  const text = readIfExists(expressServer);
+  for (const route of ["/api/alegria/chat", "/api/alegria/stream"]) {
+    if (text.includes(`app.post("${route}"`) && !text.includes(`app.post("${route}", alegriaAccess,`)) {
+      fail(`Express AI route ${route} must be guarded by requireAlegriaAccess (login + plan quota)`);
+    }
+  }
+}
+const alegriaAccessModule = "server/alegria-access.ts";
+if (existsSync(expressServer)) {
+  const text = readIfExists(alegriaAccessModule);
+  if (!text.includes("rpc/enforce_ai_usage_limit") || /SERVICE_ROLE/.test(text)) {
+    fail("server/alegria-access.ts must enforce quota via enforce_ai_usage_limit with the user JWT, never the service role");
+  }
+}
+
 const alegriaHero = "src/components/landing/HeroAlegriaLive.tsx";
 if (existsSync(alegriaHero)) {
   const text = readIfExists(alegriaHero);
