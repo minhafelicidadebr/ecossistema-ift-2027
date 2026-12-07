@@ -1282,6 +1282,10 @@ export type Database = {
         Args: { _entity: string; _entity_id: string }
         Returns: Json
       }
+      assert_server_store_secret: {
+        Args: { p_secret: string }
+        Returns: undefined
+      }
       can_access_pedagogical_class: {
         Args: { _class_id: string }
         Returns: boolean
