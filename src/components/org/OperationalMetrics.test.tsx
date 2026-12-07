@@ -48,12 +48,12 @@ afterEach(() => {
 describe("TRUST-1.3 — stale response and cache isolation", () => {
     it("resposta A atrasada não sobrescreve B", async () => {
         const requests = new Map<string, ReturnType<typeof deferred<{ data: Metrics; error: null }>>>();
-        vi.mocked(supabase.rpc).mockImplementation((_name, args) => {
+        vi.mocked(supabase.rpc).mockImplementation(((_name: string, args: unknown) => {
             const orgId = (args as { _organization_id: string })._organization_id;
             const request = deferred<{ data: Metrics; error: null }>();
             requests.set(orgId, request);
             return request.promise;
-        });
+        }) as never);
         const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
         const view = render(
             <OperationalMetrics userId="user-a" organizationId="org-a" />,
@@ -71,14 +71,14 @@ describe("TRUST-1.3 — stale response and cache isolation", () => {
 
     it("A → B → A → C termina em C mesmo com A/B resolvendo depois", async () => {
         const requests = new Map<string, ReturnType<typeof deferred<{ data: Metrics; error: null }>>>();
-        vi.mocked(supabase.rpc).mockImplementation((_name, args) => {
+        vi.mocked(supabase.rpc).mockImplementation(((_name: string, args: unknown) => {
             const orgId = (args as { _organization_id: string })._organization_id;
             const existing = requests.get(orgId);
             if (existing) return existing.promise;
             const request = deferred<{ data: Metrics; error: null }>();
             requests.set(orgId, request);
             return request.promise;
-        });
+        }) as never);
         const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
         const view = render(<OperationalMetrics userId="user-a" organizationId="org-a" />, {
             wrapper: wrapper(client),
@@ -122,7 +122,7 @@ describe("TRUST-1.3 — stale response and cache isolation", () => {
         vi.mocked(supabase.rpc).mockResolvedValue({
             data: null,
             error: { message: "denied B" },
-        });
+        } as never);
         const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
         client.setQueryData(
             institutionalQueryKeys.operationalMetrics("user-a", "org-a"),
