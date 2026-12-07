@@ -67,9 +67,15 @@ const WELCOME_MESSAGE: Msg = {
 };
 
 async function streamChat({ messages, moduleContext, onDelta, onDone, onError }: { messages: Msg[]; moduleContext?: string; onDelta: (t: string) => void; onDone: () => void; onError: (msg: string) => void }) {
+  // A IA ao vivo exige login: o servidor confere a sessão e desconta a cota do plano.
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.access_token) {
+    onError("Entre na sua conta para conversar com a AlegrIA ao vivo.");
+    return;
+  }
   const resp = await fetch(CHAT_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
     body: JSON.stringify({
       pathname: "/ciencia-do-bem-estar",
       messages,

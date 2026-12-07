@@ -4,6 +4,8 @@ import { Sparkles, Send, Loader2, ArrowRight, Brain, BookOpen, Quote } from "luc
 import { useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import AlegriaAvatar from "@/components/AlegriaAvatar";
+import { supabase } from "@/integrations/supabase/client";
+import { buildLocalPreview } from "@/lib/alegria-local-preview";
 
 const SUGGESTED = [
   { q: "Estou ansioso com o vestibular", tag: "Ansiedade", tagClass: "text-[#BE123C] dark:text-[#FB923C]" },
@@ -66,10 +68,20 @@ export default function HeroAlegriaLive() {
     abortRef.current = controller;
 
     try {
+      // Sem login: prévia local com o acervo verificado, sem chamar a IA.
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        setResponse(buildLocalPreview(q));
+        return;
+      }
+
       const res = await fetch("/api/alegria/stream", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
         },
         body: JSON.stringify({
           pathname: "/ciencia-do-bem-estar",

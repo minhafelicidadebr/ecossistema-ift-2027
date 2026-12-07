@@ -27,6 +27,14 @@ import {
   verifyAdminBearerToken,
   verifyAdminPasscode,
 } from "./server/perma-leads-store.ts";
+import { requireAlegriaAccess, resolveAlegriaAccessConfig } from "./server/alegria-access.ts";
+import {
+  createAlegriaAiClient,
+  describeMissingAiConfig,
+  isAlegriaAiConfigured,
+  resolveAlegriaAiConfig,
+} from "./server/alegria-provider.ts";
+import { decideAlegriaAiRoute } from "./server/alegria-free-tier-guard.ts";
 import {
   createEcosystemLead,
   deleteEcosystemLead,
@@ -76,21 +84,14 @@ function resolvePort(): number {
 }
 
 const PORT = resolvePort();
-const GEMINI_MODEL = "gemini-4-hydrogen";
-const GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite";
+// Provedor, camada (gratuita/paga) e modelos vêm de variáveis de ambiente
+// (ver server/alegria-provider.ts). Trocar para o Vertex AI não exige código.
+const ALEGRIA_AI = resolveAlegriaAiConfig();
+const GEMINI_MODEL = ALEGRIA_AI.model;
+const GEMINI_FALLBACK_MODEL = ALEGRIA_AI.fallbackModel;
 
 function createGeminiClient(): GoogleGenAI | null {
-  const rawKey = process.env.GEMINI_API_KEY?.trim();
-  const apiKey = rawKey ? rawKey.replace(/^["']|["']$/g, "").trim() : "";
-  if (!apiKey) return null;
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        "User-Agent": "aistudio-build",
-      },
-    },
-  });
+  return createAlegriaAiClient(ALEGRIA_AI);
 }
 
 function isAuthOrBillingError(err: unknown): boolean {
@@ -390,7 +391,9 @@ async function startServer() {
     res.json({
       ok: true,
       model: GEMINI_MODEL,
-      aiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      aiProvider: ALEGRIA_AI.provider,
+      aiTier: ALEGRIA_AI.tier,
+      aiConfigured: isAlegriaAiConfigured(ALEGRIA_AI),
       ragVersion: getKnowledgeCorpusStats().version,
     });
   });
@@ -446,7 +449,11 @@ async function startServer() {
   });
 
   // 1. Unified Context-Aware Structured Chat (Dock across all 3 apps)
-  app.post("/api/alegria/chat", async (req, res) => {
+  // IA só com login e cota diária do plano (ver server/alegria-access.ts).
+  const alegriaAccessConfig = resolveAlegriaAccessConfig();
+  const alegriaAccess = requireAlegriaAccess(alegriaAccessConfig);
+
+  app.post("/api/alegria/chat", alegriaAccess, async (req, res) => {
     try {
       const bodyObj = (req.body ?? {}) as Record<string, unknown>;
       const rawMessage = typeof bodyObj.message === "string" ? bodyObj.message.trim().slice(0, 1200) : "";
@@ -474,24 +481,38 @@ async function startServer() {
         return;
       }
 
-      const ai = createGeminiClient();
-      if (!ai) {
-        res.status(503).json({
-          error: "A integração com a IA Gemini ainda não está configurada (GEMINI_API_KEY ausente em Settings > Secrets).",
-        });
+      const fallback = buildVerifiedFallbackReply(rawMessage, pathname, activeTab);
+
+      // Camada gratuita: só adultos e sem conteúdo sensível chegam ao modelo
+      // (ver server/alegria-free-tier-guard.ts). O resto recebe o acervo verificado.
+      const aiRoute = await decideAlegriaAiRoute({
+        provider: ALEGRIA_AI.provider,
+        tier: ALEGRIA_AI.tier,
+        authorizationHeader: req.headers.authorization,
+        accessConfig: alegriaAccessConfig,
+        userTexts: [rawMessage, ...history.filter((m) => m.role === "user").map((m) => m.content)],
+      });
+      if (aiRoute.mode === "verified") {
+        res.json({ ...fallback, servedBy: "acervo-verificado", servedReason: aiRoute.reason });
         return;
       }
 
-      const fallback = buildVerifiedFallbackReply(rawMessage, pathname, activeTab);
-      const systemInstruction = buildStructuredSystemPrompt(routeSkill, activeTab, rawMessage, pathname, depth);
+      const ai = createGeminiClient();
+      if (!ai) {
+        res.status(503).json({ error: describeMissingAiConfig(ALEGRIA_AI) });
+        return;
+      }
+
+      const safeMessage = aiRoute.prepare(rawMessage);
+      const systemInstruction = buildStructuredSystemPrompt(routeSkill, activeTab, safeMessage, pathname, depth);
       const contents = [
         ...history.map((m) => ({
           role: m.role === "assistant" ? "model" : "user",
-          parts: [{ text: m.content }],
+          parts: [{ text: aiRoute.prepare(m.content) }],
         })),
         {
           role: "user",
-          parts: [{ text: rawMessage }],
+          parts: [{ text: safeMessage }],
         },
       ];
 
@@ -522,7 +543,7 @@ async function startServer() {
   });
 
   // 2. Real-Time SSE Streaming Chat (Hero AlegrIA LIVE, /alegria, Curso 7 Eixos study hero)
-  app.post("/api/alegria/stream", async (req, res) => {
+  app.post("/api/alegria/stream", alegriaAccess, async (req, res) => {
     const bodyObj = (req.body ?? {}) as Record<string, unknown>;
     const messages = sanitizeHistory(bodyObj.messages);
     const pathname = typeof bodyObj.pathname === "string" ? bodyObj.pathname.slice(0, 200) : "/ciencia-do-bem-estar";
@@ -564,25 +585,46 @@ async function startServer() {
       return;
     }
 
+    // Camada gratuita: só adultos e sem conteúdo sensível chegam ao modelo
+    // (ver server/alegria-free-tier-guard.ts). O resto recebe o acervo verificado.
+    const aiRoute = await decideAlegriaAiRoute({
+      provider: ALEGRIA_AI.provider,
+      tier: ALEGRIA_AI.tier,
+      authorizationHeader: req.headers.authorization,
+      accessConfig: alegriaAccessConfig,
+      userTexts: messages.filter((m) => m.role === "user").map((m) => m.content),
+    });
+    if (aiRoute.mode === "verified") {
+      const verified = buildVerifiedFallbackReply(lastUserMessage, pathname, "pagina");
+      const verifiedText = [verified.empathyLead, verified.body].filter(Boolean).join("\n\n");
+      res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+      res.setHeader("Cache-Control", "no-cache, no-transform");
+      res.setHeader("Connection", "keep-alive");
+      res.setHeader("X-AlegrIA-Served-By", "acervo-verificado");
+      res.flushHeaders?.();
+      res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: verifiedText } }] })}\n\n`);
+      res.write("data: [DONE]\n\n");
+      res.end();
+      return;
+    }
+
     const ai = createGeminiClient();
     if (!ai) {
-      res.status(503).json({
-        error: "A integração com a IA Gemini ainda não está configurada (GEMINI_API_KEY ausente em Settings > Secrets).",
-      });
+      res.status(503).json({ error: describeMissingAiConfig(ALEGRIA_AI) });
       return;
     }
 
     try {
       const systemInstruction = buildStreamSystemPrompt(
         routeSkill,
-        moduleContext,
-        lastUserMessage,
+        moduleContext ? aiRoute.prepare(moduleContext) : moduleContext,
+        aiRoute.prepare(lastUserMessage),
         pathname,
         depth,
       );
       const contents = messages.map((m) => ({
         role: m.role === "assistant" ? "model" : "user",
-        parts: [{ text: m.content }],
+        parts: [{ text: aiRoute.prepare(m.content) }],
       }));
 
       const stream = await generateStreamResilient(ai, {

@@ -6,6 +6,7 @@ import {
 } from "@/lib/knowledge";
 import { matchCuratedKnowledgeAnswer } from "@/lib/alegria-knowledge-bank";
 import type { CognitiveDepth } from "@/lib/alegria-page-context";
+import { getAlegriaAuthHeaders } from "@/lib/alegria-auth-headers";
 
 export interface AxisModuleChatMeta {
   id: string;
@@ -245,6 +246,7 @@ export const useAlegriaChat = (
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            ...(await getAlegriaAuthHeaders()),
           },
           body: JSON.stringify({
             pathname: axisPath,

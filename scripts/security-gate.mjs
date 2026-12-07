@@ -432,6 +432,48 @@ if (existsSync(alegriaPage)) {
   }
 }
 
+// As rotas de IA do servidor Express (Cloud Run) chamam o Gemini direto: sem
+// esta guarda, qualquer visitante gera custo sem teto. Exige login + cota do
+// plano via enforce_ai_usage_limit, com o JWT do próprio usuário (sem service role).
+const expressServer = "server.ts";
+if (existsSync(expressServer)) {
+  const text = readIfExists(expressServer);
+  for (const route of ["/api/alegria/chat", "/api/alegria/stream"]) {
+    if (text.includes(`app.post("${route}"`) && !text.includes(`app.post("${route}", alegriaAccess,`)) {
+      fail(`Express AI route ${route} must be guarded by requireAlegriaAccess (login + plan quota)`);
+    }
+  }
+}
+const alegriaAccessModule = "server/alegria-access.ts";
+if (existsSync(expressServer)) {
+  const text = readIfExists(alegriaAccessModule);
+  if (!text.includes("rpc/enforce_ai_usage_limit") || /SERVICE_ROLE/.test(text)) {
+    fail("server/alegria-access.ts must enforce quota via enforce_ai_usage_limit with the user JWT, never the service role");
+  }
+}
+
+// Camada gratuita da Gemini API: só adultos confirmados no servidor e sem
+// conteúdo sensível chegam ao modelo; padrão é "free" (travas ligadas).
+if (existsSync(expressServer)) {
+  const text = readIfExists(expressServer);
+  const guardCalls = (text.match(/await decideAlegriaAiRoute\(/g) || []).length;
+  if (text.includes('app.post("/api/alegria/chat"') && guardCalls < 2) {
+    fail("Express AlegrIA routes must call decideAlegriaAiRoute (free-tier guard) in /chat and /stream");
+  }
+  const guard = readIfExists("server/alegria-free-tier-guard.ts");
+  if (
+    !guard.includes("rpc/get_my_guardian_consent_status") ||
+    !guard.includes('reason === "adult"') ||
+    /SERVICE_ROLE/.test(guard)
+  ) {
+    fail("server/alegria-free-tier-guard.ts must confirm adulthood server-side with the user JWT (no service role)");
+  }
+  const provider = readIfExists("server/alegria-provider.ts");
+  if (!provider.includes('=== "paid" ? "paid" : "free"')) {
+    fail("server/alegria-provider.ts must default ALEGRIA_AI_TIER to free (guards on unless explicitly paid)");
+  }
+}
+
 const alegriaHero = "src/components/landing/HeroAlegriaLive.tsx";
 if (existsSync(alegriaHero)) {
   const text = readIfExists(alegriaHero);
