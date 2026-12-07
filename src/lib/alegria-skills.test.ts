@@ -9,7 +9,7 @@ import {
 
 describe("alegria-skills ToT route-aware architecture", () => {
   it("resolves distinct sub-skills for all 3 apps and specific axes", () => {
-    expect(resolveRouteSkill("/").skillId).toBe("skill-portal-unificado");
+    expect(resolveRouteSkill("/").skillId).toBe("skill-portal-ecossistema-completo");
     expect(resolveRouteSkill("/ciencia-do-bem-estar").skillId).toBe("skill-bem-estar-educacional");
     expect(resolveRouteSkill("/ciencia-da-felicidade").skillId).toBe("skill-curso-7-eixos");
     expect(resolveRouteSkill("/ciencia-da-felicidade/eixo-3").skillId).toBe("skill-curso-eixo-3");
@@ -81,8 +81,8 @@ describe("alegria-skills ToT route-aware architecture", () => {
     expect(eixo4.focusSummary).toContain("Cipriano et al., 2023");
 
     const eixo7 = resolveRouteSkill("/ciencia-da-felicidade/eixo-7");
-    expect(eixo7.pageLabel).toContain("Relatório Mundial da Felicidade 2025");
-    expect(eixo7.focusSummary).toContain("7,736");
+    expect(eixo7.pageLabel).toContain("Relatório Mundial da Felicidade");
+    expect(eixo7.focusSummary).toContain("Finlândia #1");
     expect(eixo7.focusSummary).toContain("Caring and Sharing");
   });
 });

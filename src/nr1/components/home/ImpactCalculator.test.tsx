@@ -8,7 +8,7 @@ describe("ImpactCalculator", () => {
 
     expect(screen.getByRole("heading", { name: "Simulador de custos organizacionais" })).toBeInTheDocument();
     expect(screen.getByText(/não é previsão financeira, ROI ou auditoria/i)).toBeInTheDocument();
-    expect(screen.getByText("Custo anual sob estas premissas")).toBeInTheDocument();
+    expect(screen.getByText("Custo anual ilustrativo sob estas premissas")).toBeInTheDocument();
     expect(screen.getByText(/Próximo passo responsável/i)).toBeInTheDocument();
     expect(screen.queryByText(/ROI Potencial/i)).not.toBeInTheDocument();
   });

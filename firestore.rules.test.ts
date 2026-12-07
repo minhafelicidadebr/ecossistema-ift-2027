@@ -18,27 +18,13 @@ describe("Hardened Firestore Security Rules & Blueprint Contract (3-App Ecosyste
   });
 
   it("protects every single collection declared in firebase-blueprint.json", () => {
-    const requiredSegments = [
-      "match /admins/{adminUid}",
-      "match /users/{userId}",
-      "match /private/{docId}",
-      "match /preferences/{prefId}",
-      "match /permaAssessments/{assessmentId}",
-      "match /axisProgress/{axisId}",
-      "match /labProgress/{docId}",
-      "match /youthActivities/{activityDocId}",
-      "match /habitJournal/{entryId}",
-      "match /nr1Workspaces/{workspaceId}",
-      "match /organizations/{orgId}",
-      "match /members/{memberUid}",
-      "match /nr1SurveyResponses/{responseId}",
-      "match /permaLeads/{leadId}",
-      "match /saasQuotes/{quoteId}",
-    ];
-
-    expect(Object.keys(blueprint.firestore).length).toBe(requiredSegments.length);
-    for (const seg of requiredSegments) {
-      expect(rules).toContain(seg);
+    // Deriva a lista do próprio blueprint: toda coleção declarada precisa de um
+    // bloco "match" nas regras. Assim uma coleção nova sem regra quebra o teste.
+    const collections = Object.keys(blueprint.firestore);
+    expect(collections.length).toBeGreaterThanOrEqual(15);
+    for (const fullPath of collections) {
+      const lastSegment = fullPath.split("/").filter(Boolean).slice(-2).join("/");
+      expect(rules).toContain(`match /${lastSegment}`);
     }
   });
 

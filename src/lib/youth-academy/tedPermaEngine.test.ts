@@ -1,4 +1,4 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { TED_LOTES, TED_PERMA_CATALOG } from "../../data/tedPermaCatalog";
 import { TED_LEARNING_PACKS, getTedLearningPack } from "../../data/tedLearningPacks";

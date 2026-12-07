@@ -682,7 +682,7 @@ export function SlideDeck15Preview() {
 
         window.speechSynthesis.speak(utterance);
       } else {
-        fallbackTimerRef.current = window.setTimeout(() => {
+        fallbackTimerRef.current = globalThis.window.setTimeout(() => {
           speakTurnAt(index + 1, rate);
         }, Math.max(3000, (turn.durationSec * 1000) / rate));
       }

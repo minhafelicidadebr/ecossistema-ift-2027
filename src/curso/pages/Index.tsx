@@ -486,7 +486,7 @@ const CurriculumPillarsSection = () => {
                             >
                               <p
                                 className="font-mono text-base font-bold tabular-nums"
-                                style={{ color: petal.inkHex }}
+                                style={{ color: petal.hex }}
                               >
                                 <span className="dark:text-[#FFBD0C]">{item.stat}</span>
                               </p>

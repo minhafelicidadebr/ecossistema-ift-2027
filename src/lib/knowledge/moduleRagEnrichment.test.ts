@@ -1,4 +1,4 @@
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import assert from "node:assert/strict";
 import {
   ACADEMIC_OPEN_RESOURCES,
@@ -125,13 +125,15 @@ describe("Motor SM-2 de Repetição Espaçada", () => {
 });
 
 describe("AlegrIA 10 Specialist Skills & Neuroaprendizagem", () => {
-  it("expõe 10 Specialist Skills e 203 itens auditados no corpus RAG v4.0", () => {
+  it("expõe 10 Specialist Skills e pelo menos 203 itens auditados no corpus RAG v4.0", () => {
     assert.equal(ALEGRIA_SPECIALIST_SKILLS.length, 10);
     const stats = getKnowledgeCorpusStats();
     assert.equal(stats.totals.specialistSkills, 10);
     assert.equal(stats.totals.tier1AcademicExpansion, 28);
     assert.equal(stats.totals.academicOpenResources, 21);
-    assert.equal(stats.totals.indexedTotal, 203);
+    // O corpus cresce com novas fontes; a soma exata por camada é conferida em
+    // hybrid-rag-paa.test.ts. Aqui garantimos só que nada foi perdido.
+    assert.ok(stats.totals.indexedTotal >= 203);
   });
 
   it("aciona as 4 novas skills de neuroaprendizagem e o modo socrático no servidor", () => {
