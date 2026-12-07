@@ -141,6 +141,7 @@ describe("Compatibilidade Real: Zod 4 + @hookform/resolvers 5 + React Hook Form 
     it("1. mantém versões compatíveis e reproduzíveis entre package.json, package-lock.json e node_modules", () => {
         const pkg = JSON.parse(readFileSync("package.json", "utf8")) as {
             dependencies: Record<string, string>;
+            devDependencies: Record<string, string>;
         };
         const lock = JSON.parse(readFileSync("package-lock.json", "utf8")) as {
             packages: Record<
@@ -154,9 +155,13 @@ describe("Compatibilidade Real: Zod 4 + @hookform/resolvers 5 + React Hook Form 
         };
 
         expect(pkg.dependencies.zod).toBe("^4.6.7");
-        expect(pkg.dependencies["@hookform/resolvers"]).toBe("^5.9.2");
+        // O front é empacotado pelo Vite, então as libs de UI ficam em devDependencies
+        // (o servidor de produção só instala express, zod e @google/genai).
+        expect(pkg.devDependencies["@hookform/resolvers"]).toBe("^5.9.2");
         expect(lock.packages[""].dependencies?.zod).toBe("^4.6.7");
-        expect(lock.packages[""].dependencies?.["@hookform/resolvers"]).toBe("^5.9.2");
+        expect(
+            (lock.packages[""] as { devDependencies?: Record<string, string> }).devDependencies?.["@hookform/resolvers"],
+        ).toBe("^5.9.2");
 
         const lockedZod = lock.packages["node_modules/zod"]?.version ?? "";
         const lockedResolvers = lock.packages["node_modules/@hookform/resolvers"]?.version ?? "";

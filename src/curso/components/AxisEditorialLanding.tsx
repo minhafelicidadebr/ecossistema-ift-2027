@@ -740,7 +740,7 @@ const AxisEditorialLanding = ({
           <EducatorStudioModuleBanner
             variant="editorial"
             moduleKey={`felicidade:${modules[0]?.id ?? `m${axisNumber}-1`}`}
-            moduleLabel={`Formação ${pillarIndex} · ${axisMeta.shortTitle}`}
+            moduleLabel={`Formação ${pillarIndex} · ${axisMeta.title}`}
             moduleTitle={modules[0]?.title ?? axisMeta.title}
             programLabel={`Formação ${pillarIndex} · Ciência da Felicidade`}
             headline={`Professor(a), quer criar sua própria aula sobre a Formação ${pillarIndex}?`}

@@ -322,7 +322,7 @@ export async function downloadRouletteGiftPdf({
     // Ação de Impacto Positivo
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9.0);
-    const actLines = doc.splitTextToSize(tierPrize.actionPrompt, 144).slice(0, 3);
+    const actLines = doc.splitTextToSize(tierPrize.nextActionHint, 144).slice(0, 3);
     const actBoxH = Math.max(22, actLines.length * 4.8 + 11);
     doc.setFillColor(255, 253, 248);
     doc.setDrawColor(214, 198, 162);

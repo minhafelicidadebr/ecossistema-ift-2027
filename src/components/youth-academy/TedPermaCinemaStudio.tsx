@@ -1069,7 +1069,7 @@ export default function TedPermaCinemaStudio({
                 <span className="font-mono text-muted-foreground">Transferência prática</span>
                 <button
                   type="button"
-                  onClick={() => handleOpenTool("/challenge21")}
+                  onClick={() => handleOpenShortcut("/ciencia-da-felicidade/lab/desafio-21", "/challenge21")}
                   className="font-semibold text-foreground hover:text-[#0F766E] dark:hover:text-[#5EEAD4] inline-flex items-center gap-1 whitespace-nowrap transition-colors"
                 >
                   <span>Registrar hábito</span>

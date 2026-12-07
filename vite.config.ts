@@ -4,6 +4,10 @@ import { VitePWA } from "vite-plugin-pwa";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// O CLI do Vite (vite / vite preview) só atende hosts locais. O preview do
+// AI Studio passa pelo server.ts (middleware), que tem configuração própria.
+const ALLOWED_HOSTS = ["localhost", "127.0.0.1"];
+
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 // https://vitejs.dev/config/
@@ -11,14 +15,14 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
     port: 3000,
-    allowedHosts: true,
+    allowedHosts: ALLOWED_HOSTS,
     hmr: false,
     ws: false,
   },
   preview: {
     host: "0.0.0.0",
     port: 3000,
-    allowedHosts: true,
+    allowedHosts: ALLOWED_HOSTS,
   },
   plugins: [
     react(),

@@ -1,4 +1,4 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import {
   AUDIENCE_DOORS,
@@ -137,9 +137,11 @@ test("query param parser supports deep links and ?autostart=1 safely", () => {
 
 test("Hero Solar Motion Showcase maps 1-to-1 to all 6 audience doors with clean public copy", async () => {
   const { HERO_SOLAR_SLIDES } = await import("./heroShowcaseData");
-  assert.equal(HERO_SOLAR_SLIDES.length, 6);
+  // Slide de abertura institucional (sem porta de público) + 1 slide por porta.
+  assert.equal(HERO_SOLAR_SLIDES.length, AUDIENCE_DOORS.length + 1);
+  assert.equal(HERO_SOLAR_SLIDES[0].audienceId, null);
   assert.deepEqual(
-    HERO_SOLAR_SLIDES.map((s) => s.audienceId),
+    HERO_SOLAR_SLIDES.slice(1).map((s) => s.audienceId),
     AUDIENCE_DOORS.map((d) => d.id),
   );
   for (const slide of HERO_SOLAR_SLIDES) {

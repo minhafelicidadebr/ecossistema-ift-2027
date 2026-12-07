@@ -73,7 +73,9 @@ export function evaluateDataGate(
   policy: DataPolicy = runtimeDataPolicy,
 ): DataGateStatus {
   const requestedMode = requestedModeFrom(environment);
-  const targetKind = classifyDataTarget(target || DEFAULT_LOCAL_TARGET);
+  // Alvo vazio é configuração ausente: falha fechada (o padrão local só entra
+  // quando a variável nem existe, em runtimeDataGateStatus abaixo).
+  const targetKind = classifyDataTarget(target);
 
   if (targetKind === "invalid") {
     return {

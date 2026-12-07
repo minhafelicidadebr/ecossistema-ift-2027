@@ -810,49 +810,67 @@ export type Database = {
       organization_subscriptions: {
         Row: {
           billing_interval: string
+          billing_mode: string
           created_at: string
           current_period_end: string | null
           current_period_start: string
+          dunning_stage: string
           external_subscription_id: string | null
+          grace_period_ends_at: string | null
           id: string
+          invoice_nfse_ref: string | null
           max_seats: number
           metadata: Json | null
+          mp_preapproval_id: string | null
           organization_id: string | null
           organization_name: string
           owner_id: string
           plan_id: string
+          seat_change_history: Json
           status: string
           updated_at: string
         }
         Insert: {
           billing_interval?: string
+          billing_mode?: string
           created_at?: string
           current_period_end?: string | null
           current_period_start?: string
+          dunning_stage?: string
           external_subscription_id?: string | null
+          grace_period_ends_at?: string | null
           id?: string
+          invoice_nfse_ref?: string | null
           max_seats?: number
           metadata?: Json | null
+          mp_preapproval_id?: string | null
           organization_id?: string | null
           organization_name: string
           owner_id: string
           plan_id: string
+          seat_change_history?: Json
           status?: string
           updated_at?: string
         }
         Update: {
           billing_interval?: string
+          billing_mode?: string
           created_at?: string
           current_period_end?: string | null
           current_period_start?: string
+          dunning_stage?: string
           external_subscription_id?: string | null
+          grace_period_ends_at?: string | null
           id?: string
+          invoice_nfse_ref?: string | null
           max_seats?: number
           metadata?: Json | null
+          mp_preapproval_id?: string | null
           organization_id?: string | null
           organization_name?: string
           owner_id?: string
           plan_id?: string
+          seat_change_history?: Json
           status?: string
           updated_at?: string
         }
@@ -940,6 +958,7 @@ export type Database = {
         Row: {
           amount_brl_cents: number
           billing_interval: string
+          billing_mode: string
           claim_token: string
           contact_email: string | null
           contact_name: string | null
@@ -948,6 +967,7 @@ export type Database = {
           id: string
           kind: string
           mp_payment_id: string | null
+          mp_preapproval_id: string | null
           mp_preference_id: string | null
           plan_slug: string
           seats_schools: number | null
@@ -959,6 +979,7 @@ export type Database = {
         Insert: {
           amount_brl_cents: number
           billing_interval: string
+          billing_mode?: string
           claim_token?: string
           contact_email?: string | null
           contact_name?: string | null
@@ -967,6 +988,7 @@ export type Database = {
           id?: string
           kind: string
           mp_payment_id?: string | null
+          mp_preapproval_id?: string | null
           mp_preference_id?: string | null
           plan_slug: string
           seats_schools?: number | null
@@ -978,6 +1000,7 @@ export type Database = {
         Update: {
           amount_brl_cents?: number
           billing_interval?: string
+          billing_mode?: string
           claim_token?: string
           contact_email?: string | null
           contact_name?: string | null
@@ -986,6 +1009,7 @@ export type Database = {
           id?: string
           kind?: string
           mp_payment_id?: string | null
+          mp_preapproval_id?: string | null
           mp_preference_id?: string | null
           plan_slug?: string
           seats_schools?: number | null
@@ -1299,11 +1323,16 @@ export type Database = {
         Returns: Json
       }
       get_org_analytics_series: { Args: { _org_id: string }; Returns: Json }
+      get_org_billing_snapshot: { Args: { _org_id: string }; Returns: Json }
       get_org_deployment_snapshot: {
         Args: { _organization_id: string }
         Returns: Json
       }
       get_org_engagement_summary: { Args: { _org_id: string }; Returns: Json }
+      get_pedagogical_adaptive_recommendation: {
+        Args: { _class_id?: string; _org_id: string }
+        Returns: Json
+      }
       get_school_metrics: {
         Args: { _period?: string; _school_id: string }
         Returns: Json
@@ -1373,6 +1402,14 @@ export type Database = {
           _guardian_email: string
           _guardian_name: string
           _policy_version: string
+        }
+        Returns: Json
+      }
+      request_school_seat_upgrade: {
+        Args: {
+          _new_seats_schools?: number
+          _new_seats_students: number
+          _org_id: string
         }
         Returns: Json
       }

@@ -10,6 +10,15 @@ import { join } from "node:path";
  */
 const ROOT_NM = join(process.cwd(), "node_modules");
 
+// No CI (GitHub Actions define CI=true) a otimização não serve para nada e
+// quebra os testes: o Vitest resolve pacotes como lucide-react, recharts e
+// jspdf pelos builds CJS/UMD que este script apaga. Ela só é útil no build de
+// publicação (limite de 250 MB do AI Studio).
+if (process.env.CI === "true" || process.env.SKIP_NODE_MODULES_STRIP === "1") {
+  console.log("[strip-node-modules] pulado (CI ou SKIP_NODE_MODULES_STRIP=1).");
+  process.exit(0);
+}
+
 const UNUSED_SUBDIRS = [
   "firebase/compat",
   "firebase/crashlytics",

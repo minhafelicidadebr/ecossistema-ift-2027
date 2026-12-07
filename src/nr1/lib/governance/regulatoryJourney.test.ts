@@ -52,7 +52,9 @@ describe("regulatory journey contract", () => {
   });
 
   it("keeps every journey route aligned with the router declaration", () => {
-    const appSource = readFileSync(join(process.cwd(), "src", "App.tsx"), "utf8");
+    // As rotas do NR-1 saíram do App.tsx para a área própria (Nr1AreaRoot), que é
+    // carregada sob demanda pelo App.tsx.
+    const appSource = readFileSync(join(process.cwd(), "src", "nr1", "Nr1AreaRoot.tsx"), "utf8");
     const missingRoutes = regulatoryJourneySteps
       .map((step) => step.route.replace(/^\/app\/?/, ""))
       .filter((route) => !appSource.includes(`path="${route}"`));

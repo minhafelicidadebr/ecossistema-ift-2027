@@ -61,9 +61,22 @@ const SERVICE_ROLE_ALLOWLIST = new Set([
   "supabase/functions/_shared/service-client.ts",
 ]);
 
+// Arquivos que só CITAM o nome da variável como texto de documentação (ex.: o
+// checklist de segredos de produção exibido no painel NR-1). Não leem nenhuma
+// variável de ambiente; o gate abaixo exige isso, amarrando a exceção à prova.
+const SERVICE_ROLE_DOC_ONLY = new Set([
+  "src/nr1/data/saasGoLivePlan.ts",
+]);
+
 for (const file of sourceFiles) {
   const text = readFileSync(file, "utf8");
   const normalized = file.replace(/\\/g, "/");
+  if (SERVICE_ROLE_DOC_ONLY.has(normalized)) {
+    if (/process\.env|Deno\.env|import\.meta\.env|createClient\(/.test(text)) {
+      fail(`Documentation-only file must not read env vars or create clients: ${file}`);
+    }
+    continue;
+  }
   if (/SUPABASE_SERVICE_ROLE_KEY|SERVICE_ROLE_KEY/.test(text)) {
     if (!SERVICE_ROLE_ALLOWLIST.has(normalized)) {
       fail(`Service role key reference found outside the payment allow-list: ${file}`);

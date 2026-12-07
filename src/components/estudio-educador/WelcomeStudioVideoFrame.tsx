@@ -146,12 +146,12 @@ export function WelcomeStudioVideoFrame({
         };
         utterance.onerror = () => {
           if (!cancelled) {
-            fallbackTimerRef.current = window.setTimeout(advanceScene, currentScene.durationMs);
+            fallbackTimerRef.current = globalThis.window.setTimeout(advanceScene, currentScene.durationMs);
           }
         };
         window.speechSynthesis.speak(utterance);
       } else {
-        fallbackTimerRef.current = window.setTimeout(advanceScene, currentScene.durationMs);
+        fallbackTimerRef.current = globalThis.window.setTimeout(advanceScene, currentScene.durationMs);
       }
     };
 
