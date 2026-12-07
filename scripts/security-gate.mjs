@@ -452,6 +452,28 @@ if (existsSync(expressServer)) {
   }
 }
 
+// Camada gratuita da Gemini API: só adultos confirmados no servidor e sem
+// conteúdo sensível chegam ao modelo; padrão é "free" (travas ligadas).
+if (existsSync(expressServer)) {
+  const text = readIfExists(expressServer);
+  const guardCalls = (text.match(/await decideAlegriaAiRoute\(/g) || []).length;
+  if (text.includes('app.post("/api/alegria/chat"') && guardCalls < 2) {
+    fail("Express AlegrIA routes must call decideAlegriaAiRoute (free-tier guard) in /chat and /stream");
+  }
+  const guard = readIfExists("server/alegria-free-tier-guard.ts");
+  if (
+    !guard.includes("rpc/get_my_guardian_consent_status") ||
+    !guard.includes('reason === "adult"') ||
+    /SERVICE_ROLE/.test(guard)
+  ) {
+    fail("server/alegria-free-tier-guard.ts must confirm adulthood server-side with the user JWT (no service role)");
+  }
+  const provider = readIfExists("server/alegria-provider.ts");
+  if (!provider.includes('=== "paid" ? "paid" : "free"')) {
+    fail("server/alegria-provider.ts must default ALEGRIA_AI_TIER to free (guards on unless explicitly paid)");
+  }
+}
+
 const alegriaHero = "src/components/landing/HeroAlegriaLive.tsx";
 if (existsSync(alegriaHero)) {
   const text = readIfExists(alegriaHero);
