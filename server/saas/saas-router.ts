@@ -34,7 +34,7 @@ export function createSaasRouter(): express.Router {
     });
   });
 
-  router.post("/quote", (req, res) => {
+  router.post("/quote", async (req, res) => {
     const parsed = quoteSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
@@ -49,7 +49,7 @@ export function createSaasRouter(): express.Router {
       billingCycle: parsed.data.billingCycle,
     });
 
-    const saved = saveSaasQuote({
+    const saved = await saveSaasQuote({
       organization: parsed.data.organization || "Uso Individual",
       contactName: parsed.data.contactName,
       email: parsed.data.email,

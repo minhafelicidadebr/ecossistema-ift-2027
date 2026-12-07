@@ -40,8 +40,10 @@ supabase/.branches
 .cache
 .playwright-cli
 
-# Dados gravados pelo servidor em tempo de execução (podem conter dados pessoais)
+# Dados gravados pelo servidor em tempo de execução (podem conter dados pessoais).
+# Em produção eles ficam no Supabase (server/storage/record-store.ts).
 .data/
+data/
 
 # Artefatos de trabalho do agente do AI Studio (capturas de tela)
 .aistudio/
