@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
+  Download,
   Maximize2,
   Pause,
   Play,
@@ -25,105 +26,107 @@ interface SyncedCaptionCue {
   audienceId?: AudienceId;
 }
 
-const DEFAULT_MASTER_VIDEO_URL = "/assets/aistudio/quem_e_voce_hoje_master.mp4";
-const DEFAULT_POSTER_URL = "/assets/aistudio/quem_e_voce_hoje_poster.jpg";
+const DEFAULT_MASTER_VIDEO_URL =
+  "/assets/aistudio/IFT-institucional-2027-oficial-master.mp4";
+const DEFAULT_POSTER_URL =
+  "/assets/aistudio/IFT-institucional-2027-oficial-poster.jpg";
 
-/** Frame-accurate captions synced to exact 8s scene boundaries of quem_e_voce_hoje_master.mp4 */
+/** Frame-accurate captions synced to exact scene boundaries of IFT-institucional-2027-oficial-master.mp4 (92.75s) */
 const VIDEO_SYNC_CUES: readonly SyncedCaptionCue[] = [
   {
     id: "cena-01",
     startSec: 0,
-    endSec: 8,
-    sceneLabel: "Ciência de Harvard & Yale",
+    endSec: 6.2,
+    sceneLabel: "A Ciência da Felicidade",
     accentHex: "#FFBD0C",
     subtitle:
-      "E se a felicidade pudesse ser aprendida todo dia — de graça — com a ciência de Harvard e Yale?",
+      "A ansiedade e o cansaço cresceram — mas a ciência prova: felicidade pode ser aprendida todo dia.",
   },
   {
     id: "cena-02",
-    startSec: 8,
-    endSec: 16,
-    sceneLabel: "Instituto Felicidade para Todos",
+    startSec: 6.2,
+    endSec: 12.6,
+    sceneLabel: "Harvard, Yale & Oxford",
     accentHex: "#00C2CB",
     subtitle:
-      "Abrimos gratuitamente aplicativos, formações e inteligência artificial acolhedora para transformar cada realidade.",
+      "Com base em Harvard, Yale e Oxford, vamos praticar os quarenta por cento treináveis do bem-estar.",
   },
   {
     id: "cena-03",
-    startSec: 16,
-    endSec: 24,
-    sceneLabel: "Cidadão, Jovens e Famílias",
+    startSec: 12.6,
+    endSec: 20.4,
+    sceneLabel: "Cidades & População",
     accentHex: "#FFBD0C",
     subtitle:
-      "Diagnósticos de bem-estar, trilhas para adolescentes e formações gamificadas com premiações para praticar em casa.",
+      "Nas cidades, a população recebe formações gratuitas promovidas com parceiros locais.",
     audienceId: "cidadao",
   },
   {
     id: "cena-04",
-    startSec: 24,
-    endSec: 32,
-    sceneLabel: "Escolas e Educadores",
+    startSec: 20.4,
+    endSec: 32.8,
+    sceneLabel: "Escolas · BNCC & Estúdio Educador de IA",
     accentHex: "#00C2CB",
     subtitle:
-      "Formações para professores e estudantes com o Estúdio Educador com IA — aulas, dinâmicas e mídias em minutos.",
+      "Nas escolas, formamos alunos, professores e gestão em Ciência do Bem-Estar alinhada à BNCC, com o Estúdio Educador de IA criando aulas em minutos e elevando o clima escolar.",
     audienceId: "escolas",
   },
   {
     id: "cena-05",
-    startSec: 32,
-    endSec: 40,
+    startSec: 32.8,
+    endSec: 45.5,
     sceneLabel: "Empresas · NR-1 & Oxford",
     accentHex: "#FEA917",
     subtitle:
-      "Gestão de NR-1 humanizada em módulos baseados em mais de 3.000 artigos revisados pela Universidade de Oxford.",
+      "Nas empresas, os dados sobre a gestão de riscos psicossociais da NR-1 são integrados a formações sobre ciência de bem-estar no trabalho, ancorada em mais de 3.000 artigos científicos revisados por Oxford.",
     audienceId: "empresas",
   },
   {
     id: "cena-06",
-    startSec: 40,
-    endSec: 48,
-    sceneLabel: "Governos e Cidades Sustentáveis",
+    startSec: 45.5,
+    endSec: 54.5,
+    sceneLabel: "Governos · Feliz Cidade Sustentável",
     accentHex: "#4EAD2B",
     subtitle:
-      "Todo o ecossistema gratuito para a população, guiado por indicadores de FIB, 17 ODS e ISO 37120.",
+      "Em governos, o programa Feliz Cidade Sustentável aplica pesquisas e promove soluções orientadas por dados de bem-estar.",
     audienceId: "governo",
   },
   {
     id: "cena-07",
-    startSec: 48,
-    endSec: 56,
+    startSec: 54.5,
+    endSec: 67.3,
     sceneLabel: "Comunidades, Condomínios e ONGs",
     accentHex: "#D71765",
     subtitle:
-      "Aplicativos e formações abertas para todas as idades — como a Introdução à Ciência da Felicidade.",
+      "Em comunidades, condomínios e ONGs, facilitamos o acesso a ferramentas educativas e tecnologias sociais que unem gerações, gerando redes de cuidado, transformação social e desenvolvimento local.",
     audienceId: "comunidades",
   },
   {
     id: "cena-08",
-    startSec: 56,
-    endSec: 64,
-    sceneLabel: "Sra. AlegrIA · Curadoria Gratuita",
+    startSec: 67.3,
+    endSec: 73.8,
+    sceneLabel: "Felicidade Compartilhada",
     accentHex: "#00C2CB",
     subtitle:
-      "Tudo em um só lugar, com a Sra. AlegrIA montando em segundos a trilha certa para sua vida, escola, empresa ou cidade.",
+      "A habilidade de ser mais feliz deve ser promovida e compartilhada com todos.",
   },
   {
     id: "cena-09",
-    startSec: 64,
-    endSec: 71,
-    sceneLabel: "Felicidade Compartilhada",
+    startSec: 73.8,
+    endSec: 81.45,
+    sceneLabel: "Bem Comum & Saúde Mental",
     accentHex: "#FFBD0C",
     subtitle:
-      "Porque felicidade não é privilégio — é uma habilidade que cresce quando é compartilhada.",
+      "Vamos juntos enfrentar e vencer a crise da saúde mental, fomentando e construindo esse bem comum.",
   },
   {
     id: "cena-10",
-    startSec: 71,
-    endSec: 77,
-    sceneLabel: "Quem é você hoje?",
+    startSec: 81.45,
+    endSec: 94,
+    sceneLabel: "Instituto Felicidade para Todos",
     accentHex: "#D71765",
     subtitle:
-      "Agora me diga: quem é você hoje? Toque no seu perfil aqui embaixo e comece gratuitamente.",
+      "Conecte-se agora junto conosco no ecossistema do Instituto Felicidade para Todos.",
   },
 ];
 
@@ -159,7 +162,7 @@ export default function FreeSolutionsVideoFrame({
   const [isMuted, setIsMuted] = useState(false);
   const [showCaptions, setShowCaptions] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(76);
+  const [duration, setDuration] = useState(92.75);
   const [posterFailed, setPosterFailed] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
@@ -179,7 +182,7 @@ export default function FreeSolutionsVideoFrame({
     window.requestAnimationFrame(() => {
       const el = videoRef.current;
       if (!el) return;
-      if (el.ended || el.currentTime >= Math.max(0, (el.duration || 76) - 0.3)) {
+      if (el.ended || el.currentTime >= Math.max(0, (el.duration || 102) - 0.3)) {
         el.currentTime = 0;
       }
       el.play()
@@ -416,10 +419,10 @@ export default function FreeSolutionsVideoFrame({
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-4 sm:px-5 pb-3.5 pt-8 flex items-end justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-xs sm:text-[13px] font-semibold text-white truncate">
-                    Quem é você hoje? · Soluções Gratuitas
+                    Ecossistema Instituto Felicidade para Todos
                   </p>
                   <p className="text-[11px] text-slate-200/90 truncate">
-                    Cidadãos, escolas, empresas, cidades, comunidades e ONGs
+                    Cidades, escolas, empresas, governos, comunidades e ONGs · Vídeo Oficial HD
                   </p>
                 </div>
                 <span className="font-mono text-[11px] tabular-nums text-white/90 shrink-0">
@@ -630,11 +633,22 @@ export default function FreeSolutionsVideoFrame({
         {/* Clean Minimalist Frame Footer */}
         <div className="px-4 sm:px-5 py-2.5 bg-[#FFFDF9] dark:bg-[#151C2A] border-t border-[#EFEAE0] dark:border-[#242D3F] flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#64748B] dark:text-slate-400">
           <span className="font-medium text-[#162033] dark:text-slate-200 truncate">
-            Apresentação das Soluções Gratuitas
+            Filme Institucional · HD
           </span>
-          <span className="shrink-0 whitespace-nowrap tabular-nums">
-            Áudio PT-BR · Legendas sincronizadas · {formatClock(duration)}
-          </span>
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden sm:inline whitespace-nowrap tabular-nums">
+              Áudio PT-BR · Legendas · {formatClock(duration)}
+            </span>
+            <a
+              href={videoUrl}
+              download="Instituto_Felicidade_Para_Todos_HD.mp4"
+              data-testid="free-solutions-video-download"
+              className="inline-flex items-center gap-1 font-medium text-[#0B6E75] dark:text-[#2DD4BF] hover:underline whitespace-nowrap"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Baixar HD</span>
+            </a>
+          </div>
         </div>
 
         {/* Signature 5-Petal FPT Luminous Seam */}

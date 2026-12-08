@@ -87,3 +87,34 @@ test("computeCoverflowSlot aplica hierarquia 3D rigorosa de escala, zIndex e vis
   assert.equal(compactOuter.visible, false);
   assert.equal(compactOuter.interactive, false);
 });
+
+test("auditoria de CTAs: todas as rotas de experiencia gratuita sao validas e Apps & Governanca destaca NR-1, Bem-Estar no Trabalho e Governanca em Matriz", () => {
+  for (const item of ECOSYSTEM_PHONE_ITEMS) {
+    assert.equal(
+      item.deepDive.exploreRoute.to.includes("/ciencia-do-bem-estar/modulo/"),
+      false,
+      `Rota 404 detectada em ${item.id}: ${item.deepDive.exploreRoute.to}`,
+    );
+  }
+
+  const adolescentesRoutes = getItemsByTrack("adolescentes").map(
+    (item) => item.deepDive.exploreRoute.to,
+  );
+  assert.deepEqual(adolescentesRoutes, [
+    "/module/mentiras",
+    "/module/expectativas",
+    "/module/rewirements",
+    "/module/hacks",
+    "/module/habitos",
+  ]);
+
+  const appsRoutes = getItemsByTrack("apps").map(
+    (item) => item.deepDive.exploreRoute.to,
+  );
+  assert.deepEqual(appsRoutes, [
+    "/playbook-nr1",
+    "/ciencia-da-felicidade/eixo-6",
+    "/governanca-matriz",
+    "/estudio-educador-ia",
+  ]);
+});

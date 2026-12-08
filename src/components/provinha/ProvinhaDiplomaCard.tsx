@@ -1,5 +1,15 @@
 import { useState } from "react";
-import { Building2, Check, Copy, Download, Image as ImageIcon, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  Copy,
+  Download,
+  Heart,
+  Image as ImageIcon,
+  Sparkles,
+} from "lucide-react";
 import {
   formatGradePtBr,
   type ProvinhaTrack,
@@ -34,6 +44,7 @@ export interface ProvinhaDiplomaCardProps {
   compact?: boolean;
   initialPartnerId?: string;
   onPartnerChange?: (partnerId: string) => void;
+  onNavigateExternal?: () => void;
 }
 
 export function ProvinhaDiplomaCard({
@@ -52,6 +63,7 @@ export function ProvinhaDiplomaCard({
   compact = false,
   initialPartnerId = "instituto",
   onPartnerChange,
+  onNavigateExternal,
 }: ProvinhaDiplomaCardProps) {
   const [liveName, setLiveName] = useState<string>(
     studentName === DEFAULT_DIPLOMA_NAME ? "" : studentName,
@@ -248,6 +260,33 @@ export function ProvinhaDiplomaCard({
             )}
           </button>
         </div>
+      </div>
+
+      {/* Atalho Direto para Celebrar no Mural de Gentilezas (Kudos) */}
+      <div className="rounded-2xl border border-[#D71765]/25 bg-gradient-to-r from-[#FDF0F5] via-[#FFFDF8] to-[#EFFCFC] dark:from-pink-950/25 dark:via-[#111B2B] dark:to-teal-950/25 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-start gap-2.5">
+          <span className="shrink-0 w-8 h-8 rounded-lg bg-[#D71765]/12 text-[#D71765] dark:text-pink-300 flex items-center justify-center">
+            <Heart className="w-4 h-4 fill-current" aria-hidden="true" />
+          </span>
+          <div className="space-y-0.5">
+            <p className="text-xs font-bold text-[#162033] dark:text-white">
+              Compartilhe gratidão no Mural de Gentilezas (Kudos)
+            </p>
+            <p className="text-[11px] text-[#475569] dark:text-slate-300">
+              Envie um reconhecimento afetivo para colegas, professores ou familiares que inspiram sua jornada.
+            </p>
+          </div>
+        </div>
+        <Link
+          to="/mural-gentilezas"
+          onClick={onNavigateExternal}
+          data-testid="diploma-card-kudos-cta"
+          className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-[#D71765] hover:bg-[#B81356] text-white text-xs font-extrabold shadow-xs transition-colors whitespace-nowrap shrink-0"
+        >
+          <Heart className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Ir ao Mural de Gentilezas</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );

@@ -166,3 +166,87 @@ export function getModuleVisual(axisNumber: number, moduleIdx: number): ModuleVi
   const pool = OTHER_FORMATIONS_VISUALS[axisNumber] || FORMATION_1_MODULE_VISUALS;
   return pool[safeIdx] || FORMATION_1_MODULE_VISUALS[safeIdx];
 }
+
+export type ConceptCardImageKey =
+  | "filosofia"
+  | "ted_stage"
+  | "psicologia"
+  | "perma"
+  | "spire"
+  | "vinculos"
+  | "lab_perma"
+  | "observatorio"
+  | "educacao"
+  | "pesquisa"
+  | "florescimento"
+  | "natureza"
+  | "lideranca";
+
+export const CONCEPT_CAROUSEL_MEDIA: Record<ConceptCardImageKey, ModuleVisualSpec> = {
+  filosofia: {
+    src: f1Mod1Img,
+    alt: "Biblioteca contemporânea iluminada explorando filosofia clássica e ciência",
+    objectPosition: "object-[50%_26%]",
+  },
+  ted_stage: {
+    src: tedStudioHero,
+    alt: "Palco inspirador de palestra TED em ciência da felicidade",
+    objectPosition: "object-[50%_30%]",
+  },
+  psicologia: {
+    src: f1Mod2Img,
+    alt: "Pesquisadores em diálogo científico acolhedor e realista",
+    objectPosition: "object-[50%_24%]",
+  },
+  perma: {
+    src: f1Mod3Img,
+    alt: "Grupo diverso celebrando propósito, criatividade e engajamento",
+    objectPosition: "object-[50%_26%]",
+  },
+  spire: {
+    src: f1Mod4Img,
+    alt: "Serenidade e vitalidade integral em espaço biofílico ensolarado",
+    objectPosition: "object-[50%_30%]",
+  },
+  vinculos: {
+    src: f1Mod5Img,
+    alt: "Encontro intergeracional caloroso cultivando vínculos duradouros",
+    objectPosition: "object-[50%_28%]",
+  },
+  lab_perma: {
+    src: labPermaHero,
+    alt: "Laboratório contemporâneo de mensuração do florescimento humano",
+    objectPosition: "object-center",
+  },
+  observatorio: {
+    src: articlesHero,
+    alt: "Observatório editorial de dados e evidências científicas",
+    objectPosition: "object-center",
+  },
+  educacao: {
+    src: cinemaEducacao,
+    alt: "Educadores compartilhando práticas de educação positiva",
+    objectPosition: "object-[60%_28%]",
+  },
+  pesquisa: {
+    src: cinemaPesquisa,
+    alt: "Equipe científica debatendo estudos longitudinais e evidências",
+    objectPosition: "object-[60%_28%]",
+  },
+  florescimento: {
+    src: cursoHeroFlorescimento,
+    alt: "Cena luminosa de florescimento humano e aprendizagem ativa",
+    objectPosition: "object-[55%_28%]",
+  },
+  natureza: {
+    src: cursoHeroNatureza,
+    alt: "Pessoas em diálogo restaurador cercadas pela natureza",
+    objectPosition: "object-[55%_25%]",
+  },
+  lideranca: {
+    src: cursoHeroLideranca,
+    alt: "Liderança humana e propósito coletivo em ambiente saudável",
+    objectPosition: "object-[55%_28%]",
+  },
+};
+

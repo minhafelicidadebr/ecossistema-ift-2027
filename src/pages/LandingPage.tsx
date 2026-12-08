@@ -1,28 +1,26 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import sraAlegriaPortrait from "@/assets/images/sra_alegria_hollywood_cta_1796273626201.jpg";
 import EcosystemMegaNavbar from "@/components/navigation/EcosystemMegaNavbar";
 import Footer from "@/components/Footer";
-import HeroAmbientPrismBackdrop from "@/components/warm-prism-home/HeroAmbientPrismBackdrop";
-import HeroSolarShowcase from "@/components/warm-prism-home/HeroSolarShowcase";
-import WarmDualKineticTicker from "@/components/warm-prism-home/WarmDualKineticTicker";
+import HeroCinemaVideoBand from "@/components/warm-prism-home/HeroCinemaVideoBand";
+import FrequencyShiftCarouselSection from "@/components/warm-prism-home/FrequencyShiftCarouselSection";
 import FreeSolutionsVideoFrame from "@/components/warm-prism-home/FreeSolutionsVideoFrame";
 import SraAlegriaStudioPanel from "@/components/warm-prism-home/SraAlegriaStudioPanel";
 import ProjectsShowcaseSection from "@/components/warm-prism-home/ProjectsShowcaseSection";
 import PartnersLogoMarquee from "@/components/warm-prism-home/PartnersLogoMarquee";
 import SubtleInstituteServices from "@/components/warm-prism-home/SubtleInstituteServices";
-import FtRewardsProtocolSection from "@/components/warm-prism-home/FtRewardsProtocolSection";
+import FTLabSection from "@/components/warm-prism-home/FTLabSection";
+import { AccordionPhoneCarouselShowcase } from "@/components/home-v2/AccordionPhoneCarouselShowcase";
 import {
   AUDIENCE_DOORS,
   VERIFIED_FPT_PROOF_METRICS,
   parseAudienceQueryParam,
   type AudienceId,
 } from "@/lib/warm-prism-home/knowledgeTreeEngine";
-import { openGlobalAlegriaChat } from "@/lib/alegria-page-context";
 import PilotSchoolPopoutModal from "@/components/conversion/PilotSchoolPopoutModal";
-import BnccAlignmentSeal from "@/components/escolas/BnccAlignmentSeal";
 
 export default function LandingPage() {
   const location = useLocation();
@@ -55,13 +53,6 @@ export default function LandingPage() {
     el?.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth", block: "start" });
   };
 
-  const handlePreviewAlegria = () => {
-    setSelectedAudience("cidadao");
-    window.requestAnimationFrame(() => {
-      const el = document.getElementById("escolher-caminho");
-      el?.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth", block: "start" });
-    });
-  };
 
   return (
     <div className="min-h-screen w-full bg-[#FAF9F5] dark:bg-[#111622] text-[#162033] dark:text-[#F6F2EB] font-ui overflow-x-clip">
@@ -77,79 +68,18 @@ export default function LandingPage() {
       <EcosystemMegaNavbar />
 
       <main id="conteudo-principal">
-        {/* BAND 1: Minimalist Warm Prism Solar Hero */}
-        <section
-          id="nosso-principio"
-          aria-labelledby="hero-principle-heading"
-          className="relative overflow-hidden pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16"
-        >
-          {/* Subtle Luminous FPT 5-Petal Flowing Prism Lines & Solar Aura Backdrop */}
-          <HeroAmbientPrismBackdrop variant="hero" />
+        {/* BAND 1: Full-Bleed 21s Cinema Hero (Left: Editorial Manifesto, Primary CTA & Aligned Standards | Right: Living Ecosystem Video) */}
+        <section id="nosso-principio" aria-labelledby="hero-principle-heading" className="relative">
+          <HeroCinemaVideoBand
+            onScrollToProfiles={handleScrollToTree}
+            onSelectAudience={handleSelectDoor}
+          />
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            {/* Balanced 2-Column Hero Split (5-col Editorial Manifesto + 7-col Solar Motion Showcase) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-              {/* Left Column: Editorial Principle & Primary Action */}
-              <div className="lg:col-span-5 flex flex-col justify-center space-y-6">
-                <p className="text-xs sm:text-sm font-medium text-[#4A5568] dark:text-slate-300">
-                  <span>Instituto Felicidade para Todos</span>
-                  <span aria-hidden="true"> · </span>
-                  <span className="text-[#0B6E75] dark:text-[#2DD4BF] font-semibold">
-                    Acesso gratuito viabilizado por investimento social
-                  </span>
-                </p>
-
-                <h1
-                  id="hero-principle-heading"
-                  className="font-editorial text-[clamp(2.15rem,3.6vw,3.3rem)] font-semibold tracking-tight text-[#162033] dark:text-white leading-[1.09] [text-wrap:balance]"
-                >
-                  Felicidade é uma habilidade que pode ser aprendida e compartilhada.
-                </h1>
-
-                <p className="text-base sm:text-[17px] text-[#4A5568] dark:text-slate-300 leading-relaxed max-w-lg">
-                  Democratizar a ciência da felicidade unindo pessoas, tecnologia e inovação com
-                  propósito de ativar ecossistemas humanos de bem-estar socioambiental.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <button
-                    type="button"
-                    onClick={handleScrollToTree}
-                    className="min-h-[48px] px-6 py-3 rounded-xl bg-[#162033] hover:bg-[#23324D] dark:bg-white dark:text-[#162033] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 shadow-sm"
-                  >
-                    <span>Escolher meu perfil abaixo</span>
-                    <ArrowDown className="w-4 h-4" aria-hidden="true" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handlePreviewAlegria}
-                    className="min-h-[48px] px-3 py-2 text-sm font-semibold text-[#162033] dark:text-slate-200 hover:text-[#0B6E75] dark:hover:text-[#2DD4BF] inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <span>Conhecer a Sra. AlegrIA</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div className="pt-2 space-y-3 border-t border-[#EAE4D8] dark:border-[#242D3F]">
-                  <BnccAlignmentSeal variant="light" compact />
-                  <p className="text-xs text-[#64748B] dark:text-slate-400 leading-relaxed max-w-md">
-                    Acesso gratuito à população viabilizado pelo investimento social de empresas,
-                    organizações parceiras e iniciativas comprometidas com o bem-estar de Brasília.
-                  </p>
-                </div>
-              </div>
-
-              {/* Right Column: Interactive Solar Motion Showcase (Hybrid Art + Film Storyboard + Dashboard) */}
-              <div className="lg:col-span-7 flex items-stretch">
-                <HeroSolarShowcase onSelectAudience={handleSelectDoor} />
-              </div>
-            </div>
-
-            {/* Full-Width 4-Column Verified Proof Row (Clean Hairline Structure, Zero Nested Cards) */}
+          {/* Full-Width 4-Column Verified Proof Row (Clean Hairline Structure Directly Below Hero) */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-11">
             <div
               aria-label="Indicadores verificados do Instituto Felicidade para Todos"
-              className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-8 pt-8 border-t border-[#E8E2D5] dark:border-[#242D3F]"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-8"
             >
               {VERIFIED_FPT_PROOF_METRICS.map((metric) => (
                 <div key={metric.id} className="space-y-1">
@@ -168,8 +98,23 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* BAND 2: Compact Dual Kinetic Evidence Ticker (Costs × Scientific Benefits & Quotes) */}
-        <WarmDualKineticTicker />
+        {/* BAND 2: Interactive 3D Holographic Crisis -> 5-Petal Brushstroke -> Scientific Turnaround Observatory */}
+        <FrequencyShiftCarouselSection onSelectAudience={handleSelectDoor} />
+
+        {/* BAND 2.5: Unified 3-App 3D Smartphone Showcase (Ato 2 -> Ponte para "Quem é você hoje?") */}
+        <section
+          id="nossas-solucoes"
+          aria-labelledby="solutions-stage-heading"
+          className="py-14 sm:py-20 bg-[#FAF9F5] dark:bg-[#111622] border-b border-[#EAE4D8] dark:border-[#242D3F]"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <AccordionPhoneCarouselShowcase
+              variant="tabbed-stage"
+              onSelectRecommendedAudience={handleSelectDoor}
+              onScrollToProfiles={handleScrollToTree}
+            />
+          </div>
+        </section>
 
         {/* BAND 3: Touch Knowledge Tree ("Árvore de Conhecimento Touch") */}
         <section
@@ -180,8 +125,16 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10 sm:mb-12">
               <div className="lg:col-span-6 space-y-4">
-                <p className="text-xs sm:text-sm font-semibold text-[#0B6E75] dark:text-[#2DD4BF]">
-                  Soluções abertas à sociedade · Ciência da Felicidade
+                <p
+                  data-testid="intelligent-recommendations-kicker"
+                  className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-bold tracking-tight text-[#0B6E75] dark:text-[#2DD4BF]"
+                >
+                  <Sparkles className="w-4 h-4 text-[#D71765] dark:text-[#F472B6] shrink-0" aria-hidden="true" />
+                  <span>Recomendações inteligentes para o seu perfil</span>
+                  <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+                  <span className="font-semibold text-[#4A5568] dark:text-slate-300">
+                    Curadoria gratuita com a Sra. AlegrIA
+                  </span>
                 </p>
                 <h2
                   id="touch-tree-heading"
@@ -207,8 +160,8 @@ export default function LandingPage() {
 
               <div className="lg:col-span-6">
                 <FreeSolutionsVideoFrame
-                  videoUrl="/assets/aistudio/quem_e_voce_hoje_master.mp4"
-                  posterUrl="/assets/aistudio/quem_e_voce_hoje_poster.jpg"
+                  videoUrl="/assets/aistudio/IFT-institucional-2027-oficial-master.mp4"
+                  posterUrl="/assets/aistudio/IFT-institucional-2027-oficial-poster.jpg"
                   onExploreProfiles={(audienceId) => {
                     if (audienceId) {
                       handleSelectDoor(audienceId);
@@ -234,7 +187,7 @@ export default function LandingPage() {
                   Quem é você hoje?
                 </h3>
                 <span className="text-xs sm:text-[13px] text-[#64748B] dark:text-slate-400">
-                  Escolha seu perfil para abrir sua trilha gratuita
+                  Escolha seu perfil para receber recomendações inteligentes e abrir sua trilha gratuita
                 </span>
               </div>
               <p className="text-xs text-[#64748B] dark:text-slate-400 hidden sm:block">
@@ -373,14 +326,14 @@ export default function LandingPage() {
         {/* BAND 4: Projetos em Destaque (VitalOS & Game da Felicidade) & Projetos Realizados FPT */}
         <ProjectsShowcaseSection />
 
-        {/* BAND 5: Rede de Parceiros & Alianças Institucionais (Authority Bridge before Institutional Services) */}
+        {/* BAND 5: FTLab — Laboratório de Inovação Social (Artigos Vivos · Gamificação Ética FTs · Ciência Interativa) */}
+        <FTLabSection />
+
+        {/* BAND 6: Rede de Parceiros & Alianças Institucionais (Authority Bridge before Institutional Services) */}
         <PartnersLogoMarquee />
 
-        {/* BAND 6: Subtle Institutional Services (Consultoria, Mentoria, FIB, White-Label) */}
+        {/* BAND 7: Subtle Institutional Services (Consultoria, Mentoria, FIB, White-Label) */}
         <SubtleInstituteServices />
-
-        {/* BAND 7: Public Methodological Protocol & Happiness Science Literacy (FTs & Vitrine do Bem Comum) */}
-        <FtRewardsProtocolSection />
       </main>
 
       <PilotSchoolPopoutModal delayMs={14_000} />
