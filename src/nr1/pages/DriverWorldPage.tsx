@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
+  ArrowRight,
   Sparkles,
   Lock,
   Info,
@@ -11,10 +12,8 @@ import {
   Film,
   ShieldCheck,
   CheckCircle2,
-  Compass,
   MessageSquare,
   Target,
-  PlayCircle,
   Table2,
   BookOpen,
   AlertTriangle,
@@ -49,8 +48,17 @@ import {
   interventionScopeLabelPt,
 } from "@nr1/lib/governance/playbook2RagEngine";
 import { getArgo4DriverHeroSpec } from "@nr1/data/argo4DriverHeroPrompts";
-import { getDriverAcademyHostScript } from "@nr1/data/driverAcademyHostScripts";
-import DriverAcademyHollywoodHost from "@nr1/components/driver/DriverAcademyHollywoodHost";
+import { getDriverWelcomeReel } from "@nr1/data/driverWelcomeReelsData";
+import DriverHeroWelcomeReel from "@nr1/components/driver/DriverHeroWelcomeReel";
+import DriverQuickCommandDeck from "@nr1/components/driver/DriverQuickCommandDeck";
+import {
+  DriverLearningControlStrip,
+  DriverNotebookDrawer,
+  DriverQuickRecallModal,
+  DriverScienceLensModal,
+  DriverSynergyFooter,
+  useDriverLearningState,
+} from "@nr1/components/driver/DriverLearningEnhancements";
 
 const FREE_DRIVERS = [
   "management",
@@ -96,14 +104,58 @@ export default function DriverWorldPage() {
   const [searchParams] = useSearchParams();
   const normalizedSlug = slug ? (DRIVER_SLUG_ALIASES[slug] ?? slug.replace(/-/g, "_")) : "";
   const driver = drivers.find((d) => d.slug === slug || d.slug === normalizedSlug);
+  const resolvedSlugForHooks = driver?.slug ?? normalizedSlug;
   const [activeDynamic, setActiveDynamic] = useState("PB2-RAG");
   const [selectedPracticeId, setSelectedPracticeId] = useState<string>("ALL");
   const [mobileToolsGridOpen, setMobileToolsGridOpen] = useState(false);
   const [stageHighlightPulse, setStageHighlightPulse] = useState(false);
   const [burst, setBurst] = useState<{ message: string; ift: number } | null>(null);
+  const [zenMode, setZenMode] = useState(false);
+  const [notebookOpen, setNotebookOpen] = useState(false);
+  const [scienceOpen, setScienceOpen] = useState(false);
+  const [recallOpen, setRecallOpen] = useState(false);
   const mobileDockRef = useRef<HTMLDivElement | null>(null);
   const { user, isPremium } = useAuth();
   const { saveCompletion } = useProgress();
+  const {
+    state: learningState,
+    completedCount,
+    markPhase,
+    setPersona,
+    setPreConfidence,
+    setPostConfidence,
+    recordDynamicVisit,
+    markReelWatched,
+    markRecallCompleted,
+    saveCommitment,
+  } = useDriverLearningState(resolvedSlugForHooks);
+
+  // Reset local stage state cleanly when switching between drivers (e.g., via Synergy Footer)
+  useEffect(() => {
+    setActiveDynamic("PB2-RAG");
+    setSelectedPracticeId("ALL");
+    setZenMode(false);
+    setNotebookOpen(false);
+    setScienceOpen(false);
+    setRecallOpen(false);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [resolvedSlugForHooks]);
+
+  // Escape key exits Zen focus mode and closes any active modal/drawer
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (notebookOpen) setNotebookOpen(false);
+      else if (scienceOpen) setScienceOpen(false);
+      else if (recallOpen) setRecallOpen(false);
+      else if (zenMode) setZenMode(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [notebookOpen, scienceOpen, recallOpen, zenMode]);
 
   // Auto-centraliza a pílula ativa na barra horizontal mobile/tablet sempre que activeDynamic mudar
   useEffect(() => {
@@ -118,6 +170,7 @@ export default function DriverWorldPage() {
 
   const selectDynamicAndFocus = (dynamicId: string, options?: { scrollToStage?: boolean }) => {
     setActiveDynamic(dynamicId);
+    recordDynamicVisit(dynamicId);
     setMobileToolsGridOpen(false);
     setStageHighlightPulse(true);
     setTimeout(() => setStageHighlightPulse(false), 850);
@@ -187,13 +240,18 @@ export default function DriverWorldPage() {
   const driverArticles = scientificArticles.filter((a) => a.driver === resolvedSlug);
   const playbook2Interventions = getPlaybook2InterventionsByDriver(resolvedSlug);
   const heroSpec = getArgo4DriverHeroSpec(resolvedSlug);
-  const academyHostScript = getDriverAcademyHostScript(resolvedSlug);
+  const welcomeReel = getDriverWelcomeReel(resolvedSlug);
   const openedFromNexo = searchParams.get("source") === "nexo";
   const cycleId = searchParams.get("cycle_id") ?? "";
   const scopeId = searchParams.get("scope_id") ?? cycleId;
 
   const showBurst = (message: string, ift: number) => {
     setBurst({ message: message, ift });
+    if (activeDynamic === "D1-QUIZ" || activeDynamic === "D2-FLASH" || activeDynamic === "D9-MICRO") {
+      markPhase("consolidar");
+    } else {
+      markPhase("aplicar");
+    }
     if (user && resolvedSlug) {
       saveCompletion(resolvedSlug, activeDynamic, undefined, ift);
     }
@@ -209,33 +267,29 @@ export default function DriverWorldPage() {
 
   return (
     <div className="pb-24 md:pb-10">
-      {/* Header — Full-Bleed Integrated Hero Band with Smooth Gradient & Pedagogical Summary */}
+      {/* SECTION 1 — Asymmetric Editorial Hero with Humanized-Voice Explanatory Video-Slider */}
       <section
         aria-label={`Apresentação do tema ${driver.namePt}`}
-        className="relative overflow-hidden min-h-[420px] md:min-h-[480px] flex items-center bg-slate-950 border-b border-border/60"
+        className="relative overflow-hidden bg-slate-950 border-b border-white/10"
       >
-        {/* Full-bleed background image attached across the entire Hero band */}
+        {/* Subtle ambient photo backdrop so the right-hand 16:9 presentation reel stays crisp */}
         <img
           src={heroSpec.heroImageUrl}
-          alt={`Cena representativa sobre ${driver.namePt}: ${heroSpec.visualHeadlineCaptionPt}`}
+          alt=""
+          aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-20 scale-105 blur-md"
           width={1920}
           height={1080}
         />
-        {/* Smooth directional gradient: deep readable left side blending into the photograph on the right */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/82 to-slate-950/25"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-slate-950/40"
+          className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-slate-950/90 to-slate-900/85"
           aria-hidden="true"
         />
 
-        <div className="container relative py-10 md:py-14 lg:py-16 space-y-7">
+        <div className="container relative py-8 md:py-12 lg:py-14 space-y-6">
           {/* Top navigation links */}
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <button
               type="button"
               onClick={handleBackNavigation}
@@ -244,14 +298,14 @@ export default function DriverWorldPage() {
               <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform" />
               Voltar para página anterior
             </button>
-            <span className="text-white/30 text-xs">·</span>
+            <span className="text-white/30 text-xs" aria-hidden="true">·</span>
             <Link
               to="/drivers"
               className="inline-flex items-center gap-1.5 text-xs text-white/75 hover:text-white transition-colors font-body"
             >
               Todos os 16 Drivers
             </Link>
-            <span className="text-white/30 text-xs">·</span>
+            <span className="text-white/30 text-xs" aria-hidden="true">·</span>
             <Link
               to="/app/risk"
               className="inline-flex items-center gap-1.5 text-xs text-amber-300/90 hover:text-amber-200 transition-colors font-body"
@@ -260,207 +314,109 @@ export default function DriverWorldPage() {
             </Link>
           </div>
 
-          {/* Main Pedagogical Introduction */}
-          <div className="max-w-2xl space-y-4">
-            <div className="flex items-start gap-4">
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className={`flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl ${driver.bgClass} ${driver.colorClass} border ${driver.borderClass} shadow-xl backdrop-blur-sm`}
-              >
-                <Icon className="h-7 w-7 sm:h-8 sm:w-8" />
-              </motion.div>
-              <div className="min-w-0 space-y-2">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-semibold text-primary">
-                    Guia Pedagógico do Driver
-                  </span>
-                  {!isFreeDriver && !isPremium && (
-                    <span className="text-2xs font-bold bg-secondary/20 text-secondary px-2.5 py-0.5 rounded-lg uppercase tracking-wider">
-                      Em revisão
+          {/* Asymmetric 12-Col Split: Left 5 cols (Identity + Summary + 1 CTA) | Right 7 cols (Explanatory Video-Slider) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
+            <div className="lg:col-span-5 space-y-5 lg:pt-1">
+              <div className="flex items-start gap-3.5">
+                <motion.div
+                  initial={{ scale: 0.92, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className={`flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl ${driver.bgClass} ${driver.colorClass} border ${driver.borderClass} shadow-lg backdrop-blur-sm`}
+                >
+                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                </motion.div>
+                <div className="min-w-0 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wide">
+                    <span style={{ color: welcomeReel.accentHex }}>
+                      {welcomeReel.pillarLabelPt}
                     </span>
-                  )}
+                    <span className="text-white/35" aria-hidden="true">·</span>
+                    <span className="text-white/70">Work Wellbeing Playbook 2.0</span>
+                  </div>
+                  <motion.h1
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.05, duration: 0.45 }}
+                    className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-[1.08] [text-wrap:balance]"
+                  >
+                    {driver.namePt}
+                  </motion.h1>
                 </div>
-                <motion.h1
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05, duration: 0.45 }}
-                  className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.08] [text-wrap:balance]"
+              </div>
+
+              <motion.p
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.45 }}
+                className="text-sm sm:text-base text-white/90 font-body leading-relaxed"
+              >
+                {driver.tagline}
+              </motion.p>
+
+              {/* Concise Pedagogical Summary */}
+              <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4 space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-300">
+                  Sobre este tema e como ele apoia o dia a dia
+                </p>
+                <p className="text-xs sm:text-[13px] text-white/85 leading-relaxed">
+                  {driver.playbook2SpotlightPt
+                    ? `${driver.playbook2SpotlightPt} `
+                    : ""}
+                  {playbook2Interventions[0]?.mechanismSummaryPt ??
+                    heroSpec.visualHeadlineCaptionPt}
+                </p>
+              </div>
+
+              {/* Clean tabular facts (Zero-Pill discipline) */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/70 font-mono tabular-nums">
+                <span>{playbook2Interventions.length} eixos práticos</span>
+                <span className="text-white/25" aria-hidden="true">·</span>
+                <span>{allDynamics.length} ferramentas</span>
+                <span className="text-white/25" aria-hidden="true">·</span>
+                <span>Boas-vindas {welcomeReel.durationLabel}</span>
+              </div>
+
+              {/* Single clear primary CTA in Hero */}
+              <div className="pt-1 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => selectDynamicAndFocus("PB2-RAG", { scrollToStage: true })}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition-transform hover:scale-[1.01] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                  style={{ backgroundColor: welcomeReel.accentHex }}
                 >
-                  {driver.namePt}
-                </motion.h1>
-                <motion.p
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.12, duration: 0.45 }}
-                  className="text-sm sm:text-base text-white/90 font-body leading-relaxed"
-                >
-                  {driver.tagline}
-                </motion.p>
+                  <span>Começar pelas Práticas</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </button>
+                {!isFreeDriver && !isPremium && (
+                  <span className="text-[11px] font-semibold text-amber-300/90">
+                    Módulo demonstrativo em revisão
+                  </span>
+                )}
               </div>
             </div>
 
-            {/* Friendly Pedagogical Summary of the Driver */}
-            <div className="rounded-2xl border border-white/15 bg-black/45 backdrop-blur-md p-4 sm:p-5 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary">
-                Sobre este tema e como ele apoia o dia a dia
-              </p>
-              <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-                {driver.playbook2SpotlightPt
-                  ? `${driver.playbook2SpotlightPt} `
-                  : ""}
-                {playbook2Interventions[0]?.mechanismSummaryPt ??
-                  heroSpec.visualHeadlineCaptionPt}
-              </p>
-            </div>
-          </div>
-
-          {/* 4-Card Summary of What Learning Features are on the Page (Zero Dead-Scroll Triggers) */}
-          <div className="space-y-2 pt-1">
-            <p className="text-xs font-semibold text-white/80">
-              Toque em qualquer recurso abaixo para abrir imediatamente no palco interativo:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <button
-                type="button"
-                onClick={() => selectDynamicAndFocus("PB2-RAG", { scrollToStage: true })}
-                className={`text-left rounded-xl border backdrop-blur-md px-4 py-3 transition-all cursor-pointer ${
-                  activeDynamic === "PB2-RAG"
-                    ? "border-primary bg-primary/20 shadow-md"
-                    : "border-white/15 bg-black/50 hover:bg-black/70"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
-                  <span className="flex items-center gap-2">
-                    <Compass className="h-4 w-4 text-primary shrink-0" />
-                    <span>1. Práticas Recomendadas</span>
-                  </span>
-                  <span className="text-[10px] font-semibold text-teal-300">Abrir ↓</span>
-                </div>
-                <p className="text-[11px] text-white/75 mt-1 leading-snug">
-                  Veja ações concretas, exemplos de aplicação e cuidados importantes sobre {driver.namePt.toLowerCase()}.
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => selectDynamicAndFocus("CHAT", { scrollToStage: true })}
-                className={`text-left rounded-xl border backdrop-blur-md px-4 py-3 transition-all cursor-pointer ${
-                  activeDynamic === "CHAT"
-                    ? "border-primary bg-primary/20 shadow-md"
-                    : "border-white/15 bg-black/50 hover:bg-black/70"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
-                  <span className="flex items-center gap-2">
-                    <MessageSquare className="h-4 w-4 text-primary shrink-0" />
-                    <span>2. Assistente de Aprendizagem</span>
-                  </span>
-                  <span className="text-[10px] font-semibold text-teal-300">Abrir ↓</span>
-                </div>
-                <p className="text-[11px] text-white/75 mt-1 leading-snug">
-                  Converse para tirar dúvidas e descobrir como adaptar as boas práticas à realidade da sua equipe.
-                </p>
-              </button>
-
-              <div
-                className={`text-left rounded-xl border backdrop-blur-md px-4 py-3 transition-all flex flex-col justify-between ${
-                  activeDynamic === "D1-QUIZ" || activeDynamic === "D2-FLASH"
-                    ? "border-primary bg-primary/20 shadow-md"
-                    : "border-white/15 bg-black/50 hover:bg-black/70"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
-                    <span className="flex items-center gap-2">
-                      <Target className="h-4 w-4 text-primary shrink-0" />
-                      <span>3. Quiz & Flashcards</span>
-                    </span>
-                    <span className="text-[10px] font-semibold text-amber-300">1 Toque</span>
-                  </div>
-                  <p className="text-[11px] text-white/75 mt-1 leading-snug">
-                    Teste seus conhecimentos ou vire os cartões de memorização rápida sem rolar a página.
-                  </p>
-                </div>
-                <div className="mt-2.5 flex items-center gap-1.5 pt-2 border-t border-white/10">
-                  <button
-                    type="button"
-                    onClick={() => selectDynamicAndFocus("D1-QUIZ", { scrollToStage: true })}
-                    data-testid="hero-quick-open-quiz"
-                    className={`flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
-                      activeDynamic === "D1-QUIZ"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-white/10 text-white hover:bg-white/20"
-                    }`}
-                  >
-                    🎯 Abrir Quiz
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => selectDynamicAndFocus("D2-FLASH", { scrollToStage: true })}
-                    data-testid="hero-quick-open-flashcards"
-                    className={`flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
-                      activeDynamic === "D2-FLASH"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-white/10 text-white hover:bg-white/20"
-                    }`}
-                  >
-                    🃏 Flashcards
-                  </button>
-                </div>
-              </div>
-
-              <div
-                className={`text-left rounded-xl border backdrop-blur-md px-4 py-3 transition-all flex flex-col justify-between ${
-                  activeDynamic === "D3-VIDEOLAB" || activeDynamic === "X1-SCENARIO"
-                    ? "border-primary bg-primary/20 shadow-md"
-                    : "border-white/15 bg-black/50 hover:bg-black/70"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold text-white">
-                    <span className="flex items-center gap-2">
-                      <PlayCircle className="h-4 w-4 text-primary shrink-0" />
-                      <span>4. Vídeos & Simulações</span>
-                    </span>
-                    <span className="text-[10px] font-semibold text-teal-300">1 Toque</span>
-                  </div>
-                  <p className="text-[11px] text-white/75 mt-1 leading-snug">
-                    Assista a palestras selecionadas, faça simulações de decisão e gere roteiros em PDF.
-                  </p>
-                </div>
-                <div className="mt-2.5 flex items-center gap-1.5 pt-2 border-t border-white/10">
-                  <button
-                    type="button"
-                    onClick={() => selectDynamicAndFocus("D3-VIDEOLAB", { scrollToStage: true })}
-                    data-testid="hero-quick-open-videolab"
-                    className={`flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
-                      activeDynamic === "D3-VIDEOLAB"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-white/10 text-white hover:bg-white/20"
-                    }`}
-                  >
-                    🎬 VideoLab
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => selectDynamicAndFocus("D5-PDF-PLAN", { scrollToStage: true })}
-                    data-testid="hero-quick-open-pdfplan"
-                    className={`flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
-                      activeDynamic === "D5-PDF-PLAN"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-white/10 text-white hover:bg-white/20"
-                    }`}
-                  >
-                    📋 Roteiro PDF
-                  </button>
-                </div>
-              </div>
+            {/* Right 7 cols — Humanized-Voice Explanatory Video-Slider with Audio, Captions & Transcript */}
+            <div className="lg:col-span-7 min-w-0">
+              <DriverHeroWelcomeReel
+                reel={welcomeReel}
+                heroImageUrl={heroSpec.heroImageUrl}
+                heroAlt={`Cena representativa sobre ${driver.namePt}: ${heroSpec.visualHeadlineCaptionPt}`}
+                onStartPractices={() => selectDynamicAndFocus("PB2-RAG", { scrollToStage: true })}
+                onReelWatched={markReelWatched}
+              />
             </div>
           </div>
         </div>
       </section>
+
+      {/* SECTION 2 — Upgraded 4-Station Command Deck (Moved out of Hero with Enhanced UX) */}
+      <DriverQuickCommandDeck
+        driverNamePt={driver.namePt}
+        activeDynamic={activeDynamic}
+        completedPhases={learningState.phases}
+        onSelectDynamic={(dynamicId) => selectDynamicAndFocus(dynamicId, { scrollToStage: true })}
+      />
 
       <div className="container py-8">
         {openedFromNexo && (
@@ -494,13 +450,21 @@ export default function DriverWorldPage() {
           </div>
         )}
 
-        {academyHostScript && (
-          <DriverAcademyHollywoodHost
-            script={academyHostScript}
-            activeDynamic={activeDynamic}
-            onSelectDynamic={(dynamicId) => selectDynamicAndFocus(dynamicId, { scrollToStage: true })}
-          />
-        )}
+        {/* Learning-Science Control Strip: Mastery 4-Phase, Persona Lens, Next Best Action, Thermometer, Focus Mode & Progressive Disclosure Triggers */}
+        <DriverLearningControlStrip
+          reel={welcomeReel}
+          state={learningState}
+          completedCount={completedCount}
+          zenMode={zenMode}
+          onToggleZenMode={() => setZenMode((prev) => !prev)}
+          onSelectPersona={setPersona}
+          onSetPreConfidence={setPreConfidence}
+          onSetPostConfidence={setPostConfidence}
+          onSelectDynamic={(dynamicId) => selectDynamicAndFocus(dynamicId, { scrollToStage: true })}
+          onOpenNotebook={() => setNotebookOpen(true)}
+          onOpenScienceLens={() => setScienceOpen(true)}
+          onOpenQuickRecall={() => setRecallOpen(true)}
+        />
 
         <div id="driver-learning-workspace" className="grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-20">
           {/* 1 · MOBILE & TABLET (< 1024px) STICKY HORIZONTAL LEARNING DOCK — Zero Dead-Scroll */}
@@ -617,26 +581,30 @@ export default function DriverWorldPage() {
             )}
           </div>
 
-          {/* 2 · DESKTOP SIDEBAR (>= 1024px) */}
-          <div className="hidden lg:block lg:col-span-4 space-y-2">
-            <h3 className="font-display text-2xs font-bold mb-3 text-muted-foreground uppercase tracking-widest">
-              Ferramentas de Aprendizagem ({allDynamics.length})
-            </h3>
-            {allDynamics.map((d, i) => (
-              <LearningDynamicCard
-                key={d.id}
-                {...d}
-                index={i}
-                active={activeDynamic === d.id}
-                onClick={() => selectDynamicAndFocus(d.id, { scrollToStage: false })}
-              />
-            ))}
-          </div>
+          {/* 2 · DESKTOP SIDEBAR (>= 1024px) — Hidden cleanly in Zen Focus Mode */}
+          {!zenMode && (
+            <div className="hidden lg:block lg:col-span-4 space-y-2">
+              <h3 className="font-display text-2xs font-bold mb-3 text-muted-foreground uppercase tracking-widest">
+                Ferramentas de Aprendizagem ({allDynamics.length})
+              </h3>
+              {allDynamics.map((d, i) => (
+                <LearningDynamicCard
+                  key={d.id}
+                  {...d}
+                  index={i}
+                  active={activeDynamic === d.id}
+                  onClick={() => selectDynamicAndFocus(d.id, { scrollToStage: false })}
+                />
+              ))}
+            </div>
+          )}
 
-          {/* 3 · PALCO ATIVO DE APRENDIZAGEM (Sticky no Desktop + Zero Dead-Scroll no Mobile/Tablet) */}
+          {/* 3 · PALCO ATIVO DE APRENDIZAGEM (Sticky no Desktop + Expande 12 cols no Modo Focado) */}
           <div
             id="driver-active-stage-panel"
-            className="lg:col-span-8 lg:sticky lg:top-20 lg:self-start scroll-mt-32"
+            className={`${
+              zenMode ? "lg:col-span-12" : "lg:col-span-8 lg:sticky lg:top-20 lg:self-start"
+            } scroll-mt-32`}
           >
             {/* Quick-Switch Bar no topo do Palco para alternância rápida de 1 clique (Flashcards, Quiz, Chat, Práticas, Vídeos) */}
             <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-border/80 bg-card/80 px-3.5 py-2 backdrop-blur-md">
@@ -1144,7 +1112,30 @@ export default function DriverWorldPage() {
             </motion.div>
           </div>
         </div>
+
+        {/* Feature 8: Navegador Sinérgico da Árvore DRIVER */}
+        <DriverSynergyFooter reel={welcomeReel} />
       </div>
+
+      {/* Progressive Disclosure Drawers & Modals (Features 5, 6, 7) */}
+      <DriverNotebookDrawer
+        open={notebookOpen}
+        onClose={() => setNotebookOpen(false)}
+        reel={welcomeReel}
+        state={learningState}
+        onSave={saveCommitment}
+      />
+      <DriverScienceLensModal
+        open={scienceOpen}
+        onClose={() => setScienceOpen(false)}
+        reel={welcomeReel}
+      />
+      <DriverQuickRecallModal
+        open={recallOpen}
+        onClose={() => setRecallOpen(false)}
+        reel={welcomeReel}
+        onComplete={markRecallCompleted}
+      />
 
       <AchievementBurst message={burst?.message || ""} iftAmount={burst?.ift} show={!!burst} onClose={() => setBurst(null)} />
     </div>

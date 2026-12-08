@@ -20,6 +20,10 @@ import {
 
 const GEMINI_MODEL = "gemini-4-hydrogen";
 const GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite";
+const GEMINI_PRIMARY_TIMEOUT_MS = 35_000;
+const GEMINI_STREAM_TIMEOUT_MS = 45_000;
+const GEMINI_FALLBACK_TIMEOUT_MS = 35_000;
+const GEMINI_FALLBACK_STREAM_TIMEOUT_MS = 45_000;
 
 function createGeminiClient(): GoogleGenAI | null {
   const rawKey = process.env.GEMINI_API_KEY?.trim();
@@ -43,7 +47,7 @@ async function generateNr1Text(systemInstruction: string, prompt: string): Promi
       config: {
         systemInstruction,
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        abortSignal: AbortSignal.timeout(12000),
+        abortSignal: AbortSignal.timeout(GEMINI_PRIMARY_TIMEOUT_MS),
       },
     });
     return res.text?.trim() || null;
@@ -54,7 +58,7 @@ async function generateNr1Text(systemInstruction: string, prompt: string): Promi
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         config: {
           systemInstruction,
-          abortSignal: AbortSignal.timeout(12000),
+          abortSignal: AbortSignal.timeout(GEMINI_FALLBACK_TIMEOUT_MS),
         },
       });
       return res.text?.trim() || null;
@@ -116,29 +120,53 @@ export function createNr1Router(): express.Router {
 
     const ai = createGeminiClient();
     if (ai) {
-      try {
+      const contents = messages.map((m) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }],
+      }));
+      let wroteChunk = false;
+      const streamAttempt = async (model: string, timeoutMs: number, thinkingLevel?: ThinkingLevel) => {
         const stream = await ai.models.generateContentStream({
-          model: GEMINI_MODEL,
-          contents: messages.map((m) => ({
-            role: m.role === "assistant" ? "model" : "user",
-            parts: [{ text: m.content }],
-          })),
+          model,
+          contents,
           config: {
             systemInstruction,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            abortSignal: AbortSignal.timeout(12000),
+            ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}),
+            abortSignal: AbortSignal.timeout(timeoutMs),
           },
         });
         for await (const chunk of stream) {
           if (chunk.text) {
+            wroteChunk = true;
             res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: chunk.text } }] })}\n\n`);
           }
         }
+      };
+
+      try {
+        await streamAttempt(GEMINI_MODEL, GEMINI_STREAM_TIMEOUT_MS, ThinkingLevel.LOW);
         res.write("data: [DONE]\n\n");
         res.end();
         return;
       } catch {
-        // graceful fallback below
+        if (wroteChunk) {
+          res.write("data: [DONE]\n\n");
+          res.end();
+          return;
+        }
+        try {
+          await streamAttempt(GEMINI_FALLBACK_MODEL, GEMINI_FALLBACK_STREAM_TIMEOUT_MS);
+          res.write("data: [DONE]\n\n");
+          res.end();
+          return;
+        } catch {
+          if (wroteChunk) {
+            res.write("data: [DONE]\n\n");
+            res.end();
+            return;
+          }
+          // graceful fallback below
+        }
       }
     }
 

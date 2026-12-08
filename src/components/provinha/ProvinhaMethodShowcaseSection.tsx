@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Award,
   Gift,
+  Heart,
   HeartHandshake,
   RotateCw,
   Sparkles,
@@ -139,8 +140,17 @@ export function ProvinhaMethodShowcaseSection() {
                 </button>
 
                 <Link
+                  to="/mural-gentilezas"
+                  data-testid="showcase-kudos-mural-cta"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-[#D71765]/35 bg-white dark:bg-slate-900 hover:bg-[#FDF0F5] dark:hover:bg-pink-950/30 text-xs sm:text-sm font-bold text-[#9F1249] dark:text-pink-300 transition-colors whitespace-nowrap"
+                >
+                  <Heart className="w-4 h-4 text-[#D71765] fill-[#D71765]/15" aria-hidden="true" />
+                  <span>Mural de Gentilezas (Kudos)</span>
+                </Link>
+
+                <Link
                   to="/provinha-da-alegria"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 text-sm font-bold text-[#0B6E75] dark:text-[#2DD4BF] hover:underline"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 text-sm font-bold text-[#0B6E75] dark:text-[#2DD4BF] hover:underline whitespace-nowrap"
                 >
                   <span>Abrir Central das 40 Provinhas</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

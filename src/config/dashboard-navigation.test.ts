@@ -85,6 +85,13 @@ describe("navegação por papel", () => {
     it("não expõe mais o item duplicado de pessoas e convites", () => {
         expect(DASHBOARD_NAV_ITEMS.some((item) => item.key === "org-people")).toBe(false);
     });
+
+    it("integra o Mural de Gentilezas (Kudos) no painel de todos os perfis", () => {
+        for (const role of ROLES) {
+            const hrefs = getNavItemsForRole(role).map((item) => item.href);
+            expect(hrefs).toContain("/mural-gentilezas");
+        }
+    });
 });
 
 // ── UX-6: itens de destino dinâmico ─────────────────────────────────────────

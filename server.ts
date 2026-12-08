@@ -89,6 +89,12 @@ const PORT = resolvePort();
 const ALEGRIA_AI = resolveAlegriaAiConfig();
 const GEMINI_MODEL = ALEGRIA_AI.model;
 const GEMINI_FALLBACK_MODEL = ALEGRIA_AI.fallbackModel;
+// Tempo máximo de espera por resposta da IA (o modelo principal pode demorar
+// mais que 12 s em horários de pico; com limite curto a resposta era perdida).
+const GEMINI_PRIMARY_TIMEOUT_MS = 35_000;
+const GEMINI_STREAM_TIMEOUT_MS = 45_000;
+const GEMINI_FALLBACK_TIMEOUT_MS = 35_000;
+const GEMINI_FALLBACK_STREAM_TIMEOUT_MS = 45_000;
 
 function createGeminiClient(): GoogleGenAI | null {
   return createAlegriaAiClient(ALEGRIA_AI);
@@ -106,6 +112,22 @@ function isAuthOrBillingError(err: unknown): boolean {
   );
 }
 
+function isTransientOverloadError(err: unknown): boolean {
+  const errObj = err as { status?: number; message?: string } | null;
+  const status = typeof errObj?.status === "number" ? errObj.status : 0;
+  const msg = typeof errObj?.message === "string" ? errObj.message : String(err);
+  return (
+    status === 503 ||
+    status === 429 ||
+    msg.includes("UNAVAILABLE") ||
+    msg.includes("RESOURCE_EXHAUSTED")
+  );
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function generateContentResilient(
   ai: GoogleGenAI,
   params: {
@@ -114,8 +136,8 @@ async function generateContentResilient(
     responseMimeType?: string;
   },
 ) {
-  try {
-    return await ai.models.generateContent({
+  const callPrimary = () =>
+    ai.models.generateContent({
       model: GEMINI_MODEL,
       contents: params.contents,
       config: {
@@ -124,15 +146,28 @@ async function generateContentResilient(
         thinkingConfig: {
           thinkingLevel: ThinkingLevel.LOW,
         },
-        abortSignal: AbortSignal.timeout(12000),
+        abortSignal: AbortSignal.timeout(GEMINI_PRIMARY_TIMEOUT_MS),
       },
     });
+
+  try {
+    return await callPrimary();
   } catch (primaryErr) {
     if (isAuthOrBillingError(primaryErr)) {
       throw primaryErr;
     }
-    console.warn(
-      `[Gemini] Primary model ${GEMINI_MODEL} failed or timed out, failing over to ${GEMINI_FALLBACK_MODEL}:`,
+    if (isTransientOverloadError(primaryErr)) {
+      await sleep(800);
+      try {
+        return await callPrimary();
+      } catch (retryErr) {
+        if (isAuthOrBillingError(retryErr)) {
+          throw retryErr;
+        }
+      }
+    }
+    console.info(
+      `[Gemini] Primary model ${GEMINI_MODEL} unavailable, failing over to ${GEMINI_FALLBACK_MODEL}:`,
       (primaryErr as { message?: string })?.message ?? primaryErr,
     );
     return await ai.models.generateContent({
@@ -141,7 +176,7 @@ async function generateContentResilient(
       config: {
         systemInstruction: params.systemInstruction,
         ...(params.responseMimeType ? { responseMimeType: params.responseMimeType } : {}),
-        abortSignal: AbortSignal.timeout(12000),
+        abortSignal: AbortSignal.timeout(GEMINI_FALLBACK_TIMEOUT_MS),
       },
     });
   }
@@ -154,8 +189,8 @@ async function generateStreamResilient(
     systemInstruction: string;
   },
 ) {
-  try {
-    return await ai.models.generateContentStream({
+  const callPrimaryStream = () =>
+    ai.models.generateContentStream({
       model: GEMINI_MODEL,
       contents: params.contents,
       config: {
@@ -163,15 +198,28 @@ async function generateStreamResilient(
         thinkingConfig: {
           thinkingLevel: ThinkingLevel.LOW,
         },
-        abortSignal: AbortSignal.timeout(12000),
+        abortSignal: AbortSignal.timeout(GEMINI_STREAM_TIMEOUT_MS),
       },
     });
+
+  try {
+    return await callPrimaryStream();
   } catch (primaryErr) {
     if (isAuthOrBillingError(primaryErr)) {
       throw primaryErr;
     }
-    console.warn(
-      `[Gemini Stream] Primary model ${GEMINI_MODEL} failed, failing over to ${GEMINI_FALLBACK_MODEL}:`,
+    if (isTransientOverloadError(primaryErr)) {
+      await sleep(800);
+      try {
+        return await callPrimaryStream();
+      } catch (retryErr) {
+        if (isAuthOrBillingError(retryErr)) {
+          throw retryErr;
+        }
+      }
+    }
+    console.info(
+      `[Gemini Stream] Primary model ${GEMINI_MODEL} unavailable, failing over to ${GEMINI_FALLBACK_MODEL}:`,
       (primaryErr as { message?: string })?.message ?? primaryErr,
     );
     return await ai.models.generateContentStream({
@@ -179,7 +227,7 @@ async function generateStreamResilient(
       contents: params.contents,
       config: {
         systemInstruction: params.systemInstruction,
-        abortSignal: AbortSignal.timeout(12000),
+        abortSignal: AbortSignal.timeout(GEMINI_FALLBACK_STREAM_TIMEOUT_MS),
       },
     });
   }
@@ -385,6 +433,84 @@ async function startServer() {
   app.use("/api/brasilia", createBrasiliaRouter());
   app.use("/api/knowledge-governance", createKnowledgeGovernanceRouter());
   app.use("/api/wellbeing-reel", createWellbeingReelRouter());
+
+  // Chunked 4 MiB HTTP 206 Range streaming for /assets/aistudio/*.mp4 (prevents Cloud Run 32 MiB response limit aborts)
+  const MAX_VIDEO_RANGE_CHUNK = 4 * 1024 * 1024;
+  app.get("/assets/aistudio/:filename", (req, res, next) => {
+    const filename = req.params.filename;
+    if (!/^[A-Za-z0-9._-]+\.mp4$/i.test(filename)) {
+      next();
+      return;
+    }
+    const candidates = [
+      path.join(__dirname, "public", "assets", "aistudio", filename),
+      path.join(__dirname, "dist", "assets", "aistudio", filename),
+    ];
+    const filePath = candidates.find((p) => fs.existsSync(p));
+    if (!filePath) {
+      next();
+      return;
+    }
+
+    const stat = fs.statSync(filePath);
+    const total = stat.size;
+    const rangeHeader = req.headers.range;
+
+    res.setHeader("Content-Type", "video/mp4");
+    res.setHeader("Accept-Ranges", "bytes");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+
+    if (rangeHeader) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+      if (!match) {
+        res.status(416).setHeader("Content-Range", `bytes */${total}`).end();
+        return;
+      }
+      if (!match[1] && !match[2]) {
+        res.status(416).setHeader("Content-Range", `bytes */${total}`).end();
+        return;
+      }
+      // "bytes=-N" pede os N últimos bytes do arquivo (RFC 9110, suffix range).
+      const isSuffixRange = !match[1];
+      const suffixLength = isSuffixRange ? Number.parseInt(match[2], 10) : 0;
+      const start = isSuffixRange ? Math.max(total - suffixLength, 0) : Number.parseInt(match[1], 10);
+      const requestedEnd =
+        match[2] && !isSuffixRange
+          ? Number.parseInt(match[2], 10)
+          : isSuffixRange
+            ? total - 1
+            : Math.min(start + MAX_VIDEO_RANGE_CHUNK - 1, total - 1);
+      if (
+        !Number.isFinite(start) ||
+        !Number.isFinite(requestedEnd) ||
+        start < 0 ||
+        start >= total ||
+        requestedEnd < start
+      ) {
+        res.status(416).setHeader("Content-Range", `bytes */${total}`).end();
+        return;
+      }
+      const end = Math.min(requestedEnd, start + MAX_VIDEO_RANGE_CHUNK - 1, total - 1);
+      const chunkSize = end - start + 1;
+      res.status(206);
+      res.setHeader("Content-Range", `bytes ${start}-${end}/${total}`);
+      res.setHeader("Content-Length", String(chunkSize));
+      const stream = fs.createReadStream(filePath, { start, end });
+      stream.on("error", () => {
+        if (!res.headersSent) res.status(500).end();
+      });
+      stream.pipe(res);
+      return;
+    }
+
+    res.status(200);
+    res.setHeader("Content-Length", String(total));
+    const stream = fs.createReadStream(filePath);
+    stream.on("error", () => {
+      if (!res.headersSent) res.status(500).end();
+    });
+    stream.pipe(res);
+  });
 
   // Health probe
   app.get("/api/health", (_req, res) => {

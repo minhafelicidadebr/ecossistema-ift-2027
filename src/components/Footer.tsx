@@ -76,8 +76,8 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-12">
         {/* Faixa Superior de Marca, Propósito & Ações Diretas */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-10 border-b border-[#EAE2D0] dark:border-[#273043]">
-          <div className="space-y-3 max-w-2xl">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10 pb-10 border-b border-[#EAE2D0] dark:border-[#273043]">
+          <div className="space-y-3 lg:flex-1 lg:min-w-[300px] max-w-xl">
             <Link
               to="/"
               aria-label={INSTITUTE_BRAND.name}
@@ -91,7 +91,16 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center lg:justify-end gap-2.5 lg:max-w-[540px]">
+            <Link
+              to="/mural-gentilezas"
+              data-testid="footer-kudos-mural-cta"
+              className="min-h-[44px] px-4 rounded-xl bg-[#D71765] hover:bg-[#B81356] text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-sm transition-colors whitespace-nowrap"
+            >
+              <Heart className="w-4 h-4 fill-white/25" aria-hidden="true" />
+              <span>Mural de Gentilezas (Kudos)</span>
+            </Link>
+
             <button
               type="button"
               data-testid="footer-partner-btn"

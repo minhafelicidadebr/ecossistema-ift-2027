@@ -9,7 +9,9 @@ import {
   STRATEGIC_FAQ_V2,
   getHomeV2ExtraFeatureById,
   getHomeV2PillarById,
+  resolveActiveStagePillar,
   resolveNextAccordionPillar,
+  resolveRecommendedAudienceForPillar,
 } from "./homeV2EcosystemData";
 
 test("CRISIS_SOLUTION_FLIP_CARDS exposes exactly 4 multissetorial cards with front crisis and back turnaround", () => {
@@ -78,4 +80,32 @@ test("Home V2 copy enforces editorial discipline (no White-Label, Marketing 3.0,
   assert.equal(/notebooklm/i.test(serialized), false);
   assert.equal(ECOSYSTEM_NETWORKS_V2.length, 4);
   assert.equal(IMPACT_PROFILES_V2.length, 4);
+});
+
+test("resolveActiveStagePillar keeps stage populated and maps each pillar to its coherent Home audience", () => {
+  assert.equal(
+    resolveActiveStagePillar("pilar_7_cursos", "pilar_7_cursos"),
+    "pilar_7_cursos",
+  );
+  assert.equal(
+    resolveActiveStagePillar("pilar_7_cursos", "pilar_bem_estar_jovens"),
+    "pilar_bem_estar_jovens",
+  );
+  assert.equal(
+    resolveActiveStagePillar("pilar_bem_estar_jovens", "pilar_nr1_trabalho"),
+    "pilar_nr1_trabalho",
+  );
+
+  assert.equal(
+    resolveRecommendedAudienceForPillar("pilar_7_cursos").recommendedAudienceId,
+    "cidadao",
+  );
+  assert.equal(
+    resolveRecommendedAudienceForPillar("pilar_bem_estar_jovens").recommendedAudienceId,
+    "escolas",
+  );
+  assert.equal(
+    resolveRecommendedAudienceForPillar("pilar_nr1_trabalho").recommendedAudienceId,
+    "empresas",
+  );
 });

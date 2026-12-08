@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -18,7 +18,21 @@ import {
   type Sm2CardProgress,
   type Sm2Rating,
 } from "@/lib/knowledge";
+import { triggerAcademyCelebration } from "@/lib/youth-academy/celebrationEngine";
 import { toast } from "sonner";
+
+const CARD_CONFETTI_PARTICLES = [
+  { id: 1, x: -118, y: -64, rotate: -38, color: "#00C2CB", size: 9, delay: 0.02 },
+  { id: 2, x: -74, y: -92, rotate: 45, color: "#4EAD2B", size: 8, delay: 0.04 },
+  { id: 3, x: -20, y: -102, rotate: -22, color: "#FFBD0C", size: 10, delay: 0.03 },
+  { id: 4, x: 42, y: -96, rotate: 62, color: "#FEA917", size: 8, delay: 0.05 },
+  { id: 5, x: 108, y: -68, rotate: 28, color: "#D71765", size: 9, delay: 0.02 },
+  { id: 6, x: 126, y: 12, rotate: -54, color: "#00C2CB", size: 7, delay: 0.06 },
+  { id: 7, x: -124, y: 18, rotate: 52, color: "#D71765", size: 7, delay: 0.05 },
+  { id: 8, x: 86, y: 74, rotate: 34, color: "#4EAD2B", size: 8, delay: 0.04 },
+  { id: 9, x: -86, y: 72, rotate: -42, color: "#FFBD0C", size: 8, delay: 0.03 },
+  { id: 10, x: 14, y: 86, rotate: 18, color: "#FEA917", size: 9, delay: 0.06 },
+] as const;
 
 interface FlashcardsActivityProps {
   moduleId: string;
@@ -70,6 +84,7 @@ const SM2_BUTTONS: readonly {
 ];
 
 const FlashcardsActivity = ({ moduleId }: FlashcardsActivityProps) => {
+  const shouldReduceMotion = useReducedMotion();
   const baseCards = resolveFlashcards(moduleId);
   const enrichment = useMemo(
     () => getModuleRagEnrichment(moduleId),
@@ -181,10 +196,19 @@ const FlashcardsActivity = ({ moduleId }: FlashcardsActivityProps) => {
       (rating === "easy" ? 8 : rating === "good" ? 6 : rating === "hard" ? 4 : 2) +
       courage;
 
-    toast.success(`+${ift} IFT`, {
+    if (rating === "easy" || rating === "good") {
+      triggerAcademyCelebration({
+        milestone: "correct_answer",
+        title: rating === "easy" ? "Domínio brilhante!" : "Memória fortalecida!",
+        subtitle: `+${ift} FTs · ${updated.nextReviewLabelPtBr}`,
+        contextLabel: "FLASHCARDS 3D",
+      });
+    }
+
+    toast.success(`+${ift} FTs`, {
       description:
         rating === "again"
-          ? "🧭 Coragem metacognitiva: carta reagendada para esta sessão"
+          ? "Coragem metacognitiva: carta reagendada para esta sessão"
           : `SM-2 · ${updated.nextReviewLabelPtBr} · EF ${updated.easeFactor.toFixed(2)}`,
       duration: 1800,
     });
@@ -192,7 +216,7 @@ const FlashcardsActivity = ({ moduleId }: FlashcardsActivityProps) => {
     setTimeout(() => {
       setFlipped(false);
       setPos((p) => (p + 1) % Math.max(1, order.length));
-    }, 240);
+    }, 260);
   };
 
   // Neuro-Flow keyboard shortcuts: Space flips, 1/2/3/4 SM-2 grade, arrows navigate
@@ -280,120 +304,162 @@ const FlashcardsActivity = ({ moduleId }: FlashcardsActivityProps) => {
         </div>
       </div>
 
-      {/* Card area */}
-      <div className="p-6 sm:p-8 flex flex-col items-center">
+      {/* Card area — 3D Solar Brand Flip with 5-Petal Brushstroke & Luminous Confetti */}
+      <div className="p-6 sm:p-8 flex flex-col items-center bg-gradient-to-b from-[#FFFDF9] via-[#FAF9F5] to-[#FFFDF9] dark:from-[#141B29] dark:via-[#111724] dark:to-[#141B29]">
         <div
-          className="w-full max-w-lg cursor-pointer"
-          style={{ perspective: "1000px" }}
+          className="relative w-full max-w-xl cursor-pointer"
+          style={{ perspective: "1200px" }}
           onClick={() => setFlipped(!flipped)}
         >
+          {/* Floating Brand Confetti Burst when revealing the positive scientific answer */}
+          <AnimatePresence>
+            {flipped && !shouldReduceMotion && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-visible"
+              >
+                {CARD_CONFETTI_PARTICLES.map((p) => (
+                  <motion.span
+                    key={`${card.key}-confetti-${p.id}`}
+                    initial={{ x: 0, y: 0, scale: 0.2, opacity: 1, rotate: 0 }}
+                    animate={{
+                      x: p.x,
+                      y: p.y,
+                      scale: [0.4, 1.15, 0.85],
+                      opacity: [1, 1, 0],
+                      rotate: p.rotate * 2,
+                    }}
+                    exit={{ opacity: 0 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: p.delay,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    style={{
+                      width: p.size,
+                      height: p.size * 0.58,
+                      backgroundColor: p.color,
+                    }}
+                    className="absolute rounded-xs shadow-xs"
+                  />
+                ))}
+              </div>
+            )}
+          </AnimatePresence>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={`${card.key}-${flipped}`}
-              className="w-full rounded-2xl shadow-elevated p-7 sm:p-8 min-h-[290px] flex flex-col items-center justify-center text-center relative overflow-hidden"
-              initial={{ rotateY: flipped ? -90 : 90, opacity: 0 }}
-              animate={{ rotateY: 0, opacity: 1 }}
-              exit={{ rotateY: flipped ? 90 : -90, opacity: 0 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="w-full rounded-3xl p-7 sm:p-9 min-h-[300px] flex flex-col items-center justify-center text-center relative overflow-hidden border shadow-[0_22px_50px_-28px_rgba(22,32,51,0.24)]"
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { rotateY: flipped ? -84 : 84, scale: 0.96, opacity: 0 }
+              }
+              animate={{ rotateY: 0, scale: 1, opacity: 1 }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { rotateY: flipped ? 84 : -84, scale: 0.96, opacity: 0 }
+              }
+              transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                background: flipped
-                  ? "linear-gradient(135deg, hsl(158, 62%, 28%) 0%, hsl(172, 66%, 32%) 100%)"
+                borderColor: flipped
+                  ? "#00C2CB"
                   : card.isRag
-                    ? "linear-gradient(135deg, hsl(204, 58%, 10%) 0%, hsl(192, 62%, 18%) 100%)"
-                    : "linear-gradient(135deg, hsl(240, 33%, 14%) 0%, hsl(230, 25%, 22%) 100%)",
+                    ? "#0F766E66"
+                    : "#E6DFD0",
+                background: flipped
+                  ? "linear-gradient(135deg, #FFFDF7 0%, #F1FBF9 48%, #FFF7E6 100%)"
+                  : card.isRag
+                    ? "linear-gradient(135deg, #F3FBF9 0%, #FFFDF8 62%, #F0F9FF 100%)"
+                    : "linear-gradient(135deg, #FFFDF9 0%, #FFF8EA 56%, #FDF2F8 100%)",
               }}
             >
+              {/* Signature 5-Petal Brand Brushstroke Sweep across top & subtle radial prism glow */}
+              <motion.div
+                aria-hidden="true"
+                initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                style={{
+                  transformOrigin: "left center",
+                  background:
+                    "linear-gradient(90deg, #00C2CB 0%, #4EAD2B 25%, #FFBD0C 50%, #FEA917 75%, #D71765 100%)",
+                }}
+                className="absolute top-0 inset-x-0 h-[5px]"
+              />
+
               <div
-                className="absolute top-4 right-4 w-20 h-20 rounded-full opacity-10"
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-14 -right-12 h-40 w-40 rounded-full blur-3xl opacity-35"
                 style={{
                   background: flipped
-                    ? "hsl(145, 54%, 80%)"
-                    : "hsl(48, 100%, 50%)",
+                    ? "radial-gradient(circle, #00C2CB 0%, #4EAD2B 55%, transparent 72%)"
+                    : "radial-gradient(circle, #FFBD0C 0%, #FEA917 55%, transparent 72%)",
                 }}
               />
               <div
-                className="absolute bottom-4 left-4 w-14 h-14 rounded-full opacity-10"
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-16 -left-12 h-40 w-40 rounded-full blur-3xl opacity-25"
                 style={{
                   background: flipped
-                    ? "hsl(145, 54%, 80%)"
-                    : "hsl(18, 95%, 52%)",
+                    ? "radial-gradient(circle, #FFBD0C 0%, #D71765 55%, transparent 72%)"
+                    : "radial-gradient(circle, #00C2CB 0%, #D71765 55%, transparent 72%)",
                 }}
               />
 
-              <div className="flex items-center gap-2 mb-3">
+              <div className="relative z-10 flex items-center gap-2 mb-3.5">
                 {flipped ? (
-                  <Sparkles
-                    className="h-4 w-4"
-                    style={{ color: "hsl(145, 80%, 85%)" }}
-                  />
+                  <Sparkles className="h-4 w-4 text-[#0F766E]" aria-hidden="true" />
                 ) : (
-                  <Brain
-                    className="h-4 w-4"
-                    style={{ color: "hsl(48, 100%, 70%)" }}
-                  />
+                  <Brain className="h-4 w-4 text-[#D71765]" aria-hidden="true" />
                 )}
                 <p
-                  className="text-[11px] uppercase tracking-widest font-mono font-bold"
+                  className="text-[11px] uppercase tracking-[0.16em] font-mono font-bold"
                   style={{
                     color: flipped
-                      ? "hsl(145, 80%, 85%)"
+                      ? "#0F766E"
                       : card.isRag
-                        ? "hsl(172, 80%, 72%)"
-                        : "hsl(48, 100%, 70%)",
+                        ? "#00767D"
+                        : "#9A5B00",
                   }}
                 >
                   {flipped
-                    ? "Síntese Científica"
+                    ? "Frequência Científica Revelada"
                     : card.isRag
                       ? `Reforço Científico · ${card.evidenceBadge}`
-                      : "Conceito-Chave"}
+                      : "Carta de Memória Ativa"}
                 </p>
               </div>
 
               <p
-                className={`${
+                className={`relative z-10 ${
                   card.isRag
                     ? "text-base sm:text-lg"
-                    : "text-xl md:text-2xl"
-                } font-display font-bold leading-relaxed px-2`}
-                style={{ color: "hsl(0, 0%, 100%)" }}
+                    : "text-lg sm:text-xl md:text-2xl"
+                } font-editorial font-semibold leading-relaxed px-2 text-[#162033]`}
               >
                 {flipped ? card.back : card.front}
               </p>
 
               {flipped && card.sourceCitation && (
-                <p
-                  className="text-[11px] font-mono mt-4 opacity-85"
-                  style={{ color: "hsl(145, 80%, 88%)" }}
-                >
+                <p className="relative z-10 text-[11px] font-mono mt-4 text-[#0F766E] font-semibold">
                   Fonte: {card.sourceCitation}
                 </p>
               )}
 
-              <p
-                className="text-xs mt-5 font-body"
-                style={{
-                  color: flipped
-                    ? "hsl(145, 60%, 80%)"
-                    : "hsl(0, 0%, 68%)",
-                }}
-              >
+              <p className="relative z-10 text-xs mt-5 font-medium text-[#64748B]">
                 {flipped
-                  ? "↩ Toque (ou Espaço) para voltar à pergunta"
-                  : "↪ Tente lembrar antes de tocar (ou aperte Espaço)"}
+                  ? "↩ Toque (ou Espaço) para voltar à frente · Avalie abaixo para ganhar FTs"
+                  : "↪ Tente lembrar antes de tocar (ou aperte Espaço para virar com efeito)"}
               </p>
 
               {cardProgress &&
                 cardProgress.repetitions >= 2 &&
                 cardProgress.intervalDays >= 5 && (
-                  <div
-                    className="absolute top-4 left-4 flex items-center gap-1 px-2 py-0.5 rounded-md"
-                    style={{
-                      background: "hsl(48, 100%, 50%)",
-                      color: "hsl(240, 33%, 14%)",
-                    }}
-                  >
-                    <CheckCircle2 className="h-3 w-3" />
+                  <div className="absolute top-4 left-4 flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#4EAD2B] text-white shadow-xs">
+                    <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                     <span className="text-[10px] font-heading font-bold">
                       Consolidado
                     </span>

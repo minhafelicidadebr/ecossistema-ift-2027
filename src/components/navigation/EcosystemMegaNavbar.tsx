@@ -395,13 +395,6 @@ export default function EcosystemMegaNavbar() {
                       <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0B6E75] dark:text-[#2DD4BF]">
                         Mapa do Ecossistema · Ciclo Mensurar · Educar · Transformar · Evoluir
                       </p>
-                      <Link
-                        to="/provinha-da-alegria"
-                        onClick={() => setOpenMenu(null)}
-                        className="text-xs font-bold text-[#D71765] hover:underline"
-                      >
-                        Ver todas as 40 Provinhas da Alegria →
-                      </Link>
                     </div>
 
                     <div className="grid grid-cols-4 gap-5">

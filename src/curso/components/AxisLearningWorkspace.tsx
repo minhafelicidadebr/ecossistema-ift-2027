@@ -15,7 +15,6 @@ import {
   Maximize2,
   MessageSquare,
   Minimize2,
-  PlayCircle,
   Search,
   Sparkles,
   Target,
@@ -43,7 +42,11 @@ import ModuleScientificEcosystemCard from "@/curso/components/ModuleScientificEc
 import WorldHappinessInteractiveLab from "@/curso/components/WorldHappinessInteractiveLab";
 import AlegriaHeroPanel from "@/curso/components/AlegriaHeroPanel";
 import AxisToolsLab from "@/curso/components/AxisToolsLab";
-import AxisCourseVideoFrame from "@/curso/components/AxisCourseVideoFrame";
+import { getModuleVisual } from "@/curso/data/axisModuleMedia";
+import { getCourseModuleWelcomeReel } from "@/curso/data/moduleWelcomeReelsData";
+import ModuleHeroWelcomeReel from "@/curso/components/ModuleHeroWelcomeReel";
+import ModuleQuickCommandDeck from "@/curso/components/ModuleQuickCommandDeck";
+import ModuleAprenderStudio from "@/curso/components/ModuleAprenderStudio";
 import { EducatorStudioModuleBanner } from "@/components/estudio-educador/EducatorStudioModuleBanner";
 import QuizActivity from "@/curso/components/activities/QuizActivity";
 import FlashcardsActivity from "@/curso/components/activities/FlashcardsActivity";
@@ -123,6 +126,9 @@ const AxisLearningWorkspace = ({
   const [selectedActivity, setSelectedActivity] = useState(
     paramAct && activityComponents[paramAct] ? paramAct : "flashcards",
   );
+  const [requestedTedId, setRequestedTedId] = useState<string | null>(
+    searchParams.get("ted") || null,
+  );
   const [focusTab, setFocusTab] = useState<FocusTab>(
     paramAct === "perma"
       ? "aprofundar"
@@ -131,7 +137,6 @@ const AxisLearningWorkspace = ({
         : "aprender",
   );
   const [showPerma, setShowPerma] = useState(paramAct === "perma");
-  const [showIntroVideo, setShowIntroVideo] = useState(true);
   const [alegriaOpen, setAlegriaOpen] = useState(false);
   const [alegriaExpanded, setAlegriaExpanded] = useState(false);
   const [focusReading, setFocusReading] = useState<boolean>(
@@ -154,6 +159,16 @@ const AxisLearningWorkspace = ({
   const currentModule = modules[selectedModule] || modules[0];
   const currentModuleId = currentModule?.id || `m${axisNumber}-1`;
   const currentPetal = getModulePetal(selectedModule);
+  const currentModuleVisual = getModuleVisual(axisNumber, selectedModule);
+  const currentWelcomeReel = useMemo(
+    () =>
+      getCourseModuleWelcomeReel(currentModuleId, {
+        title: currentModule?.title,
+        subtitle: currentModule?.subtitle,
+        scientist: currentModule?.scientist,
+      }),
+    [currentModuleId, currentModule?.title, currentModule?.subtitle, currentModule?.scientist],
+  );
   const isCurrentModuleLocked = selectedModule > 0 && !isAuthenticated;
 
   const ActiveComponent = activityComponents[selectedActivity] || FlashcardsActivity;
@@ -193,6 +208,10 @@ const AxisLearningWorkspace = ({
       setSelectedModule(nextMod);
     }
     const nextAct = searchParams.get("atividade");
+    const nextTed = searchParams.get("ted");
+    if (nextTed) {
+      setRequestedTedId(nextTed);
+    }
     if (nextAct === "perma") {
       setShowPerma(true);
       setFocusTab("aprofundar");
@@ -265,13 +284,29 @@ const AxisLearningWorkspace = ({
     return () => window.removeEventListener(CURSO_STORAGE_EVENT, onStorageUpdate);
   }, [fetchPermaScores]);
 
+  const scrollToLearningStage = useCallback(() => {
+    if (typeof window === "undefined") return;
+    window.setTimeout(() => {
+      const el = document.getElementById("course-learning-stage");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 60);
+  }, []);
+
   const handleSelectModule = useCallback(
     (idx: number) => {
       const bounded = Math.max(0, Math.min(modules.length - 1, idx));
       setSelectedModule(bounded);
+      // Regra pedagógica: ao trocar de módulo, começar sempre em 01 · Aprender
+      setFocusTab("aprender");
       const next = new URLSearchParams(searchParams);
       next.set("modulo", String(bounded));
+      next.delete("atividade");
       setSearchParams(next, { replace: true });
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     },
     [modules.length, searchParams, setSearchParams],
   );
@@ -296,6 +331,15 @@ const AxisLearningWorkspace = ({
     [],
   );
 
+  const handleOpenAprender = useCallback(() => {
+    setFocusTab("aprender");
+    const next = new URLSearchParams(searchParams);
+    next.set("modulo", String(selectedModule));
+    next.delete("atividade");
+    setSearchParams(next, { replace: true });
+    scrollToLearningStage();
+  }, [scrollToLearningStage, searchParams, selectedModule, setSearchParams]);
+
   const handleSelectActivity = useCallback(
     (actId: string) => {
       if (actId === "chatbot_ia") {
@@ -307,10 +351,39 @@ const AxisLearningWorkspace = ({
       const next = new URLSearchParams(searchParams);
       next.set("modulo", String(selectedModule));
       next.set("atividade", actId);
+      if (actId !== "videolab") {
+        next.delete("ted");
+        setRequestedTedId(null);
+      }
       setSearchParams(next, { replace: true });
+      scrollToLearningStage();
     },
-    [handleOpenAlegriaDrawer, searchParams, selectedModule, setSearchParams],
+    [handleOpenAlegriaDrawer, scrollToLearningStage, searchParams, selectedModule, setSearchParams],
   );
+
+  const handleOpenTedTalk = useCallback(
+    (tedId: string) => {
+      setRequestedTedId(tedId);
+      setSelectedActivity("videolab");
+      setFocusTab("praticar");
+      const next = new URLSearchParams(searchParams);
+      next.set("modulo", String(selectedModule));
+      next.set("atividade", "videolab");
+      next.set("ted", tedId);
+      setSearchParams(next, { replace: true });
+      scrollToLearningStage();
+    },
+    [scrollToLearningStage, searchParams, selectedModule, setSearchParams],
+  );
+
+  const handleToggleFocusReading = useCallback(() => {
+    setFocusReading((prev) => {
+      const nextVal = !prev;
+      const current = loadA11yPreferences();
+      persistA11yPreferences({ ...current, focusReading: nextVal });
+      return nextVal;
+    });
+  }, []);
 
   const handleExitFocusReading = () => {
     setFocusReading(false);
@@ -460,7 +533,151 @@ const AxisLearningWorkspace = ({
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      {/* ─── SECTION 1: CRISP WHITE EDITORIAL HERO WITH SUBTLE INSTITUTE GRID & BRUSHSTROKE WHISPER ─── */}
+      <section
+        aria-label={`Boas-vindas ao Módulo ${currentPetal.label}: ${currentModule.title}`}
+        data-testid="module-welcome-hero-card"
+        className="relative overflow-hidden border-b border-[#E6DFD0] dark:border-[#273043] bg-white dark:bg-[#0F1420]"
+      >
+        {/* Ultra-Subtle Architectural Grid Tinted in Institute Brand Palette (Zero Photographic Clutter) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.55] dark:opacity-[0.28]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(0,194,203,0.085) 1px, transparent 1px), linear-gradient(to bottom, rgba(254,169,23,0.085) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+            maskImage:
+              "radial-gradient(ellipse 88% 82% at 50% 45%, #000 35%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 88% 82% at 50% 45%, #000 35%, transparent 100%)",
+          }}
+        />
+
+        {/* Delicate Animated 5-Petal Brushstroke Whisper Behind Content */}
+        <motion.svg
+          aria-hidden="true"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          initial={{ pathLength: 0.92, opacity: 0.14 }}
+          animate={{ opacity: [0.11, 0.19, 0.11], x: [0, 14, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 w-[108%] -left-[4%] h-[280px] sm:h-[320px]"
+        >
+          <defs>
+            <linearGradient id={`hero-brush-${axisNumber}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#00C2CB" stopOpacity="0" />
+              <stop offset="18%" stopColor="#00C2CB" stopOpacity="0.85" />
+              <stop offset="40%" stopColor="#4EAD2B" stopOpacity="0.8" />
+              <stop offset="60%" stopColor="#FFBD0C" stopOpacity="0.9" />
+              <stop offset="78%" stopColor="#FEA917" stopOpacity="0.85" />
+              <stop offset="92%" stopColor="#D71765" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#D71765" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M-20,210 C220,110 470,265 760,155 C1015,58 1225,215 1460,115"
+            fill="none"
+            stroke={`url(#hero-brush-${axisNumber})`}
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          <path
+            d="M-20,242 C240,150 495,295 795,186 C1045,94 1245,235 1460,148"
+            fill="none"
+            stroke={`url(#hero-brush-${axisNumber})`}
+            strokeWidth="5"
+            strokeLinecap="round"
+            opacity="0.65"
+          />
+        </motion.svg>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-11 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+            {/* Left 5 Cols — Joyful Solar Identity + Pedagogical Summary + 1 Primary CTA */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px]">
+                <span
+                  className="font-bold uppercase tracking-[0.14em]"
+                  style={{ color: currentPetal.hex === "#FFBD0C" ? "#9A5B00" : currentPetal.hex }}
+                >
+                  Formação 0{axisNumber} · Módulo {currentPetal.label} de 0{modules.length}
+                </span>
+                <span className="text-[#94A3B8]" aria-hidden="true">·</span>
+                <span className="text-[#4A5568] dark:text-slate-300 font-semibold">
+                  {currentModule.scientist}
+                </span>
+              </div>
+
+              <h2 className="font-editorial text-2xl sm:text-3xl md:text-[2.15rem] font-bold text-[#162033] dark:text-white leading-[1.12] tracking-tight [text-wrap:balance]">
+                {currentModule.title}
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#334155] dark:text-slate-200 leading-relaxed font-medium">
+                {currentWelcomeReel.hookLine}
+              </p>
+
+              {/* Warm Luminous Pedagogical Insight Card */}
+              <div className="rounded-2xl border border-[#E6DFD0] dark:border-[#273043] bg-white/85 dark:bg-[#151D2D]/85 backdrop-blur-md p-4 space-y-1.5 shadow-xs">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#0F766E] dark:text-[#2DD4BF]">
+                  Síntese-âncora deste módulo
+                </p>
+                <p className="text-xs sm:text-[13px] text-[#334155] dark:text-slate-200 leading-relaxed">
+                  {currentModule.keyInsight}
+                </p>
+              </div>
+
+              {/* Clean Tabular Telemetry (Zero static pills) */}
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-xs tabular-nums text-[#4A5568] dark:text-slate-300">
+                <span>10 dinâmicas ativas</span>
+                <span className="text-[#CBD5E1]" aria-hidden="true">·</span>
+                <span>+{totalIftPerModule} FTs</span>
+                <span className="text-[#CBD5E1]" aria-hidden="true">·</span>
+                <span>Boas-vindas {currentWelcomeReel.durationLabel}</span>
+              </div>
+
+              {/* Single Primary CTA */}
+              <div className="pt-1 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleOpenAprender}
+                  data-testid="hero-start-aprender-cta"
+                  className="min-h-[44px] px-5 rounded-xl bg-[#0F766E] hover:bg-[#0B5D57] text-white text-sm font-bold inline-flex items-center gap-2 shadow-md transition-transform hover:scale-[1.01] cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>Começar em 01 · Aprender</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            {/* Right 7 Cols — Humanized-Voice Explanatory Video-Slider */}
+            <div className="lg:col-span-7 min-w-0">
+              <ModuleHeroWelcomeReel
+                reel={currentWelcomeReel}
+                heroImageUrl={currentModuleVisual.src}
+                heroAlt={currentModuleVisual.alt}
+                heroObjectPosition={currentModuleVisual.objectPosition}
+                onStartLearning={handleOpenAprender}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SECTION 2: ELEVATED 4-STATION COMMAND DECK ─── */}
+      <ModuleQuickCommandDeck
+        moduleLabel={currentPetal.label}
+        moduleTitle={currentModule.title}
+        activeTab={focusTab}
+        activeActivity={selectedActivity}
+        completedDynamics={moduleCompletedDynamics}
+        petalHex={currentPetal.hex}
+        onOpenAprender={handleOpenAprender}
+        onOpenActivity={handleSelectActivity}
+        onOpenAlegria={() => handleOpenAlegriaDrawer()}
+      />
+
+      <div id="course-learning-stage" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-24">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* ─── Modern Institutional Left Sidebar (Clean Hairlines, Unified 1.75px Strokes) ─── */}
           {!focusReading && (
@@ -641,110 +858,6 @@ const AxisLearningWorkspace = ({
               focusReading ? "max-w-4xl mx-auto" : ""
             }`}
           >
-            {/* Premium 2-Column Warm Prism Welcome Card with Visible Professor Video on Entry */}
-            <section
-              data-testid="module-welcome-hero-card"
-              className="relative rounded-2xl overflow-hidden bg-[#FFFDF9] dark:bg-[#151C2A] border border-[#E6DFD0] dark:border-[#273043] shadow-[0_18px_40px_-28px_rgba(22,32,51,0.2)]"
-            >
-              {/* Signature 5-Petal Luminous Top Seam */}
-              <div
-                className="h-[3px] w-full"
-                style={{
-                  background:
-                    "linear-gradient(90deg, #FEA917 0%, #00C2CB 25%, #D71765 50%, #4EAD2B 75%, #FFBD0C 100%)",
-                }}
-                aria-hidden="true"
-              />
-
-              {/* Delicate Warm Prism Radial Corner Glow */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-16 -right-12 h-44 w-64 rounded-full blur-3xl opacity-35 dark:opacity-20"
-                style={{
-                  background: `radial-gradient(circle, ${currentPetal.hex}66 0%, transparent 70%)`,
-                }}
-              />
-
-              {showIntroVideo ? (
-                <div className="relative p-5 sm:p-6 grid lg:grid-cols-12 gap-6 items-center">
-                  {/* Left Editorial Hospitality Column */}
-                  <div className="lg:col-span-6 space-y-3.5">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-[#64748B] dark:text-slate-400">
-                      <span className={`font-semibold ${currentPetal.inkClass}`}>
-                        Formação 0{axisNumber} · Módulo {currentPetal.label} de 0{modules.length}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{currentModule.scientist}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums font-semibold text-[#162033] dark:text-slate-200">
-                        +{totalIftPerModule} FTs
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h2 className="font-editorial text-2xl sm:text-[1.75rem] font-semibold text-[#162033] dark:text-white leading-[1.16] [text-wrap:balance]">
-                        {currentModule.title}
-                      </h2>
-                      <p className="text-sm text-[#4A5568] dark:text-slate-300 leading-relaxed">
-                        {selectedModule === 0 && axisNumber === 1
-                          ? "É muito bom ter você por aqui. Este é o primeiro módulo da Formação Introdutória em Ciência da Felicidade — dê o play ao lado para receber as boas-vindas do professor e iniciar sua jornada prática."
-                          : `Bem-vindo(a) ao Módulo ${currentPetal.label}. Assista à introdução ao lado e percorra a aula, as 10 dinâmicas ativas e os laboratórios científicos no seu ritmo.`}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => setShowIntroVideo(false)}
-                        className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-xl border border-[#E6DFD0] dark:border-[#2A3347] bg-[#FAF9F5] dark:bg-[#0F1420] hover:bg-[#F2EDE3] dark:hover:bg-slate-800 text-xs font-semibold text-[#4A5568] dark:text-slate-300 transition-colors cursor-pointer whitespace-nowrap"
-                      >
-                        <Minimize2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                        <span>Recolher boas-vindas</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Right Visible Professor Video Frame */}
-                  <div className="lg:col-span-6">
-                    <AxisCourseVideoFrame
-                      axisNumber={axisNumber}
-                      axisTitle={axisMeta.title}
-                      compact
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="relative p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-[#64748B] dark:text-slate-400">
-                      <span className={`font-semibold ${currentPetal.inkClass}`}>
-                        Formação 0{axisNumber} · Módulo {currentPetal.label} de 0{modules.length}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{currentModule.scientist}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">+{totalIftPerModule} FTs</span>
-                    </div>
-                    <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#162033] dark:text-white leading-snug">
-                      {currentModule.title}
-                    </h2>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowIntroVideo(true)}
-                    className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-xl border border-[#E6DFD0] dark:border-[#2A3347] bg-[#FAF9F5] dark:bg-[#0F1420] hover:bg-[#F2EDE3] dark:hover:bg-slate-800 text-xs font-semibold text-[#162033] dark:text-slate-100 transition-colors cursor-pointer whitespace-nowrap self-start sm:self-center shrink-0"
-                  >
-                    <PlayCircle
-                      className="h-4 w-4 text-[#0F766E] dark:text-[#2DD4BF]"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                    <span>Abrir vídeo de boas-vindas</span>
-                  </button>
-                </div>
-              )}
-            </section>
 
             {/* Graceful Soft Auth Lock for Modules 02–05 when Guest */}
             {isCurrentModuleLocked ? (
@@ -868,8 +981,20 @@ const AxisLearningWorkspace = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.18 }}
-                      className="space-y-5"
+                      className="space-y-6"
                     >
+                      {/* 9 Inovações de Design Instrucional Gráfico + Carrossel 3D Interativo */}
+                      <ModuleAprenderStudio
+                        mod={currentModule}
+                        accentColor={currentPetal.hex}
+                        focusReading={focusReading}
+                        onToggleFocusReading={handleToggleFocusReading}
+                        onStartNextDynamic={handleSelectActivity}
+                        onOpenTedTalk={handleOpenTedTalk}
+                        onAskAlegria={(prompt) => handleOpenAlegriaDrawer({ prompt })}
+                      />
+
+                      {/* Leitura Completa de Referência e Navegação entre Módulos */}
                       <GenericModuleContentCard
                         modules={modules}
                         selectedModule={selectedModule}
@@ -910,7 +1035,14 @@ const AxisLearningWorkspace = ({
                         </span>
                       </div>
 
-                      <ActiveComponent moduleId={currentModuleId} />
+                      {selectedActivity === "videolab" ? (
+                        <VideoLab
+                          moduleId={currentModuleId}
+                          initialTedId={requestedTedId}
+                        />
+                      ) : (
+                        <ActiveComponent moduleId={currentModuleId} />
+                      )}
 
                       {/* Guided Next-Step Navigation Footer */}
                       <div className="rounded-2xl border border-[#E6DFD0] dark:border-[#273043] bg-[#FFFDF9] dark:bg-[#151C2A] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -1027,11 +1159,10 @@ const AxisLearningWorkspace = ({
                     />
                   </Link>
 
-                  <Link
-                    to={`/ciencia-da-felicidade/ted?from=${encodeURIComponent(
-                      `/ciencia-da-felicidade/eixo-${axisNumber}/aprender?modulo=${selectedModule}`,
-                    )}`}
-                    className="group relative rounded-2xl overflow-hidden bg-[#FFFDF9] dark:bg-[#151C2A] border border-[#E6DFD0] dark:border-[#273043] hover:border-[#FEA917]/75 p-5 flex items-start gap-4 transition-all hover:-translate-y-0.5"
+                  <button
+                    type="button"
+                    onClick={() => handleSelectActivity("videolab")}
+                    className="group relative text-left rounded-2xl overflow-hidden bg-[#FFFDF9] dark:bg-[#151C2A] border border-[#E6DFD0] dark:border-[#273043] hover:border-[#FEA917]/75 p-5 flex items-start gap-4 transition-all hover:-translate-y-0.5 cursor-pointer"
                   >
                     <span
                       aria-hidden="true"
@@ -1045,14 +1176,13 @@ const AxisLearningWorkspace = ({
                     </span>
                     <div className="min-w-0 flex-1 space-y-1">
                       <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A5B00] dark:text-[#FFD075]">
-                        4 Passos · Diploma Imprimível · +25 FTs
+                        4 Passos na Página · Diploma PDF · +40 FTs
                       </p>
                       <h3 className="font-editorial text-base font-semibold text-[#162033] dark:text-white leading-snug group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF] transition-colors">
-                        Assistir TEDs &amp; Conquistar Diploma
+                        Assistir TEDs &amp; Conquistar Diploma aqui
                       </h3>
                       <p className="text-xs text-[#4A5568] dark:text-slate-300 leading-relaxed">
-                        Assista a um TED curto, revise 3 cartões, vença o desafio de 3 perguntas e
-                        baixe seu Diploma do Bem-Estar.
+                        Abra o VideoLab Curado sem sair da página: assista ao TED legendado, faça 3 cartões, vença 3 perguntas e emita seu Diploma em PDF.
                       </p>
                     </div>
                     <ArrowRight
@@ -1060,7 +1190,7 @@ const AxisLearningWorkspace = ({
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
-                  </Link>
+                  </button>
                 </section>
               </>
             )}

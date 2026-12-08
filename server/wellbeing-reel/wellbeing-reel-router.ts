@@ -14,6 +14,8 @@ import {
 import { PROVINHA_POPOUT_VOICE_SCRIPT_PT_BR } from "../../src/lib/provinha-da-alegria/provinhaAlegria2Engine.ts";
 import { getHeroSolarSlideById } from "../../src/lib/warm-prism-home/heroShowcaseData.ts";
 import { getEducatorWelcomeSceneById } from "../../src/lib/estudio-educador/educatorWelcomeStoryboard.ts";
+import { getDriverWelcomeScene } from "../../src/nr1/data/driverWelcomeReelsData.ts";
+import { getCourseModuleWelcomeScene } from "../../src/curso/data/moduleWelcomeReelsData.ts";
 
 const TTS_PRIMARY_MODEL = "gemini-3.8-flash-lite-tts";
 const TTS_FALLBACK_MODEL = "gemini-3.8-flash-tts";
@@ -343,6 +345,42 @@ export function createWellbeingReelRouter(): express.Router {
 
     const wavBuffer = await synthesizeCachedWavOrNull({
       cacheKey: `educator-welcome-v1:${scene.id}:Kore`,
+      text: scene.narrationPtBr,
+      voiceName: "Kore",
+      styleDirection: UNIFIED_UPBEAT_STYLE_PT_BR,
+    });
+    sendWavOrCleanFallback(res, wavBuffer);
+  });
+
+  // Voz neural humanizada de estúdio (Kore) para o vídeo-slider de boas-vindas dos 16 Drivers NR-1 / Playbook 2.0
+  router.get("/driver-welcome-audio/:slug/:sceneId", async (req, res) => {
+    const resolved = getDriverWelcomeScene(req.params.slug, req.params.sceneId);
+    if (!resolved) {
+      res.status(404).json({ error: "Cena de apresentação do driver não encontrada." });
+      return;
+    }
+
+    const { reel, scene } = resolved;
+    const wavBuffer = await synthesizeCachedWavOrNull({
+      cacheKey: `driver-welcome-v1:${reel.slug}:${scene.id}:Kore`,
+      text: scene.narrationPtBr,
+      voiceName: "Kore",
+      styleDirection: UNIFIED_UPBEAT_STYLE_PT_BR,
+    });
+    sendWavOrCleanFallback(res, wavBuffer);
+  });
+
+  // Voz neural humanizada de estúdio (Kore) para o vídeo-slider de boas-vindas dos Módulos das Formações (m1-1 a m7-5)
+  router.get("/course-module-audio/:moduleId/:sceneId", async (req, res) => {
+    const resolved = getCourseModuleWelcomeScene(req.params.moduleId, req.params.sceneId);
+    if (!resolved) {
+      res.status(404).json({ error: "Cena de apresentação do módulo não encontrada." });
+      return;
+    }
+
+    const { reel, scene } = resolved;
+    const wavBuffer = await synthesizeCachedWavOrNull({
+      cacheKey: `course-module-v1:${reel.moduleId}:${scene.id}:Kore`,
       text: scene.narrationPtBr,
       voiceName: "Kore",
       styleDirection: UNIFIED_UPBEAT_STYLE_PT_BR,
