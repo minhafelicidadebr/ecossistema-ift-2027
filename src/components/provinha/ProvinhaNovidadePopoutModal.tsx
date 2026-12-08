@@ -8,6 +8,7 @@ import {
   Compass,
   Download,
   Gift,
+  Heart,
   HeartHandshake,
   Image as ImageIcon,
   RotateCw,
@@ -658,6 +659,33 @@ export function ProvinhaNovidadePopoutModal({
                         </button>
                       </div>
                     </div>
+
+                    {/* Atalho de Gratidão no Diplominha: Mural de Gentilezas (Kudos) */}
+                    <div className="rounded-2xl border border-[#D71765]/25 bg-gradient-to-r from-[#FDF0F5] via-[#FFFDF8] to-[#EFFCFC] dark:from-pink-950/25 dark:via-[#131C2E] dark:to-teal-950/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <span className="shrink-0 w-9 h-9 rounded-xl bg-[#D71765]/12 text-[#D71765] dark:text-pink-300 flex items-center justify-center">
+                          <Heart className="w-4 h-4 fill-current" aria-hidden="true" />
+                        </span>
+                        <div className="space-y-0.5">
+                          <p className="text-xs sm:text-sm font-bold text-[#162033] dark:text-white">
+                            Quer celebrar sua conquista enviando um Kudo?
+                          </p>
+                          <p className="text-xs text-[#475569] dark:text-slate-300">
+                            Deixe um cartão de gratidão para um professor, colega ou familiar no Mural de Gentilezas.
+                          </p>
+                        </div>
+                      </div>
+                      <Link
+                        to="/mural-gentilezas"
+                        onClick={handleClose}
+                        data-testid="popout-diploma-kudos-cta"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl bg-[#D71765] hover:bg-[#B81356] text-white text-xs font-extrabold shadow-xs transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Heart className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Abrir Mural de Gentilezas</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
                 )}
 
@@ -681,14 +709,23 @@ export function ProvinhaNovidadePopoutModal({
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="min-h-[40px] px-4 rounded-xl text-xs font-semibold text-[#475569] dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                    className="min-h-[40px] px-4 rounded-xl text-xs font-semibold text-[#475569] dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Continuar explorando
                   </button>
                   <Link
+                    to="/mural-gentilezas"
+                    onClick={handleClose}
+                    data-testid="popout-footer-kudos-cta"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl border border-[#D71765]/35 bg-white dark:bg-slate-900 hover:bg-[#FDF0F5] dark:hover:bg-pink-950/30 text-[#9F1249] dark:text-pink-300 text-xs font-bold transition-colors whitespace-nowrap"
+                  >
+                    <Heart className="w-3.5 h-3.5 text-[#D71765]" aria-hidden="true" />
+                    <span>Mural de Gentilezas</span>
+                  </Link>
+                  <Link
                     to="/provinha-da-alegria/bem-estar/mentiras"
                     onClick={handleClose}
-                    className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-[#0B6E75] hover:bg-[#095A60] text-white text-xs font-bold shadow-xs transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-[#0B6E75] hover:bg-[#095A60] text-white text-xs font-bold shadow-xs transition-colors whitespace-nowrap"
                   >
                     <span>Fazer Provinha do Módulo 01</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

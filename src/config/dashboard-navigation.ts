@@ -17,6 +17,7 @@ import {
     Compass,
     CreditCard,
     GraduationCap,
+    Heart,
     Home,
     Layers,
     School,
@@ -254,6 +255,16 @@ export const DASHBOARD_NAV_ITEMS: readonly DashboardNavItem[] = [
         group: "ferramentas",
         roles: ["student", "educator"],
         description: "6 pilares PERMA+V, Bosses Cotidianos e 45 TEDs em PT-BR",
+    },
+    {
+        key: "academy-kudos",
+        label: "Mural de Gentilezas",
+        shortLabel: "Gentilezas",
+        href: "/mural-gentilezas",
+        icon: Heart,
+        group: "ferramentas",
+        roles: ["student", "educator", "org_admin", "school_admin", "platform_admin"],
+        description: "Kudos de gratidão e reconhecimento positivo entre estudantes, educadores e equipes",
     },
 
     // ── Conta ────────────────────────────────────────────────────────────────

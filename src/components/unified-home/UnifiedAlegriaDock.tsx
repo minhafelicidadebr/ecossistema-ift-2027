@@ -219,8 +219,10 @@ export default function UnifiedAlegriaDock() {
   const facilitator = useMemo(() => getActiveFacilitatorConfig(), []);
   const isBemEstarLanding =
     location.pathname === "/ciencia-do-bem-estar" || location.pathname === "/ciencia-do-bem-estar/";
+  const isHomeRoute = location.pathname === "/" || location.pathname === "";
 
   const [open, setOpen] = useState(false);
+  const [hideLauncherInHomeHero, setHideLauncherInHomeHero] = useState<boolean>(isHomeRoute);
   const [expandedWidth, setExpandedWidth] = useState(true);
   const [contextBannerCollapsed, setContextBannerCollapsed] = useState(true);
   const [studioTab, setStudioTab] = useState<StudioViewTab>("mentoria");
@@ -315,9 +317,46 @@ export default function UnifiedAlegriaDock() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, depth]);
 
+  // On Home (`/`), keep Section 1 (Hero video + interactive glass card) completely unobstructed;
+  // reveal the floating Sra. AlegrIA CTA smoothly once the user reaches Section 2 onward.
+  useEffect(() => {
+    if (!isHomeRoute || typeof window === "undefined") {
+      setHideLauncherInHomeHero(false);
+      return;
+    }
+
+    const evaluateHeroVisibility = () => {
+      const heroBand =
+        document.querySelector<HTMLElement>('[data-testid="hero-cinema-video-band"]') ??
+        document.getElementById("nosso-principio");
+
+      if (!heroBand) {
+        setHideLauncherInHomeHero(window.scrollY < 460);
+        return;
+      }
+
+      const rect = heroBand.getBoundingClientRect();
+      // Hide while the Hero cinema band still occupies the lower/middle viewport;
+      // reveal as soon as Section 2 comes cleanly into view.
+      const stillInHero = rect.bottom > 180;
+      setHideLauncherInHomeHero(stillInHero);
+    };
+
+    evaluateHeroVisibility();
+    const raf = window.requestAnimationFrame(evaluateHeroVisibility);
+    window.addEventListener("scroll", evaluateHeroVisibility, { passive: true });
+    window.addEventListener("resize", evaluateHeroVisibility, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", evaluateHeroVisibility);
+      window.removeEventListener("resize", evaluateHeroVisibility);
+    };
+  }, [isHomeRoute]);
+
   // Non-intrusive delayed tooltip
   useEffect(() => {
-    if (open || hidden) {
+    if (open || hidden || hideLauncherInHomeHero) {
       setShowTooltip(false);
       return;
     }
@@ -328,7 +367,7 @@ export default function UnifiedAlegriaDock() {
     }
     const timer = window.setTimeout(() => setShowTooltip(true), 14000);
     return () => window.clearTimeout(timer);
-  }, [open, hidden]);
+  }, [open, hidden, hideLauncherInHomeHero]);
 
   // Rotate thinking stages
   useEffect(() => {
@@ -889,10 +928,10 @@ export default function UnifiedAlegriaDock() {
 
   return (
     <>
-      {/* Bottom-Right Hollywood-Lit Sra. AlegrIA Floating CTA (Warm Prism Solar Identity across all pages) */}
+      {/* Bottom-Right Hollywood-Lit Sra. AlegrIA Floating CTA (Hidden in Home Section 1 Hero, Smoothly Revealed from Section 2 Onward) */}
       <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-2.5 pointer-events-none">
         <AnimatePresence>
-          {showTooltip && !open && (
+          {showTooltip && !open && !hideLauncherInHomeHero && (
             <motion.div
               key="dock-tooltip"
               initial={{ opacity: 0, y: 10, scale: 0.96 }}
@@ -945,62 +984,71 @@ export default function UnifiedAlegriaDock() {
           )}
         </AnimatePresence>
 
-        {!open && (
-          <div className="relative pointer-events-auto">
-            {/* Soft Warm Prism FPT 5-Petal Halo Beneath Floating CTA */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-1 rounded-full blur-md opacity-55"
-              style={{
-                background:
-                  "linear-gradient(120deg, rgba(215,23,101,0.34), rgba(254,169,23,0.42), rgba(255,189,12,0.44), rgba(78,173,43,0.34), rgba(0,194,203,0.42))",
-              }}
-            />
-            <motion.button
-              type="button"
-              data-testid="sra-alegria-floating-cta"
-              onClick={() => {
-                setOpen(true);
-                dismissTooltip();
-              }}
-              whileHover={{ scale: 1.025 }}
-              whileTap={{ scale: 0.975 }}
-              aria-expanded={open}
-              aria-controls="alegria-unified-panel"
-              aria-label={`Abrir Estúdio Sra. AlegrIA (${pageCtx.pageLabel})`}
-              className="relative group flex items-center gap-3 min-h-[56px] sm:min-h-[62px] pl-1.5 pr-4 sm:pr-5 py-1.5 rounded-full bg-[#FFFDF9] dark:bg-[#141D2F] text-[#162033] dark:text-white border border-[#DED5C3] dark:border-slate-700 shadow-[0_18px_42px_-12px_rgba(22,32,51,0.32)] hover:border-[#0B6E75] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B6E75] focus-visible:ring-offset-2"
+        <AnimatePresence>
+          {!open && !hideLauncherInHomeHero && (
+            <motion.div
+              key="sra-alegria-floating-launcher"
+              initial={{ opacity: 0, y: 18, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.94 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="relative pointer-events-auto"
             >
-              {/* Hollywood-Lit Sra. AlegrIA Portrait inside 5-Petal Solar Ring */}
-              <span
-                className="relative p-[2px] rounded-full shrink-0"
+              {/* Soft Warm Prism FPT 5-Petal Halo Beneath Floating CTA */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-full blur-md opacity-55"
                 style={{
                   background:
-                    "linear-gradient(135deg, #D71765 0%, #FEA917 28%, #FFBD0C 52%, #4EAD2B 76%, #00C2CB 100%)",
+                    "linear-gradient(120deg, rgba(215,23,101,0.34), rgba(254,169,23,0.42), rgba(255,189,12,0.44), rgba(78,173,43,0.34), rgba(0,194,203,0.42))",
                 }}
+              />
+              <motion.button
+                type="button"
+                data-testid="sra-alegria-floating-cta"
+                onClick={() => {
+                  setOpen(true);
+                  dismissTooltip();
+                }}
+                whileHover={{ scale: 1.025 }}
+                whileTap={{ scale: 0.975 }}
+                aria-expanded={open}
+                aria-controls="alegria-unified-panel"
+                aria-label={`Abrir Estúdio Sra. AlegrIA (${pageCtx.pageLabel})`}
+                className="relative group flex items-center gap-3 min-h-[56px] sm:min-h-[62px] pl-1.5 pr-4 sm:pr-5 py-1.5 rounded-full bg-[#FFFDF9] dark:bg-[#141D2F] text-[#162033] dark:text-white border border-[#DED5C3] dark:border-slate-700 shadow-[0_18px_42px_-12px_rgba(22,32,51,0.32)] hover:border-[#0B6E75] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B6E75] focus-visible:ring-offset-2"
               >
-                <span className="block w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-[#162033] ring-2 ring-[#FFFDF9] dark:ring-[#141D2F]">
-                  <img
-                    src={alegriaAvatar}
-                    alt="Sra. AlegrIA — Guia Inteligente do Instituto Felicidade para Todos"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </span>
-              </span>
-              <span className="flex flex-col items-start text-left leading-tight">
-                <span className="font-editorial text-sm sm:text-[15px] font-semibold tracking-tight text-[#162033] dark:text-white flex items-center gap-1.5 whitespace-nowrap">
-                  <span>
-                    Sra. Alegr<span className="text-[#0B6E75] dark:text-[#2DD4BF]">IA</span>
+                {/* Hollywood-Lit Sra. AlegrIA Portrait inside 5-Petal Solar Ring */}
+                <span
+                  className="relative p-[2px] rounded-full shrink-0"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, #D71765 0%, #FEA917 28%, #FFBD0C 52%, #4EAD2B 76%, #00C2CB 100%)",
+                  }}
+                >
+                  <span className="block w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-[#162033] ring-2 ring-[#FFFDF9] dark:ring-[#141D2F]">
+                    <img
+                      src={alegriaAvatar}
+                      alt="Sra. AlegrIA — Guia Inteligente do Instituto Felicidade para Todos"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top"
+                    />
                   </span>
-                  <MessageSquare className="w-3.5 h-3.5 text-[#D96B16] dark:text-[#FFBD0C]" aria-hidden />
                 </span>
-                <span className="text-[11px] text-[#4A5568] dark:text-slate-300 font-medium max-w-[164px] sm:max-w-[192px] truncate whitespace-nowrap">
-                  Guia do Ecossistema · Atendimento
+                <span className="flex flex-col items-start text-left leading-tight">
+                  <span className="font-editorial text-sm sm:text-[15px] font-semibold tracking-tight text-[#162033] dark:text-white flex items-center gap-1.5 whitespace-nowrap">
+                    <span>
+                      Sra. Alegr<span className="text-[#0B6E75] dark:text-[#2DD4BF]">IA</span>
+                    </span>
+                    <MessageSquare className="w-3.5 h-3.5 text-[#D96B16] dark:text-[#FFBD0C]" aria-hidden />
+                  </span>
+                  <span className="text-[11px] text-[#4A5568] dark:text-slate-300 font-medium max-w-[164px] sm:max-w-[192px] truncate whitespace-nowrap">
+                    Guia do Ecossistema · Atendimento
+                  </span>
                 </span>
-              </span>
-            </motion.button>
-          </div>
-        )}
+              </motion.button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Backdrop (Mobile + Wide Desktop Studio) */}

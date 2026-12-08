@@ -886,3 +886,46 @@ export function resolveNextAccordionPillar(
 ): HomeV2PillarId | null {
   return currentOpenId === clickedId ? null : clickedId;
 }
+
+export function resolveActiveStagePillar(
+  _currentId: HomeV2PillarId,
+  clickedId: HomeV2PillarId,
+): HomeV2PillarId {
+  return clickedId;
+}
+
+export type RecommendedHomeAudienceId = "cidadao" | "escolas" | "empresas";
+
+export interface PillarHomeMeta {
+  shortTabTitle: string;
+  shortTabSubtitle: string;
+  recommendedAudienceId: RecommendedHomeAudienceId;
+  bridgeCtaLabel: string;
+}
+
+export const PILLAR_HOME_STAGE_META: Record<HomeV2PillarId, PillarHomeMeta> = {
+  pilar_7_cursos: {
+    shortTabTitle: "Formação Ciência da Felicidade",
+    shortTabSubtitle: "7 cursos · 35 módulos",
+    recommendedAudienceId: "cidadao",
+    bridgeCtaLabel: "Abrir trilha para Cidadãos & Educadores",
+  },
+  pilar_bem_estar_jovens: {
+    shortTabTitle: "Ciência do Bem-Estar · Estudantes",
+    shortTabSubtitle: "5 módulos · Jovens & Escolas",
+    recommendedAudienceId: "escolas",
+    bridgeCtaLabel: "Abrir trilha para Escolas & Estudantes",
+  },
+  pilar_nr1_trabalho: {
+    shortTabTitle: "NR-1 & Bem-Estar no Trabalho",
+    shortTabSubtitle: "5 drivers · GRO/PGR",
+    recommendedAudienceId: "empresas",
+    bridgeCtaLabel: "Abrir trilha para Empresas & RH",
+  },
+};
+
+export function resolveRecommendedAudienceForPillar(
+  pillarId: HomeV2PillarId,
+): PillarHomeMeta {
+  return PILLAR_HOME_STAGE_META[pillarId];
+}

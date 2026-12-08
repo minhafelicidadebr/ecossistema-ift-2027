@@ -47,3 +47,6 @@ data/
 
 # Artefatos de trabalho do agente do AI Studio (capturas de tela)
 .aistudio/
+
+# Senha de administrador (hash) criada pelo servidor em tempo de execução
+data/admin-leads-auth.json

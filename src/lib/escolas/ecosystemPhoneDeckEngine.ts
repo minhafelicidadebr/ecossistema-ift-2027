@@ -110,9 +110,9 @@ export const ECOSYSTEM_TRACKS: readonly EcosystemTrackMeta[] = [
     label: "Apps & Governança · 4 Soluções",
     shortLabel: "4 Apps · Gestão",
     countLabel: "4 soluções",
-    audience: "Direção escolar, professores, estudantes e famílias",
+    audience: "Direção escolar, RH, educadores e pesquisadores",
     description:
-      "Tecnologia educacional brasileira que une prática diária do aluno, Agentes do Estúdio IA treinados em Ciência do Bem-Estar e mensuração 4×4 sob a LGPD Art. 14.",
+      "NR-1 psicossocial (GRO/PGR), Bem-Estar no Trabalho (+3.000 estudos), Governança & Matriz Científica de aferição para pesquisadores e Estúdio Educador IA.",
     accentHex: "#0B6E75",
   },
 ] as const;
@@ -165,8 +165,8 @@ export const ECOSYSTEM_PHONE_ITEMS: readonly EcosystemPhoneItem[] = [
         "Provinha da Alegria com Diplominha de prestígio em PDF",
       ],
       exploreRoute: {
-        to: "/ciencia-do-bem-estar/modulo/mentiras",
-        label: "Experimentar Módulo 01 aberto",
+        to: "/module/mentiras",
+        label: "Experimentar Módulo 01 gratuito",
       },
       pilotContext:
         "Interesse a partir do Módulo 01 (As Grandes Mentiras Sobre Ser Feliz) — Piloto 2027 para Adolescentes e Comunidade Escolar",
@@ -215,8 +215,8 @@ export const ECOSYSTEM_PHONE_ITEMS: readonly EcosystemPhoneItem[] = [
         "Guia rápido para roda de conversa com o professor",
       ],
       exploreRoute: {
-        to: "/ciencia-do-bem-estar/modulo/expectativas",
-        label: "Conhecer Módulo 02 na plataforma",
+        to: "/module/expectativas",
+        label: "Experimentar Módulo 02 gratuito",
       },
       pilotContext:
         "Interesse a partir do Módulo 02 (O Bug das Expectativas) — Combate à comparação social e desengajamento no Piloto 2027",
@@ -265,8 +265,8 @@ export const ECOSYSTEM_PHONE_ITEMS: readonly EcosystemPhoneItem[] = [
         "Registro de evolução pessoal sem exposição individual ao gestor",
       ],
       exploreRoute: {
-        to: "/ciencia-do-bem-estar/modulo/rewirements",
-        label: "Conhecer Módulo 03 na plataforma",
+        to: "/module/rewirements",
+        label: "Experimentar Módulo 03 gratuito",
       },
       pilotContext:
         "Interesse a partir do Módulo 03 (Os 6 Rewirements) — Implantação de hábitos científicos de bem-estar no Piloto 2027",
@@ -315,8 +315,8 @@ export const ECOSYSTEM_PHONE_ITEMS: readonly EcosystemPhoneItem[] = [
         "Estratégias anti-ruminação antes de provas e apresentações",
       ],
       exploreRoute: {
-        to: "/ciencia-do-bem-estar/modulo/hacks",
-        label: "Conhecer Módulo 04 na plataforma",
+        to: "/module/hacks",
+        label: "Experimentar Módulo 04 gratuito",
       },
       pilotContext:
         "Interesse a partir do Módulo 04 (Hackeando o Cérebro — Foco e Flow) — Redução de ansiedade de prova no Piloto 2027",
@@ -366,8 +366,8 @@ export const ECOSYSTEM_PHONE_ITEMS: readonly EcosystemPhoneItem[] = [
         "Roleta de Impacto com benefícios para aluno, família e escola",
       ],
       exploreRoute: {
-        to: "/ciencia-do-bem-estar/modulo/habitos",
-        label: "Conhecer Módulo 05 na plataforma",
+        to: "/module/habitos",
+        label: "Experimentar Módulo 05 gratuito",
       },
       pilotContext:
         "Interesse a partir do Módulo 05 (Virando o Jogo — WOOP & Hábitos) — Fechamento com impacto duradouro no Piloto 2027",
@@ -731,68 +731,168 @@ export const ECOSYSTEM_PHONE_ITEMS: readonly EcosystemPhoneItem[] = [
   },
 
   // =========================================================================
-  // TRILHA 3 · APPS & GOVERNANÇA ESCOLAR (4 SOLUÇÕES INTEGRADAS)
+  // TRILHA 3 · APPS & GOVERNANÇA (4 SOLUÇÕES: NR-1, BEM-ESTAR NO TRABALHO,
+  // GOVERNANÇA & MATRIZ PARA PESQUISADORES E ESTÚDIO EDUCADOR IA)
   // =========================================================================
   {
-    id: "app-minha-felicidade",
+    id: "app-observatorio-nr1",
     trackId: "apps",
     orderLabel: "Solução 01",
-    kicker: "App Estudantil · Gamificado",
-    title: "App Minha Felicidade & MindLab",
-    hook: "Experiência mobile envolvente que faz o adolescente querer voltar todos os dias.",
+    kicker: "NR-1 · GRO/PGR & LGPD Art. 14",
+    title: "Playbook NR-1 & Gestão Psicossocial",
+    hook: "Diagnóstico auditável de riscos psicossociais para equipes escolares e empresas sob sigilo estatístico k ≥ 5.",
     principles: [
-      "Funciona em celular, tablet e computador sem instalar nada",
-      "Laboratórios interativos, vídeos narrados e missões de 5 min",
-      "Clube de Experiências e XP pedagógico positivo",
+      "Alinhado à Portaria MTE nº 1.419/2024 e ao GRO/PGR",
+      "Sigilo estatístico k ≥ 5 com leitura estratégica por equipe",
+      "Plano de ação preventivo pronto para diretoria, RH e CIPA",
     ],
-    ctaLabel: "Explorar App Estudantil",
-    accentHex: "#0B6E75",
-    accentSoftBg: "#E6F6F7",
-    imageKey: "appMinhaFelicidade",
-    imageAlt: "Estudantes engajados utilizando a plataforma interativa Minha Felicidade",
+    ctaLabel: "Explorar NR-1 na Prática",
+    accentHex: "#BE123C",
+    accentSoftBg: "#FFE4E6",
+    imageKey: "appObservatorioNr1",
+    imageAlt: "Direção escolar acompanhando painel agregado de indicadores psicossociais NR-1 com privacidade",
     deepDive: {
-      painTitle: "Plataformas escolares com cara de formulário que o jovem abandona",
+      painTitle: "Gestão operando no escuro diante das exigências legais da NR-1",
       painDescription:
-        "Conteúdos longos, estáticos e desconectados da linguagem atual perdem a atenção do estudante em menos de 30 segundos.",
-      shiftTitle: "Design de classe mundial que compete pela atenção a favor do bem-estar",
+        "Sem metodologia auditável, a instituição só percebe sobrecarga quando vira afastamento docente, conflito ou passivo trabalhista no GRO/PGR.",
+      shiftTitle: "Conformidade NR-1 com blindagem ética e inteligência prática",
       shiftDescription:
-        "Com vídeos curtos envolventes, laboratórios experienciais e micro-desafios, o adolescente vivencia a ciência da felicidade com autonomia e prazer genuíno.",
-      neuroMechanismTitle: "Ciclo Dopaminérgico Saudável & Feedback Imediato",
+        "O Playbook NR-1 combina diagnóstico psicossocial ético, mapa de calor de fatores de risco e plano de ação trimestral sob proteção absoluta k ≥ 5.",
+      neuroMechanismTitle: "Decisão Orientada por Evidência & Confiança Institucional",
       neuroMechanismBody:
-        "Ao recompensar micro-avanços reais (reflexão, prática de hábito, empatia) em vez de curtidas vazias, a plataforma redireciona a arquitetura de engajamento digital para hábitos que fortalecem o bem-estar offline.",
-      brainFocus: "Circuito de motivação intrínseca e consolidação experiencial",
+        "Quando professores e colaboradores sabem que suas respostas individuais nunca são expostas (sigilo estatístico k ≥ 5), a sinceridade dos dados sobe e o clima de confiança se fortalece.",
+      brainFocus: "Segurança psicológica sistêmica e redução de ameaça organizacional",
       classroomTransfer:
-        "Alta taxa de adesão voluntária em 5 semanas (2 a 3h/semana), sem exigir infraestrutura especial da escola.",
-      metricHighlight: "5 semanas",
-      metricLabel: "jornada completa pronta para rodar em celular, tablet ou laboratório escolar",
+        "Devolutiva executiva pronta para reuniões de direção, mantenedora, RH, SESMT e CIPA.",
+      metricHighlight: "k ≥ 5",
+      metricLabel: "anonimato estatístico garantido em todos os recortes de equipe + conformidade LGPD Art. 14",
       citations: [
-        "Ryan & Deci — Teoria da Autodeterminação (Autonomia, Competência e Vínculo)",
-        "Arquitetura pedagógica validada pelo Instituto Felicidade para Todos",
+        "Portaria MTE nº 1.419/2024 — Gestão de Riscos Psicossociais na NR-1 (GRO/PGR)",
+        "Lei Geral de Proteção de Dados (LGPD — Lei 13.709/2018, Art. 14)",
       ],
       deliverables: [
-        "Acesso completo aos 5 Módulos + MindLab + Rewirements",
-        "Vídeos de boas-vindas narrados em linguagem jovem",
-        "Painel de progresso individual motivacional com XP e selos",
+        "Playbook NR-1 completo com inventário e plano de ação auditável",
+        "Painel agregado por equipe com proteção rigorosa k ≥ 5",
+        "Checklists e dossiê documental de prevenção psicossocial",
       ],
       exploreRoute: {
-        to: "/ciencia-do-bem-estar",
-        label: "Abrir jornada do estudante",
+        to: "/playbook-nr1",
+        label: "Experimentar Playbook NR-1 gratuito",
       },
       pilotContext:
-        "Interesse no App Minha Felicidade & MindLab — Piloto 2027 para turmas de adolescentes",
+        "Interesse no Playbook NR-1 e Gestão Psicossocial Escolar (GRO/PGR) — Piloto 2027",
+    },
+  },
+  {
+    id: "app-bem-estar-trabalho",
+    trackId: "apps",
+    orderLabel: "Solução 02",
+    kicker: "Bem-Estar no Trabalho · +3.000 Estudos",
+    title: "Bem-Estar no Trabalho & Saúde Docente",
+    hook: "Drivers científicos de bem-estar que previnem burnout, cultivam segurança psicológica e fortalecem equipes.",
+    principles: [
+      "Curadoria de +3.000 estudos em drivers de bem-estar (Oxford)",
+      "Prevenção real de burnout (CID-11) e fortalecimento de lideranças",
+      "Trilha prática de 15 min/semana + Mural de Gentilezas (Kudos)",
+    ],
+    ctaLabel: "Explorar Bem-Estar no Trabalho",
+    accentHex: "#0B6E75",
+    accentSoftBg: "#E6F6F7",
+    imageKey: "eixo6",
+    imageAlt: "Educadores e gestores em pausa restauradora ao ar livre em ambiente escolar saudável",
+    imagePosition: "50% 62%",
+    deepDive: {
+      painTitle: "Equipes exaustas e palestras pontuais que não mudam a rotina",
+      painDescription:
+        "Iniciativas isoladas não equilibram carga emocional, autonomia e reconhecimento — mantendo alto o desgaste docente e a rotatividade.",
+      shiftTitle: "Cultura de cuidado sustentável baseada em ciência do trabalho",
+      shiftDescription:
+        "Unimos o modelo Demandas-Recursos (JD-R), Capital Psicológico HERO e a Formação em Felicidade no Trabalho para restaurar energia e engajamento real.",
+      neuroMechanismTitle: "Recuperação Alostática & Equilíbrio Demandas-Recursos",
+      neuroMechanismBody:
+        "O modelo JD-R (Bakker & Demerouti) comprova que autonomia, apoio social e reconhecimento neutralizam o custo neurobiológico do estresse crônico antes do esgotamento.",
+      brainFocus: "Regulação do eixo HPA, vitalidade executiva e co-regulação em equipe",
+      classroomTransfer:
+        "Rituais semanais de pausa restauradora, reuniões com segurança psicológica e reconhecimento entre pares.",
+      metricHighlight: "+3.000",
+      metricLabel: "estudos científicos organizados em drivers práticos de bem-estar organizacional",
+      citations: [
+        "De Neve & Ward (Oxford Wellbeing Research Centre) — Workplace Wellbeing & Performance",
+        "Bakker & Demerouti — Modelo Job Demands-Resources (JD-R) & OMS CID-11",
+      ],
+      deliverables: [
+        "Módulo completo de Felicidade no Trabalho & Saúde Docente",
+        "Matriz de drivers ligando cada risco a micro-práticas de 5 minutos",
+        "Mural de Gentilezas (Kudos) para reconhecimento positivo contínuo",
+      ],
+      exploreRoute: {
+        to: "/ciencia-da-felicidade/eixo-6",
+        label: "Experimentar Bem-Estar no Trabalho",
+      },
+      pilotContext:
+        "Interesse em Bem-Estar no Trabalho, Saúde Docente e Drivers Científicos — Piloto 2027",
+    },
+  },
+  {
+    id: "app-governanca-matriz",
+    trackId: "apps",
+    orderLabel: "Solução 03",
+    kicker: "Governança & Matriz · Pesquisadores",
+    title: "Governança & Matriz Científica de Aferição",
+    hook: "Arquitetura aberta para pesquisadores com ferramentas validadas: FIB-T, PERMA+V, COPSOQ II e 24 Forças VIA.",
+    principles: [
+      "Normalização transparente das escalas FIB-T, PERMA+V, COPSOQ II e VIA",
+      "Protocolo Anti-Alucinação (PAA v4.0) com fontes primárias auditáveis",
+      "Matriz 4×4 (Eu, Nós, Lideranças, Organização) com ética LGPD Art. 14",
+    ],
+    ctaLabel: "Explorar Matriz de Aferição",
+    accentHex: "#0369A1",
+    accentSoftBg: "#E0F2FE",
+    imageKey: "eixo7",
+    imageAlt: "Pesquisadores e gestores analisando matriz científica de aferição de bem-estar",
+    deepDive: {
+      painTitle: "Ferramentas de bem-estar sem transparência metodológica nem rigor psicométrico",
+      painDescription:
+        "Pesquisadores, conselhos pedagógicos e gestores precisam saber exatamente qual instrumento mede cada dimensão, como as escalas são comparadas e qual é a fonte científica.",
+      shiftTitle: "Governança aberta e matriz científica auditável de ponta a ponta",
+      shiftDescription:
+        "A página de Governança & Matriz documenta todos os instrumentos de aferição (FIB-T, PERMA+V, COPSOQ II, 24 Forças VIA e NR-1), sua equivalência de leitura e as salvaguardas éticas.",
+      neuroMechanismTitle: "Rigor Psicométrico + Transparência Epistêmica (PAA v4.0)",
+      neuroMechanismBody:
+        "Cruzar múltiplas escalas validadas sob regras transparentes de normalização e sigilo k ≥ 5 elimina vieses de leitura e permite comparações longitudinais confiáveis para pesquisa e gestão.",
+      brainFocus: "Leitura multidimensional do florescimento humano com rastreabilidade científica",
+      classroomTransfer:
+        "Base documental aberta para pesquisadores, secretarias de educação, comitês éticos e conselhos escolares.",
+      metricHighlight: "4×4",
+      metricLabel: "4 instrumentos validados (FIB-T, PERMA+V, COPSOQ II, VIA) × 4 lentes de aferição auditável",
+      citations: [
+        "Kristensen et al. — COPSOQ II & Seligman (2011) — Escala PERMA+V",
+        "Peterson & Seligman — 24 Forças VIA & Metodologia FIB-T (Instituto Felicidade para Todos)",
+      ],
+      deliverables: [
+        "Documentação aberta dos instrumentos de aferição e normalização",
+        "Protocolo Anti-Alucinação (PAA v4.0) e trilha de referências primárias",
+        "Arquitetura de privacidade LGPD Art. 14 e sigilo estatístico k ≥ 5",
+      ],
+      exploreRoute: {
+        to: "/governanca-matriz",
+        label: "Abrir Governança & Matriz Científica",
+      },
+      pilotContext:
+        "Interesse na Governança, Matriz Científica e Ferramentas de Aferição para Pesquisadores — Piloto 2027",
     },
   },
   {
     id: "app-estudio-educador",
     trackId: "apps",
-    orderLabel: "Solução 02",
-    kicker: "Agentes de IA · Dados + Pedagogia",
-    title: "Estúdio Educador IA & Sra. AlegrIA",
-    hook: "Agentes de IA treinados em Ciência do Bem-Estar analisam pesquisas da escola e geram roteiros prontos.",
+    orderLabel: "Solução 04",
+    kicker: "Estúdio IA · Provinha & Roleta 3D",
+    title: "Estúdio Educador IA & Provinha da Alegria",
+    hook: "Agentes de IA criam slides, podcasts-aula e infográficos em segundos — integrados à Provinha e ao Diplominha 3D.",
     principles: [
-      "Agentes IA cruzam dados agregados (FIB, PERMA+V, NR-1, VIA)",
-      "Gera dinâmicas de 15 min alinhadas às 10 Competências BNCC",
-      "Apoia professores e lideranças sem sobrecarga operacional",
+      "Gera 15 slides, Podcast-Aula em 2 vozes e infográficos do RAG oficial",
+      "Dinâmicas prontas alinhadas às 10 Competências Gerais da BNCC",
+      "Provinha da Alegria com Diplominha 300 DPI e Roleta de Impacto",
     ],
     ctaLabel: "Explorar Estúdio IA",
     accentHex: "#D71765",
@@ -800,134 +900,35 @@ export const ECOSYSTEM_PHONE_ITEMS: readonly EcosystemPhoneItem[] = [
     imageKey: "appEstudioEducador",
     imageAlt: "Educadora sorrindo enquanto prepara aula com o Estúdio Educador IA em sala iluminada",
     deepDive: {
-      painTitle: "Professores sobrecarregados e pesquisas escolares que viram relatórios parados na gaveta",
+      painTitle: "Professores sem tempo para transformar indicadores em aulas envolventes",
       painDescription:
-        "Mesmo quando a escola aplica questionários socioemocionais ou climáticos, falta tempo e inteligência pedagógica para transformar indicadores em dinâmicas práticas na semana seguinte.",
-      shiftTitle: "Agentes de IA que lêem o pulso da escola (4×4) e entregam ação em minutos",
+        "Mesmo com ótimos dados de turma, preparar apresentações, áudios e atividades alinhadas à BNCC consome horas preciosas fora da sala de aula.",
+      shiftTitle: "Produção pedagógica estado da arte em segundos + celebração real",
       shiftDescription:
-        "Os Agentes do Estúdio Educador IA — treinados exclusivamente na ciência do Instituto — interpretam resultados agregados de FIB Escolar, PERMA+V, NR-1 e Forças VIA sob as 4 lentes (O Eu, O Nós, Lideranças e Organização) para criar aulas, dinâmicas e planos de cuidado sob medida.",
-      neuroMechanismTitle: "Redução de Carga Cognitiva + Intervenção Orientada por Dados",
+        "O Estúdio Educador IA traduz os indicadores da turma em slides (.pptx/.pdf), podcasts-aula e infográficos luminosos, fechando cada módulo com Provinha da Alegria e Diplominha 3D.",
+      neuroMechanismTitle: "Redução de Carga Cognitiva Docente & Codificação Dual",
       neuroMechanismBody:
-        "Ao automatizar o cruzamento de evidências e a curadoria didática em alinhamento com a direção escolar, o professor preserva energia executiva para presença humana, vínculo afetivo e mediação qualificada em sala.",
-      brainFocus: "Preservação de recursos executivos, precisão pedagógica e criatividade relacional",
+        "Ao automatizar o design instrucional ancorado no RAG oficial, o professor poupa energia executiva para a mediação humana enquanto os alunos consolidam memória por áudio, imagem e prática ativa.",
+      brainFocus: "Preservação de recursos executivos docentes e aprendizagem ativa dos alunos",
       classroomTransfer:
-        "Implementação imediata em Projeto de Vida, Orientação Educacional, reuniões docentes e disciplinas regulares.",
-      metricHighlight: "4×4 IA",
-      metricLabel: "4 instrumentos científicos × 4 lentes (Eu, Nós, Lideranças, Organização) traduzidos em planos práticos",
+        "Aplicação imediata em Projeto de Vida, Orientação Educacional, reuniões docentes e disciplinas regulares.",
+      metricHighlight: "30 prompts",
+      metricLabel: "repertório pedagógico campeão + geração real de slides, podcasts e infográficos em 6 estilos",
       citations: [
         "Base Nacional Comum Curricular (BNCC) — Todas as 10 Competências Gerais",
-        "Sweller — Teoria da Carga Cognitiva aplicada à prática docente",
+        "Sweller — Teoria da Carga Cognitiva & Paivio — Teoria da Codificação Dual",
       ],
       deliverables: [
-        "Estúdio Educador IA com 3 Agentes treinados em Ciência do Bem-Estar",
-        "Tutora científica Sra. AlegrIA integrada às trilhas de alunos e docentes",
-        "Roteiros práticos de 15 min calibrados pelos indicadores da própria escola",
+        "Estúdio Educador IA com 30 Super Prompts + Prompt Criativo Livre",
+        "Exportação real em PowerPoint (.pptx), PDF, Áudio (.wav) e Pôster (.png)",
+        "Provinha da Alegria com Diplominha 3D e Roleta de Impacto Positivo",
       ],
       exploreRoute: {
         to: "/estudio-educador-ia",
-        label: "Conhecer Estúdio Educador IA",
+        label: "Experimentar Estúdio Educador IA",
       },
       pilotContext:
-        "Interesse no Estúdio Educador IA & Agentes 4×4 — Apoio prático aos professores no Piloto 2027",
-    },
-  },
-  {
-    id: "app-observatorio-nr1",
-    trackId: "apps",
-    orderLabel: "Solução 03",
-    kicker: "Matriz 4×4 · LGPD Art. 14 & NR-1",
-    title: "Observatório 4×4 & NR-1",
-    hook: "FIB Escolar, PERMA+V, NR-1 e VIA analisados em 4 lentes sob sigilo k ≥ 5 para a direção.",
-    principles: [
-      "4 lentes: O Eu, O Nós, As Lideranças e A Organização",
-      "Sigilo estatístico k ≥ 5 e consentimento LGPD Art. 14",
-      "Relatório de devolutiva + base científica NR-1 (+3.000 artigos)",
-    ],
-    ctaLabel: "Explorar Governança",
-    accentHex: "#0B6E75",
-    accentSoftBg: "#EFFCFC",
-    imageKey: "appObservatorioNr1",
-    imageAlt: "Direção escolar acompanhando painel agregado de clima e bem-estar com privacidade",
-    deepDive: {
-      painTitle: "Gestão escolar operando no escuro — ou com medo de riscos legais",
-      painDescription:
-        "Sem indicadores éticos, a direção só descobre crises quando viram evasão, conflito grave ou afastamento docente; e ferramentas amadoras violam a LGPD de menores.",
-      shiftTitle: "Visibilidade estratégica 4×4 com blindagem ética e legal",
-      shiftDescription:
-        "A gestão combina FIB Escolar, PERMA+V, NR-1 e Forças VIA nas 4 dimensões institucionais (O Eu, O Nós, As Lideranças e A Organização), sempre em alinhamento estratégico com a direção escolar e sob proteção k ≥ 5.",
-      neuroMechanismTitle: "Decisão Orientada por Evidência & Confiança Institucional",
-      neuroMechanismBody:
-        "Quando estudantes e professores sabem que suas respostas individuais são estritamente protegidas (anonimato agregado k ≥ 5), a honestidade dos indicadores sobe drasticamente e o clima de confiança escolar se fortalece.",
-      brainFocus: "Segurança psicológica sistêmica e governança baseada em evidência",
-      classroomTransfer:
-        "Devolutiva executiva ao final das 5 semanas para apoiar reuniões de mantenedora, conselho escolar e famílias.",
-      metricHighlight: "k ≥ 5",
-      metricLabel: "regra estrita de sigilo agregado + consentimento parental digital conforme LGPD Art. 14",
-      citations: [
-        "Lei Geral de Proteção de Dados (LGPD — Lei 13.709/2018, Art. 14)",
-        "MTE NR-1 (Portaria 1.419/2024) — Gestão de Riscos Psicossociais",
-      ],
-      deliverables: [
-        "Fluxo digital de consentimento parental (LGPD Art. 14)",
-        "Painel agregado por turma com proteção de anonimato k ≥ 5",
-        "Reunião executiva de devolutiva com a equipe do Instituto",
-      ],
-      exploreRoute: {
-        to: "/playbook-nr1",
-        label: "Explorar Playbook NR-1",
-      },
-      pilotContext:
-        "Interesse no Observatório de Clima, LGPD Art. 14 e Base Científica NR-1 — Piloto 2027",
-    },
-  },
-  {
-    id: "app-provinha-alegria",
-    trackId: "apps",
-    orderLabel: "Solução 04",
-    kicker: "Família & Celebração",
-    title: "Provinha da Alegria & Roleta",
-    hook: "Diplominha de prestígio em tempo real e presentes que conectam aluno, família e professor.",
-    principles: [
-      "Diplominha ilustrado em alta definição com nome ao vivo",
-      "Roleta de Impacto com prêmios para aluno, família e escola",
-      "Transforma a escola em palco de celebração comunitária",
-    ],
-    ctaLabel: "Explorar Celebração",
-    accentHex: "#D71765",
-    accentSoftBg: "#FCE7F3",
-    imageKey: "appProvinhaAlegria",
-    imageAlt: "Estudantes brasileiros e professora celebrando com certificado dourado em auditório ensolarado",
-    imagePosition: "50% 44%",
-    deepDive: {
-      painTitle: "Famílias distantes e baixa visibilidade das conquistas socioemocionais",
-      painDescription:
-        "Muitas escolas fazem esforços reais pelo bem-estar, mas pais e responsáveis raramente veem e celebram essa evolução em casa.",
-      shiftTitle: "Orgulho compartilhado que fortalece a reputação da escola",
-      shiftDescription:
-        "Ao concluir o módulo, o estudante faz a Provinha da Alegria, gera seu Diplominha de prestígio em tempo real e gira a Roleta de Impacto — levando poemas, vouchers e reconhecimento direto para a família e para seus professores.",
-      neuroMechanismTitle: "Regra do Pico–Fim & Memória Afetiva Comunitária",
-      neuroMechanismBody:
-        "Daniel Kahneman demonstrou que o cérebro avalia experiências pelo seu pico emocional e pelo seu desfecho (Peak–End Rule). Encerrar cada ciclo com celebração estética, diploma personalizado e gratidão à família fixa a aprendizagem na memória de longo prazo.",
-      brainFocus: "Consolidação de memória episódica positiva e vínculo família-escola",
-      classroomTransfer:
-        "Aumento espontâneo de engajamento das famílias e fortalecimento da percepção de valor da escola na comunidade.",
-      metricHighlight: "5 dimensões",
-      metricLabel: "Roleta de Impacto premiando Aluno, Família, Professor, Escola e Sociedade (PERMA)",
-      citations: [
-        "Kahneman et al. (1993) — Peak–End Rule na Memória Emocional",
-        "Seligman — Celebração ativa e capitalização de conquistas positivas",
-      ],
-      deliverables: [
-        "Provinha da Alegria interativa com revisão lúdica por módulo",
-        "Diplominha de Participação em PDF de alta resolução (300 DPI)",
-        "Cartões-presente ilustrados em PDF para Família e Professor",
-      ],
-      exploreRoute: {
-        to: "/ciencia-do-bem-estar/modulo/mentiras",
-        label: "Ver Provinha da Alegria no Módulo 01",
-      },
-      pilotContext:
-        "Interesse na Provinha da Alegria, Diplominha e Engajamento de Famílias — Piloto 2027",
+        "Interesse no Estúdio Educador IA e Provinha da Alegria — Piloto 2027",
     },
   },
 ] as const;

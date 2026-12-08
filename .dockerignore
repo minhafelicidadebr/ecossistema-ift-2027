@@ -19,3 +19,6 @@ firestore.rules.test.ts
 security_spec.md
 CLAUDE.md
 README.md
+bun.lock
+node_modules/.vite
+

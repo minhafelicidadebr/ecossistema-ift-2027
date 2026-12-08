@@ -688,6 +688,7 @@ export function ProvinhaModalRunner({
                   )}
                   initialPartnerId={selectedPartnerId}
                   onPartnerChange={setSelectedPartnerId}
+                  onNavigateExternal={onClose}
                 />
 
                 {/* Roleta do Bem-Estar & Impacto Positivo desbloqueada na aprovação */}

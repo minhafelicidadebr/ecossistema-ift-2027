@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Bot,
   Building2,
   CheckCircle2,
@@ -288,20 +290,31 @@ export default function Measurement4x4Modal({
                     </p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onApplyPilot?.(
-                      "Interesse na Matriz de Mensuração 4×4 (FIB, PERMA+V, NR-1, VIA) e Agentes do Estúdio IA — Piloto 2027",
-                    );
-                  }}
-                  className="min-h-[44px] px-5 rounded-xl bg-[#00C2CB] hover:bg-[#00A8B5] text-[#0E1726] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  <span>Conversar sobre o Piloto 2027</span>
-                  <Compass className="w-4 h-4 hidden sm:inline" aria-hidden="true" />
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <Link
+                    to="/governanca-matriz"
+                    onClick={onClose}
+                    data-testid="measurement-modal-governance-link"
+                    className="min-h-[44px] px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                  >
+                    <span>Matriz para Pesquisadores</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onApplyPilot?.(
+                        "Interesse na Matriz de Mensuração 4×4 (FIB, PERMA+V, NR-1, VIA) e Agentes do Estúdio IA — Piloto 2027",
+                      );
+                    }}
+                    className="min-h-[44px] px-5 rounded-xl bg-[#00C2CB] hover:bg-[#00A8B5] text-[#0E1726] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Sparkles className="w-4 h-4" aria-hidden="true" />
+                    <span>Conversar sobre o Piloto 2027</span>
+                    <Compass className="w-4 h-4 hidden sm:inline" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>
