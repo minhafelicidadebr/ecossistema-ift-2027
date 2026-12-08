@@ -23,7 +23,7 @@ beforeEach(() => vi.clearAllMocks());
 
 describe("TRUST-1.3 — mutations invalidam somente identidade+tenant", () => {
     it("sucesso invalida o prefixo da organização que iniciou a ação", async () => {
-        rpc.mockResolvedValue({ data: null, error: null });
+        rpc.mockResolvedValue({ data: null, error: null } as never);
         const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
         const invalidate = vi.spyOn(client, "invalidateQueries").mockResolvedValue();
         const { result } = renderHook(

@@ -1061,6 +1061,48 @@ export type Database = {
           },
         ]
       }
+      server_records: {
+        Row: {
+          collection: string
+          created_at: string
+          data: Json
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          collection: string
+          created_at?: string
+          data: Json
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          collection?: string
+          created_at?: string
+          data?: Json
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      server_store_secret: {
+        Row: {
+          id: number
+          rotated_at: string
+          secret_sha256: string
+        }
+        Insert: {
+          id?: number
+          rotated_at?: string
+          secret_sha256: string
+        }
+        Update: {
+          id?: number
+          rotated_at?: string
+          secret_sha256?: string
+        }
+        Relationships: []
+      }
       subscription_plans: {
         Row: {
           created_at: string
@@ -1239,6 +1281,10 @@ export type Database = {
       archive_institutional_entity: {
         Args: { _entity: string; _entity_id: string }
         Returns: Json
+      }
+      assert_server_store_secret: {
+        Args: { p_secret: string }
+        Returns: undefined
       }
       can_access_pedagogical_class: {
         Args: { _class_id: string }
@@ -1426,6 +1472,33 @@ export type Database = {
       run_subscription_lifecycle: {
         Args: { _reminder_days?: number }
         Returns: Json
+      }
+      server_record_delete: {
+        Args: { p_collection: string; p_id: string; p_secret: string }
+        Returns: boolean
+      }
+      server_record_list: {
+        Args: {
+          p_collection: string
+          p_limit?: number
+          p_match?: Json
+          p_secret: string
+        }
+        Returns: {
+          created_at: string
+          data: Json
+          id: string
+          updated_at: string
+        }[]
+      }
+      server_record_put: {
+        Args: {
+          p_collection: string
+          p_data: Json
+          p_id: string
+          p_secret: string
+        }
+        Returns: undefined
       }
       set_my_birth_date: { Args: { _birth_date: string }; Returns: Json }
       submit_nps_response: {
