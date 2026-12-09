@@ -3,24 +3,25 @@ import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
-  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
     container: {
       center: true,
-      padding: "1.5rem",
+      padding: "2rem",
       screens: {
         "2xl": "1400px",
       },
     },
     extend: {
       fontFamily: {
-        ui: ["'Plus Jakarta Sans'", "'Inter'", "system-ui", "sans-serif"],
-        body: ["'Plus Jakarta Sans'", "'Inter'", "system-ui", "sans-serif"],
-        sans: ["'Plus Jakarta Sans'", "'Inter'", "system-ui", "sans-serif"],
-        display: ["'Fraunces'", "'Playfair Display'", "Georgia", "serif"],
-        heading: ["'Fraunces'", "'Playfair Display'", "Georgia", "serif"],
-        mono: ["'JetBrains Mono'", "monospace"],
+        editorial: ['"Fraunces"', '"Playfair Display"', 'Georgia', 'serif'],
+        ui: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display"', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        heading: ['"Raleway"', 'Inter', 'sans-serif'],
+        body: ['"Lato"', 'Inter', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -60,26 +61,56 @@ export default {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
         },
-        "warm-glow": "hsl(var(--warm-glow))",
-        "coral-light": "hsl(var(--coral-light))",
-        "gold-light": "hsl(var(--gold-light))",
-        "navy-light": "hsl(var(--navy-light))",
-        gold: "hsl(var(--institute-gold))",
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          foreground: "hsl(var(--info-foreground))",
+        },
+        "ift-teal": "hsl(var(--ift-teal))",
+        "ift-gold": "hsl(var(--ift-gold))",
+        "ift-navy": "hsl(var(--ift-navy))",
+        "ift-coral": "hsl(var(--ift-coral))",
+        "ift-lavender": "hsl(var(--ift-lavender))",
+        "ift-mint": "hsl(var(--ift-mint))",
+        "surface-base": "hsl(var(--surface-base))",
+        "surface-alt": "hsl(var(--surface-alt))",
+        "surface-deep": "hsl(var(--surface-deep))",
+        "surface-deep-fg": "hsl(var(--surface-deep-fg))",
+        "surface-deep-muted": "hsl(var(--surface-deep-muted))",
+        "surface-deep-subtle": "hsl(var(--surface-deep-subtle))",
+        hairline: "hsl(var(--hairline))",
+        "hairline-strong": "hsl(var(--hairline-strong))",
+        coral: {
+          light: "hsl(var(--coral-light))",
+        },
+        gold: {
+          DEFAULT: "hsl(var(--gold))",
+          light: "hsl(var(--gold-light))",
+        },
+        deep: "hsl(var(--deep))",
+        "orange-warm": "hsl(var(--orange-warm))",
+        "orange-light": "hsl(var(--orange-light))",
+        "green-life": "hsl(var(--green-life))",
+        "green-light": "hsl(var(--green-light))",
+        "blue-wisdom": "hsl(var(--blue-wisdom))",
+        "purple-spirit": "hsl(var(--purple-spirit))",
+        "red-passion": "hsl(var(--red-passion))",
+        "teal-calm": "hsl(var(--teal-calm))",
+        navy: {
+          light: "hsl(var(--navy-light))",
+        },
+        warm: {
+          glow: "hsl(var(--warm-glow))",
+        },
         institute: {
           orange: "hsl(var(--institute-orange))",
           blue: "hsl(var(--institute-blue))",
           gold: "hsl(var(--institute-gold))",
         },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
-        },
+        // UX-1 — papéis de cor para dado (dashboards).
         dashboard: {
           surface: "hsl(var(--dashboard-surface))",
           "surface-muted": "hsl(var(--dashboard-surface-muted))",
@@ -97,6 +128,16 @@ export default {
           4: "hsl(var(--chart-4))",
           5: "hsl(var(--chart-5))",
         },
+        sidebar: {
+          DEFAULT: "hsl(var(--sidebar-background))",
+          foreground: "hsl(var(--sidebar-foreground))",
+          primary: "hsl(var(--sidebar-primary))",
+          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+          accent: "hsl(var(--sidebar-accent))",
+          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+          border: "hsl(var(--sidebar-border))",
+          ring: "hsl(var(--sidebar-ring))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -106,16 +147,51 @@ export default {
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
-          to: { height: "var(--radix-ui-accordion-content-height, var(--radix-accordion-content-height))" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: { height: "var(--radix-ui-accordion-content-height, var(--radix-accordion-content-height))" },
+          from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
+        },
+        "float": {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-12px)" },
+        },
+        "pulse-warm": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.7" },
+        },
+        "flip": {
+          "0%": { transform: "rotateY(0deg)" },
+          "100%": { transform: "rotateY(180deg)" },
+        },
+        "count-up": {
+          from: { opacity: "0", transform: "translateY(20px) scale(0.9)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        "float-gentle": {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "33%": { transform: "translateY(-8px) rotate(1deg)" },
+          "66%": { transform: "translateY(4px) rotate(-0.5deg)" },
+        },
+        "shimmer": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(100%)" },
+        },
+        "pulse-ring": {
+          "0%": { transform: "scale(1)", opacity: "1" },
+          "100%": { transform: "scale(1.5)", opacity: "0" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "float": "float 4s ease-in-out infinite",
+        "pulse-warm": "pulse-warm 3s ease-in-out infinite",
+        "count-up": "count-up 0.8s ease-out forwards",
+        "float-gentle": "float-gentle 6s ease-in-out infinite",
+        "shimmer": "shimmer 3s ease-in-out infinite",
+        "pulse-ring": "pulse-ring 1.5s ease-out infinite",
       },
     },
   },

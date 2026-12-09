@@ -1,36 +1,34 @@
-import { Link } from "react-router-dom";
-import EcosystemMegaNavbar from "@/components/navigation/EcosystemMegaNavbar";
-import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
+import { useLocation, Link } from "react-router-dom";
+import { useEffect } from "react";
+import { motion } from "framer-motion";
+import { Home, ArrowLeft, Sparkles } from "lucide-react";
+import logoIcon from "@/assets/logo-icon.png";
 
 export default function NotFound() {
+  const location = useLocation();
+
+  useEffect(() => {
+    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+  }, [location.pathname]);
+
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <EcosystemMegaNavbar />
-      <main className="flex-1 flex flex-col items-center justify-center px-6 py-24 text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">
-          404
+    <div className="min-h-screen bg-background flex items-center justify-center p-6">
+      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-md">
+        <img src={logoIcon} alt="Instituto" className="w-16 h-16 rounded-2xl mx-auto mb-6 shadow-warm" />
+        <div className="text-8xl font-display font-bold text-gradient mb-4">404</div>
+        <h1 className="text-2xl font-display font-bold mb-2">Página não encontrada</h1>
+        <p className="text-muted-foreground mb-8">
+          Parece que essa rota não existe. Que tal explorar a ciência do bem-estar?
         </p>
-        <h1 className="text-3xl sm:text-4xl font-display font-bold mb-4">
-          Página não encontrada
-        </h1>
-        <p className="text-muted-foreground max-w-md mb-8">
-          O endereço acessado não está disponível. Você pode voltar para a página inicial ou
-          explorar as trilhas abertas da plataforma.
-        </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Button asChild>
-            <Link to="/">Voltar ao início</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/ciencia-da-felicidade">Curso 7 Eixos</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/demonstracao">Modo Demonstração</Link>
-          </Button>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <Link to="/" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl gradient-institute text-primary-foreground font-semibold text-sm shadow-warm hover:shadow-glow transition-all">
+            <Home className="w-4 h-4" /> Página Inicial
+          </Link>
+          <Link to="/dashboard" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-card border border-border font-semibold text-sm hover:shadow-warm transition-all">
+            <Sparkles className="w-4 h-4" /> Meu Dashboard
+          </Link>
         </div>
-      </main>
-      <Footer />
+      </motion.div>
     </div>
   );
 }
