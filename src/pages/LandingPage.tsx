@@ -15,6 +15,24 @@ import Footer from "@/components/Footer";
 import { openGlobalAlegriaChat } from "@/lib/alegria-page-context";
 import type { AudienceId } from "@/lib/warm-prism-home/knowledgeTreeEngine";
 
+/**
+ * Página principal do ecossistema IFT (rota "/").
+ *
+ * Ordem oficial das seções, a mesma do app no AI Studio (felicidadeparatodos2027):
+ *  1. Hero "Felicidade é uma habilidade…" + vídeo (HeroCinemaVideoBand)
+ *  2. Faixa de números verificados (110.000+, 219+, 700+, 1.300+)
+ *  3. Observatório Interativo de Evidências (FrequencyShiftCarouselSection)
+ *  4. Conheça os 3 aplicativos (AccordionPhoneCarouselShowcase)
+ *  5. Aprenda a ser mais feliz + 6 perfis (#escolher-caminho)
+ *  6. Projetos em destaque e vozes reais (ProjectsShowcaseSection)
+ *  7. FTLab (FTLabSection)
+ *  8. Rede de parceiros (PartnersLogoMarquee)
+ *  9. Outros serviços institucionais (SubtleInstituteServices)
+ * 10. Rodapé
+ *
+ * A home antiga (HeroSolarShowcase + WarmDualKineticTicker) NÃO entra aqui.
+ * O teste LandingPage.order.test.ts trava esta ordem.
+ */
 export default function LandingPage() {
   const [selectedAudience, setSelectedAudience] = useState<AudienceId | null>(null);
   const profilesSectionRef = useRef<HTMLDivElement | null>(null);
