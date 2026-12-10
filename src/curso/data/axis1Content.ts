@@ -1,5 +1,6 @@
 // Eixo 1: A Ciência da Felicidade como Ferramenta do Florescimento Humano
-// Conteúdo por módulo — protocolo anti-alucinação: todas as referências são verificáveis
+// Conteúdo por módulo — referências revisadas em auditoria de fontes (dez/2026).
+// Regra: todo número precisa apontar a fonte primária; sem fonte localizada, o número sai do texto.
 
 export interface ModuleContent {
   id: string;
@@ -144,13 +145,13 @@ Cultivar alegria, gratidão, serenidade, esperança e amor. Barbara Fredrickson 
 Estado de imersão total descrito por Csikszentmihalyi (1990). Ocorre quando habilidades correspondem ao desafio — o tempo parece parar.
 
 **R — Relationships (Relacionamentos Positivos)**
-O estudo de Harvard sobre Desenvolvimento Adulto (Waldinger, 2015), com 75+ anos de dados, confirma: relacionamentos de qualidade são o preditor #1 de saúde e felicidade.
+O Estudo de Harvard sobre Desenvolvimento Adulto, iniciado em 1938 e com mais de 85 anos de dados (Waldinger & Schulz, 2023), aponta relacionamentos de qualidade como um dos preditores mais consistentes de saúde e felicidade.
 
 **M — Meaning (Significado/Propósito)**
 Pertencer e servir algo maior que o eu. Viktor Frankl (1946) demonstrou que o sentido é essencial mesmo nas circunstâncias mais adversas.
 
 **A — Accomplishment (Conquista/Realização)**
-Buscar objetivos pelo valor intrínseco de crescer. Angela Duckworth (2016) mostrou que grit (determinação + paixão) supera talento puro.
+Buscar objetivos pelo valor intrínseco de crescer. Angela Duckworth (2016) propôs o grit (paixão + perseverança por objetivos de longo prazo); uma meta-análise posterior mostrou que ele se sobrepõe à conscienciosidade e prediz desempenho de forma modesta (Credé, Tynan & Harms, 2017).
 
 **V — Vitality (Vitalidade/Saúde)**
 Bem-estar físico como fundamento. Exercício, sono e nutrição impactam diretamente a capacidade de florescer.`,
@@ -163,7 +164,7 @@ Bem-estar físico como fundamento. Exercício, sono e nutrição impactam direta
     title: "Método SPIRE · Bem-Estar Integral",
     subtitle: "Felicidade integral por Tal Ben-Shahar",
     icon: "✨",
-    content: `**Tal Ben-Shahar**, professor do curso mais popular da história de Harvard ("Positive Psychology"), desenvolveu o método **SPIRE** como modelo holístico de felicidade integral:
+    content: `**Tal Ben-Shahar**, que lecionou em Harvard um dos cursos mais procurados da universidade em 2006 ("Positive Psychology"), desenvolveu o método **SPIRE** como modelo holístico de felicidade integral:
 
 **S — Spiritual (Espiritual)**
 Viver com propósito e presença mindful. Não necessariamente religioso — é sobre encontrar significado no cotidiano e praticar atenção plena.
@@ -181,7 +182,7 @@ Nutrir relacionamentos autênticos. John Gottman identificou que a proporção 5
 Cultivar resiliência emocional. Permitir-se sentir toda a gama de emoções, incluindo as difíceis (Brené Brown — vulnerabilidade como força).`,
     keyInsight: "Ben-Shahar propõe que a felicidade não é um destino, mas uma prática diária em múltiplas dimensões. O SPIRE complementa o PERMA ao enfatizar a integralidade corpo-mente-espírito.",
     scientist: "Tal Ben-Shahar",
-    reference: "Ben-Shahar, T. (2007). Happier: Learn the Secrets to Daily Joy and Lasting Fulfillment. McGraw-Hill."
+    reference: "Ben-Shahar, T. (2021). The SPIRE of Happiness. In: Happiness Studies. Palgrave Macmillan."
   },
   {
     id: "m1-5",
@@ -198,7 +199,7 @@ As emoções positivas não são apenas agradáveis — elas AMPLIAM (broaden) n
 • Gratidão → fortalecimento de laços sociais
 
 **Nota de Rigor Científico (Brown, Sokal & Friedman, 2013):**
-A Teoria Broaden-and-Build (Fredrickson, 1998/2001) é amplamente validada na literatura empírica; porém, a fórmula matemática exata da "razão 2,9013 / 3:1" (Losada) sofreu retratação parcial no *American Psychologist* (Brown, Sokal & Friedman, 2013). A evidência robusta mostra que cultivar mais emoções positivas genuínas fortalece a resiliência, sem um corte matemático fixo universal.
+A Teoria Broaden-and-Build (Fredrickson, 1998/2001) é amplamente validada na literatura empírica; porém, a fórmula matemática exata da "razão 2,9013 / 3:1" (Losada) teve a parte matemática retirada pelo *American Psychologist* em 2013, após a crítica de Brown, Sokal & Friedman (2013). A evidência robusta mostra que cultivar mais emoções positivas genuínas fortalece a resiliência, sem um corte matemático fixo universal.
 
 **Florescimento Humano (VanderWeele, 2017, PNAS):**
 Tyler VanderWeele (Harvard) integra 6 domínios mensuráveis do florescimento: felicidade e satisfação de vida, saúde física e mental, propósito e sentido, caráter e virtude, relacionamentos sociais próximos e estabilidade material.
@@ -208,7 +209,7 @@ Tyler VanderWeele (Harvard) integra 6 domínios mensuráveis do florescimento: f
 • **Hedonia** (Aristipo de Cirene): Prazer, conforto, evitação de dor. Satisfação momentânea.
 • **Eudaimonia** (Aristóteles): Virtude, excelência, viver de acordo com o daimon (verdadeira natureza).
 
-**Integração (Huta & Waterman, 2013):**
+**Integração (Huta & Ryan, 2010):**
 A felicidade sustentável requer AMBAS: momentos de prazer E busca por significado. Pessoas com orientação eudaimônica reportam maior bem-estar a longo prazo, enquanto a hedonia pura sofre de adaptação hedônica (Brickman & Campbell, 1971).`,
     keyInsight: "A Teoria Broaden-and-Build (Fredrickson, 2001) e o modelo de Florescimento (VanderWeele, 2017) confirmam que emoções positivas ampliam recursos duradouros — e a eudaimonia resiste melhor à adaptação hedônica.",
     scientist: "Barbara Fredrickson & Tyler VanderWeele",
@@ -227,17 +228,17 @@ export const axis1Quiz: QuizQuestion[] = [
   // --- m1-2: Psicologia Positiva ---
   { id: "q1-2a", moduleId: "m1-2", question: "Quantas forças de caráter universais foram identificadas por Peterson & Seligman (2004)?", options: ["12", "18", "24", "30"], correct: 2, explanation: "Peterson & Seligman (2004) identificaram 24 forças de caráter agrupadas em 6 virtudes universais no manual 'Character Strengths and Virtues'.", difficulty: "basic", source: "Peterson, C. & Seligman, M.E.P. (2004). Character Strengths and Virtues. Oxford University Press." },
   { id: "q1-2b", moduleId: "m1-2", question: "Daniel Kahneman recebeu o Prêmio Nobel de Economia em que ano?", options: ["1998", "2000", "2002", "2004"], correct: 2, explanation: "Kahneman ganhou o Nobel de Economia em 2002 por seu trabalho sobre julgamento e tomada de decisão sob incerteza, integrando psicologia e economia.", difficulty: "intermediate", source: "Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux." },
-  { id: "q1-2c", moduleId: "m1-2", question: "Richard Davidson demonstrou que meditação pode alterar estruturas cerebrais em quanto tempo?", options: ["2 semanas", "4 semanas", "8 semanas", "12 semanas"], correct: 2, explanation: "Davidson (2003) demonstrou que 8 semanas de prática meditativa produzem alterações significativas na amígdala e no córtex pré-frontal esquerdo.", difficulty: "advanced", source: "Davidson, R.J. et al. (2003). Psychosomatic Medicine." },
+  { id: "q1-2c", moduleId: "m1-2", question: "Em Davidson et al. (2003), após quantas semanas de treino em meditação foram observadas maior ativação frontal esquerda (EEG) e melhor resposta imune à vacina?", options: ["2 semanas", "4 semanas", "8 semanas", "12 semanas"], correct: 2, explanation: "Davidson et al. (2003) observaram, após 8 semanas de meditação, maior ativação elétrica frontal esquerda e melhor resposta imune à vacina da gripe. O estudo não mediu estrutura cerebral; mudanças estruturais após 8 semanas não se confirmaram em ensaio rigoroso (Kral, Davidson et al., 2022).", difficulty: "advanced", source: "Davidson, R.J. et al. (2003). Psychosomatic Medicine." },
   { id: "q1-2d", moduleId: "m1-2", question: "Quais são os três pilares da Psicologia Positiva?", options: ["Saúde, Riqueza, Sabedoria", "Experiências Positivas, Traços Positivos, Instituições Positivas", "Corpo, Mente, Espírito", "Hedonia, Eudaimonia, Ataraxia"], correct: 1, explanation: "A Psicologia Positiva se estrutura em: (1) Experiências Positivas, (2) Traços Positivos (forças de caráter), e (3) Instituições Positivas.", difficulty: "basic", source: "Seligman, M.E.P. & Csikszentmihalyi, M. (2000). American Psychologist, 55(1)." },
 
   // --- m1-3: PERMA+V ---
-  { id: "q1-3a", moduleId: "m1-3", question: "Qual o 'R' no método PERMA+V de Seligman?", options: ["Resiliência", "Realização", "Relationships (Relacionamentos)", "Reflexão"], correct: 2, explanation: "O 'R' refere-se a Relationships (Relacionamentos Positivos). O Estudo de Harvard confirma que relacionamentos de qualidade são o preditor mais forte de felicidade.", difficulty: "basic", source: "Seligman, M.E.P. (2011). Flourish. Free Press." },
-  { id: "q1-3b", moduleId: "m1-3", question: "O Estudo de Harvard sobre Desenvolvimento Adulto está ativo há mais de quantos anos?", options: ["25 anos", "50 anos", "75 anos", "100 anos"], correct: 2, explanation: "Iniciado em 1938, o estudo de Harvard acompanha centenas de participantes e suas famílias há mais de 85 anos, sendo o estudo longitudinal mais longo da história.", difficulty: "intermediate", source: "Waldinger, R. (2015). TED Talk: What makes a good life?" },
-  { id: "q1-3c", moduleId: "m1-3", question: "Angela Duckworth mostrou que 'Grit' é a combinação de:", options: ["Inteligência + Esforço", "Determinação + Paixão por objetivos de longo prazo", "Talento + Prática", "Otimismo + Resiliência"], correct: 1, explanation: "Grit, segundo Duckworth (2016), é a combinação de perseverança e paixão por objetivos de longo prazo — superando talento e QI como preditor de sucesso.", difficulty: "intermediate", source: "Duckworth, A. (2016). Grit: The Power of Passion and Perseverance. Scribner." },
+  { id: "q1-3a", moduleId: "m1-3", question: "Qual o 'R' no método PERMA+V de Seligman?", options: ["Resiliência", "Realização", "Relationships (Relacionamentos)", "Reflexão"], correct: 2, explanation: "O 'R' refere-se a Relationships (Relacionamentos Positivos). O Estudo de Harvard aponta relacionamentos de qualidade como um dos preditores mais consistentes de saúde e felicidade.", difficulty: "basic", source: "Seligman, M.E.P. (2011). Flourish. Free Press." },
+  { id: "q1-3b", moduleId: "m1-3", question: "O Estudo de Harvard sobre Desenvolvimento Adulto está ativo há mais de quantos anos?", options: ["25 anos", "50 anos", "85 anos", "120 anos"], correct: 2, explanation: "Iniciado em 1938, o Estudo de Harvard acompanha participantes e suas famílias há mais de 85 anos — um dos estudos longitudinais mais longos sobre a vida adulta.", difficulty: "intermediate", source: "Waldinger, R.J. & Schulz, M.S. (2023). The Good Life. Simon & Schuster." },
+  { id: "q1-3c", moduleId: "m1-3", question: "Angela Duckworth mostrou que 'Grit' é a combinação de:", options: ["Inteligência + Esforço", "Determinação + Paixão por objetivos de longo prazo", "Talento + Prática", "Otimismo + Resiliência"], correct: 1, explanation: "Grit, segundo Duckworth (2016), é a combinação de perseverança e paixão por objetivos de longo prazo — conceito influente, mas Credé, Tynan & Harms (2017) mostraram que seu efeito sobre o desempenho é modesto e se sobrepõe à conscienciosidade.", difficulty: "intermediate", source: "Duckworth, A. (2016). Grit: The Power of Passion and Perseverance. Scribner." },
   { id: "q1-3d", moduleId: "m1-3", question: "Viktor Frankl, autor de 'Em Busca de Sentido', representou qual dimensão do PERMA+V?", options: ["P — Emoções Positivas", "E — Engajamento", "M — Significado", "A — Realização"], correct: 2, explanation: "Frankl (1946) é referência central para o 'M' (Meaning/Significado). Ele demonstrou que encontrar propósito é essencial para a sobrevivência psicológica, mesmo em campos de concentração.", difficulty: "basic", source: "Frankl, V. (1946). Man's Search for Meaning." },
 
   // --- m1-4: SPIRE ---
-  { id: "q1-4a", moduleId: "m1-4", question: "No método SPIRE de Tal Ben-Shahar, o que representa o 'I'?", options: ["Intencionalidade", "Intellectual (Intelectual)", "Integridade", "Introspecção"], correct: 1, explanation: "O 'I' em SPIRE representa Intellectual (Intelectual) — curiosidade profunda e aprendizado contínuo como pilar do bem-estar integral.", difficulty: "basic", source: "Ben-Shahar, T. (2007). Happier. McGraw-Hill." },
+  { id: "q1-4a", moduleId: "m1-4", question: "No método SPIRE de Tal Ben-Shahar, o que representa o 'I'?", options: ["Intencionalidade", "Intellectual (Intelectual)", "Integridade", "Introspecção"], correct: 1, explanation: "O 'I' em SPIRE representa Intellectual (Intelectual) — curiosidade profunda e aprendizado contínuo como pilar do bem-estar integral.", difficulty: "basic", source: "Ben-Shahar, T. (2021). The SPIRE of Happiness. In: Happiness Studies. Palgrave Macmillan." },
   { id: "q1-4b", moduleId: "m1-4", question: "A proporção de interações positivas/negativas que prediz sustentabilidade de relacionamentos segundo John Gottman é:", options: ["2:1", "3:1", "5:1", "7:1"], correct: 2, explanation: "Gottman identificou que casais estáveis mantêm proporção de 5:1 interações positivas para negativas. Abaixo disso, a relação tende a se deteriorar.", difficulty: "intermediate", source: "Gottman, J. (1994). Why Marriages Succeed or Fail. Simon & Schuster." },
   { id: "q1-4c", moduleId: "m1-4", question: "Carol Dweck é conhecida por seu trabalho sobre:", options: ["Inteligência emocional", "Mindset de crescimento", "Flow", "Grit"], correct: 1, explanation: "Carol Dweck (2006) demonstrou que o mindset de crescimento (crença de que habilidades podem ser desenvolvidas) é fundamental para aprendizado e resiliência.", difficulty: "basic", source: "Dweck, C. (2006). Mindset: The New Psychology of Success. Random House." },
   { id: "q1-4d", moduleId: "m1-4", question: "O BDNF (Brain-Derived Neurotrophic Factor), mencionado na dimensão Physical do SPIRE, é liberado principalmente por:", options: ["Sono profundo", "Meditação", "Exercício físico", "Alimentação saudável"], correct: 2, explanation: "Exercício físico regular é o principal estímulo para liberação de BDNF, uma proteína que fortalece conexões neurais e promove neuroplasticidade.", difficulty: "advanced", source: "Ratey, J. (2008). Spark: The Revolutionary New Science of Exercise and the Brain. Little, Brown." },
@@ -245,7 +246,7 @@ export const axis1Quiz: QuizQuestion[] = [
   // --- m1-5: Broaden-and-Build ---
   { id: "q1-5a", moduleId: "m1-5", question: "O que a literatura científica (Fredrickson, 2001; Brown, Sokal & Friedman, 2013) confirma sobre a Teoria Broaden-and-Build?", options: ["Existe um corte matemático exato e universal de 2,9013", "Emoções positivas ampliam repertório cognitivo e constroem recursos duradouros, sem depender de uma razão fixa", "Emoções negativas devem ser totalmente eliminadas", "A teoria foi descartada por completo"], correct: 1, explanation: "A Teoria Broaden-and-Build (Fredrickson, 2001) é solidamente validada, enquanto a matemática da razão fixa 2,9013/3:1 foi parcialmente retratada por Brown, Sokal & Friedman (2013).", difficulty: "intermediate", source: "Fredrickson (2001); Brown, Sokal & Friedman (2013), American Psychologist." },
   { id: "q1-5b", moduleId: "m1-5", question: "A 'adaptação hedônica' demonstra que:", options: ["Pessoas se adaptam naturalmente ao frio", "Conquistas materiais geram felicidade duradoura", "O nível de felicidade tende a retornar a uma linha de base após eventos positivos ou negativos", "A hedonia é superior à eudaimonia"], correct: 2, explanation: "A adaptação hedônica (Brickman & Campbell, 1971) demonstra que tanto eventos muito positivos quanto negativos têm impacto emocional temporário.", difficulty: "intermediate", source: "Brickman, P. & Campbell, D.T. (1971). Hedonic relativism and planning the good society." },
-  { id: "q1-5c", moduleId: "m1-5", question: "Huta & Waterman (2013) demonstraram que a felicidade mais sustentável vem de:", options: ["Hedonia pura", "Eudaimonia pura", "Integração de hedonia e eudaimonia", "Evitação de emoções negativas"], correct: 2, explanation: "A integração de prazer (hedonia) e propósito (eudaimonia) produz o bem-estar mais sustentável e resistente à adaptação hedônica.", difficulty: "advanced", source: "Huta, V. & Waterman, A.S. (2013). Eudaimonia and Its Distinction from Hedonia. Journal of Happiness Studies." },
+  { id: "q1-5c", moduleId: "m1-5", question: "Huta & Ryan (2010) encontraram mais bem-estar em quem combina:", options: ["Hedonia pura", "Eudaimonia pura", "Integração de hedonia e eudaimonia", "Evitação de emoções negativas"], correct: 2, explanation: "A integração de prazer (hedonia) e propósito (eudaimonia) produz o bem-estar mais sustentável e resistente à adaptação hedônica.", difficulty: "advanced", source: "Huta, V. & Ryan, R.M. (2010). Pursuing pleasure or virtue: the differential and overlapping well-being benefits of hedonic and eudaimonic motives. Journal of Happiness Studies, 11, 735–762." },
   { id: "q1-5d", moduleId: "m1-5", question: "O conceito de 'Flow' — estado de imersão total — foi desenvolvido por qual pesquisador?", options: ["Martin Seligman", "Mihaly Csikszentmihalyi", "Daniel Kahneman", "Richard Davidson"], correct: 1, explanation: "Mihaly Csikszentmihalyi descreveu o Flow em 1990 como um estado de absorção completa quando habilidades correspondem ao nível do desafio.", difficulty: "basic", source: "Csikszentmihalyi, M. (1990). Flow: The Psychology of Optimal Experience." },
 ];
 
@@ -260,13 +261,13 @@ export const axis1Flashcards: Flashcard[] = [
   // m1-2
   { moduleId: "m1-2", front: "Psicologia Positiva", back: "Campo fundado por Seligman & Csikszentmihalyi (1998): estudo científico do que faz a vida valer a pena — experiências, traços e instituições positivas." },
   { moduleId: "m1-2", front: "Forças de Caráter", back: "24 forças universais em 6 virtudes identificadas por Peterson & Seligman (2004): Sabedoria, Coragem, Humanidade, Justiça, Temperança, Transcendência." },
-  { moduleId: "m1-2", front: "Neurociência Afetiva", back: "Campo de Richard Davidson: estudo de como emoções se manifestam no cérebro. Meditação altera amígdala e córtex pré-frontal em 8 semanas (2003)." },
+  { moduleId: "m1-2", front: "Neurociência Afetiva", back: "Campo de Richard Davidson: estudo de como emoções se manifestam no cérebro. Davidson et al. (2003): 8 semanas de meditação mudaram a atividade elétrica frontal e a resposta imune." },
   { moduleId: "m1-2", front: "Economia Comportamental", back: "Integração de psicologia e economia. Daniel Kahneman (Nobel 2002) mostrou vieses cognitivos na tomada de decisão sobre bem-estar." },
 
   // m1-3
   { moduleId: "m1-3", front: "PERMA+V", back: "Método de Seligman (2011): Positive Emotions, Engagement, Relationships, Meaning, Accomplishment + Vitality — 6 dimensões do bem-estar." },
   { moduleId: "m1-3", front: "Flow", back: "Estado de imersão total quando habilidades correspondem ao desafio. O tempo parece parar. (Csikszentmihalyi, 1990) — dimensão E do PERMA." },
-  { moduleId: "m1-3", front: "Grit", back: "Combinação de determinação e paixão por objetivos de longo prazo. Supera talento puro como preditor de sucesso (Angela Duckworth, 2016) — dimensão A." },
+  { moduleId: "m1-3", front: "Grit", back: "Combinação de determinação e paixão por objetivos de longo prazo. Prediz desempenho de forma modesta e se sobrepõe à conscienciosidade (Duckworth, 2016; Credé et al., 2017) — dimensão A." },
   { moduleId: "m1-3", front: "Logoterapia", back: "Terapia pelo sentido de Viktor Frankl (1946). Mesmo em sofrimento extremo, encontrar propósito é possível e essencial — dimensão M do PERMA." },
 
   // m1-4
@@ -279,7 +280,7 @@ export const axis1Flashcards: Flashcard[] = [
   { moduleId: "m1-5", front: "Broaden-and-Build", back: "Teoria de Fredrickson (2001): emoções positivas AMPLIAM repertório cognitivo e CONSTROEM recursos pessoais duradouros." },
   { moduleId: "m1-5", front: "Nota Crítica sobre a Razão 3:1", back: "A Broaden-and-Build (Fredrickson, 2001) é sólida, mas o limiar matemático exato 2,9013/3:1 foi retratado (Brown, Sokal & Friedman, 2013, American Psychologist)." },
   { moduleId: "m1-5", front: "Adaptação Hedônica", back: "Tendência de retornar a um nível base de felicidade após eventos positivos ou negativos (Brickman & Campbell, 1971). A 'esteira hedônica'." },
-  { moduleId: "m1-5", front: "Hedonia vs. Eudaimonia", back: "Hedonia = prazer momentâneo (Aristippus). Eudaimonia = virtude e propósito (Aristóteles). A integração de ambas é ideal (Huta & Waterman, 2013)." },
+  { moduleId: "m1-5", front: "Hedonia vs. Eudaimonia", back: "Hedonia = prazer momentâneo (Aristippus). Eudaimonia = virtude e propósito (Aristóteles). A integração de ambas é ideal (Huta & Ryan, 2010)." },
 ];
 
 // ===== CENÁRIOS DO SIMULADOR POR MÓDULO =====
@@ -297,7 +298,7 @@ export const axis1Scenarios: Scenario[] = [
   { id: "s1-3", moduleId: "m1-3", title: "A Escolha de Maria: Eudaimonia vs. Hedonia", context: "Maria recebeu duas ofertas de emprego. A primeira paga 40% mais, mas é trabalho burocrático sem significado pessoal. A segunda paga menos, mas é em uma ONG de educação — algo que ela sempre sonhou.", options: [
     { text: "Aceitar o emprego com maior salário (Hedonia)", outcome: "Maria tem conforto, mas após 6 meses relata 'vazio existencial'. A adaptação hedônica (Brickman & Campbell, 1971) normaliza o prazer do salário.", score: "P:3 E:2 R:4 M:2 A:5 V:3", perma: "Baixo Significado (M)" },
     { text: "Aceitar a ONG (Eudaimonia)", outcome: "Maria experimenta Flow (Csikszentmihalyi, 1990) e sente 'propósito profundo'. Seligman (2011) mostra que significado é mais resistente à adaptação hedônica.", score: "P:7 E:8 R:7 M:9 A:6 V:6", perma: "Alto M e E" },
-    { text: "Negociar trabalho meio-período em cada", outcome: "Fredrickson (2009) mostra que emoções positivas ampliam soluções criativas. Maria integra Hedonia e Eudaimonia — a combinação mais sustentável (Huta & Waterman, 2013).", score: "P:8 E:7 R:6 M:8 A:7 V:5", perma: "Integração Hedonia-Eudaimonia" },
+    { text: "Negociar trabalho meio-período em cada", outcome: "Fredrickson (2009) mostra que emoções positivas ampliam soluções criativas. Maria integra Hedonia e Eudaimonia — a combinação mais sustentável (Huta & Ryan, 2010).", score: "P:8 E:7 R:6 M:8 A:7 V:5", perma: "Integração Hedonia-Eudaimonia" },
   ]},
   { id: "s1-4", moduleId: "m1-4", title: "Burnout vs. SPIRE: O Caso do Executivo", context: "Carlos é um executivo de sucesso financeiro, mas dorme 5h/noite, não pratica exercício, trabalha 12h/dia e seus relacionamentos estão se deteriorando. Usando o SPIRE de Ben-Shahar:", options: [
     { text: "Focar apenas na dimensão Physical (dormir e exercitar)", outcome: "Ratey (2008) mostra que exercício libera BDNF e melhora cognição. Mas o SPIRE é holístico — tratar apenas uma dimensão é insuficiente.", score: "P:5 E:4 R:3 M:3 A:5 V:8", perma: "Vitalidade alta, mas desequilíbrio" },
@@ -305,7 +306,7 @@ export const axis1Scenarios: Scenario[] = [
     { text: "Pedir demissão imediatamente", outcome: "Decisões impulsivas ignoram o princípio de Dweck (2006) do mindset de crescimento. Mudanças graduais e estratégicas são mais sustentáveis que rupturas radicais.", score: "P:6 E:3 R:5 M:5 A:3 V:5", perma: "Risco de nova inadaptação" },
   ]},
   { id: "s1-5", moduleId: "m1-5", title: "O Gestor e o Programa de Bem-estar", context: "Pedro é diretor de empresa com alta produtividade mas burnout crescente. Ele precisa decidir: investir em programa de bem-estar (2h/semana dos funcionários) ou manter foco em metas trimestrais.", options: [
-    { text: "Manter foco em metas (curto prazo)", outcome: "Metas são atingidas, mas turnover sobe 37% (Gallup, 2022). A produtividade cai no médio prazo. Fredrickson mostraria: sem emoções positivas, o repertório cognitivo se estreita.", score: "P:2 E:3 R:2 M:3 A:7 V:2", perma: "Desequilíbrio PERMA+V" },
+    { text: "Manter foco em metas (curto prazo)", outcome: "Metas são atingidas, mas a rotatividade tende a subir: na meta-análise Q12 da Gallup (2024), equipes no quartil superior de engajamento têm de 21% a 51% menos turnover. A produtividade cai no médio prazo. Fredrickson mostraria: sem emoções positivas, o repertório cognitivo se estreita.", score: "P:2 E:3 R:2 M:3 A:7 V:2", perma: "Desequilíbrio PERMA+V" },
     { text: "Implementar programa de bem-estar", outcome: "Estudos controlados em laboratório mostram ganho de ~12% em produtividade (Oswald, Proto & Sgroi, 2015) e estudo de campo real encontrou +13% em vendas com maior felicidade semanal (Bellet, De Neve & Ward, 2024). A teoria Broaden-and-Build explica como emoções positivas ampliam repertório cognitivo e resiliência.", score: "P:8 E:7 R:8 M:7 A:6 V:8", perma: "PERMA+V equilibrado" },
     { text: "Programa piloto com 1 equipe", outcome: "Abordagem baseada em evidências! O grupo piloto serve como 'prova social' (Cialdini, 2006) e permite medir impacto antes de escalar — a ciência em ação.", score: "P:7 E:8 R:7 M:7 A:8 V:7", perma: "Abordagem científica aplicada" },
   ]},
@@ -314,12 +315,12 @@ export const axis1Scenarios: Scenario[] = [
 // ===== DEBATES POR MÓDULO =====
 export const axis1Debates: Debate[] = [
   { id: "d1-1", moduleId: "m1-1", topic: "Aristóteles estava certo? A Eudaimonia é superior ao prazer?", context: "Por 2.400 anos, filósofos debatem: Aristóteles (eudaimonia/virtude) vs. Aristippus de Cirene (hedonia/prazer). A ciência moderna traz dados para este debate milenar.", positions: [
-    { side: "Eudaimonia é superior", argument: "Aristóteles argumentava que o prazer é passageiro enquanto a virtude é duradoura. Dados modernos (Huta & Waterman, 2013) confirmam que orientação eudaimônica prediz maior bem-estar a longo prazo." },
+    { side: "Eudaimonia é superior", argument: "Aristóteles argumentava que o prazer é passageiro enquanto a virtude é duradoura. Dados modernos (Huta & Ryan, 2010) indicam que a orientação eudaimônica se associa a bem-estar mais duradouro." },
     { side: "Hedonia é essencial", argument: "Epicuro e pensadores modernos argumentam que sem prazer, não há motivação para agir. Fredrickson (2009) mostra que emoções positivas (prazerosas) são o combustível da cognição expandida." },
   ], synthesis: "A ciência sugere integração: momentos de prazer energizam (hedonia), enquanto propósito sustenta (eudaimonia). Pessoas que cultivam ambas reportam o maior florescimento (Huta & Ryan, 2010)." },
 
-  { id: "d1-2", moduleId: "m1-2", topic: "Felicidade pode ser ensinada ou é inata?", context: "Lyubomirsky (2005) propôs: 50% genética, 10% circunstâncias, 40% atividades intencionais. Isso fundamenta a educação em felicidade?", positions: [
-    { side: "A favor do ensino", argument: "Se 40% depende de atividades intencionais, há amplo espaço para educação. Programas como PERMA de Seligman demonstram resultados mensuráveis em escolas e organizações." },
+  { id: "d1-2", moduleId: "m1-2", topic: "Felicidade pode ser ensinada ou é inata?", context: "Lyubomirsky, Sheldon & Schkade (2005) propuseram: 50% genética, 10% circunstâncias, 40% atividades intencionais — divisão depois criticada como estatisticamente inválida (Brown & Rohrer, 2019). O que a evidência permite dizer sobre educar para a felicidade?", positions: [
+    { side: "A favor do ensino", argument: "Mesmo sem uma porcentagem fixa, intervenções intencionais mostram efeitos mensuráveis, o que abre espaço para a educação. Programas como PERMA de Seligman demonstram resultados mensuráveis em escolas e organizações." },
     { side: "Fator genético predomina", argument: "O set point genético de 50% sugere limites significativos. A adaptação hedônica (Brickman, 1971) mostra que intervenções podem ter efeito apenas temporário." },
   ], synthesis: "Embora genética defina um 'corredor' de felicidade, práticas intencionais nos posicionam no topo desse corredor (Lyubomirsky, 2007). A educação em felicidade é cientificamente justificada." },
 
@@ -363,7 +364,6 @@ export const axis1Videos: Video[] = [
   { moduleId: "m1-3", title: "What Makes a Good Life?", speaker: "Robert Waldinger", platform: "TED", duration: "12:47", url: "https://www.ted.com/talks/robert_waldinger_what_makes_a_good_life_lessons_from_the_longest_study_on_happiness", topic: "75+ anos de estudo de Harvard", relevance: "Evidência robusta para Relationships (R) do PERMA+V" },
   { moduleId: "m1-3", title: "The Power of Vulnerability", speaker: "Brené Brown", platform: "TED", duration: "20:19", url: "https://www.ted.com/talks/brene_brown_the_power_of_vulnerability", topic: "Vulnerabilidade como fonte de conexão", relevance: "Complementa R (Relationships) — autenticidade nos vínculos" },
 
-  { moduleId: "m1-4", title: "The Art of Being Yourself", speaker: "Caroline McHugh", platform: "TEDx", duration: "26:12", url: "https://www.ted.com/talks/caroline_mchugh_the_art_of_being_yourself", topic: "Autenticidade e identidade pessoal", relevance: "SPIRE Espiritual e Emocional: conhecer-se e viver com autenticidade" },
   { moduleId: "m1-4", title: "Grit: The Power of Passion and Perseverance", speaker: "Angela Lee Duckworth", platform: "TED", duration: "6:12", url: "https://www.ted.com/talks/angela_lee_duckworth_grit_the_power_of_passion_and_perseverance", topic: "Grit como preditor de sucesso", relevance: "SPIRE Intelectual: crescimento contínuo e perseverança" },
 
   { moduleId: "m1-5", title: "The Paradox of Choice", speaker: "Barry Schwartz", platform: "TED", duration: "19:24", url: "https://www.ted.com/talks/barry_schwartz_the_paradox_of_choice", topic: "Excesso de opções reduz satisfação", relevance: "Conexão com adaptação hedônica e a busca eudaimônica por 'suficiente'" },
@@ -391,7 +391,7 @@ export const axis1Evidences: Evidence[] = [
 // ===== TRILHA DE IMPLEMENTAÇÃO POR MÓDULO =====
 export const axis1TrailSteps: TrailStep[] = [
   { id: "t1-1", moduleId: "m1-1", dimension: "M", title: "Reflexão Filosófica Pessoal", description: "Aristóteles perguntava: 'O que é a boa vida para VOCÊ?' Escreva sua definição pessoal de Eudaimonia — felicidade como virtude em ação.", action: "Defina sua Eudaimonia pessoal", placeholder: "Para mim, viver bem e agir bem significa..." },
-  { id: "t1-2", moduleId: "m1-2", dimension: "P", title: "Diário de Gratidão Científico", description: "Emmons & McCullough (2003) mostraram que registrar 3 gratidões diárias aumenta bem-estar em 25% após 10 semanas.", action: "Registre 3 gratidões de hoje", placeholder: "1. Sou grato por...\n2. Sou grato por...\n3. Sou grato por..." },
+  { id: "t1-2", moduleId: "m1-2", dimension: "P", title: "Diário de Gratidão Científico", description: "Em Emmons & McCullough (2003), quem listou gratidões uma vez por semana, por 9 semanas, avaliou melhor a própria vida do que os grupos de comparação.", action: "Registre 3 gratidões de hoje", placeholder: "1. Sou grato por...\n2. Sou grato por...\n3. Sou grato por..." },
   { id: "t1-3", moduleId: "m1-3", dimension: "E", title: "Mapa de Flow Pessoal", description: "Identifique 3 atividades onde você experimenta Flow (Csikszentmihalyi, 1990). Liste desafio e habilidade de cada uma.", action: "Descreva suas atividades de Flow", placeholder: "Atividade: [nome]\nDesafio: alto/médio/baixo\nHabilidade: alta/média/baixa" },
   { id: "t1-4", moduleId: "m1-4", dimension: "V", title: "Check-in SPIRE de Vitalidade", description: "Ben-Shahar enfatiza o Physical: sono (7-9h), exercício (150min/semana) e nutrição. Faça seu check-in hoje.", action: "Avalie sua vitalidade", placeholder: "Sono: [h/noite]\nExercício: [min/semana]\nAlimentação: [nota 1-10]" },
   { id: "t1-5", moduleId: "m1-5", dimension: "R", title: "Resposta Ativa-Construtiva", description: "Gable et al. (2004) mostraram que a forma como respondemos a boas notícias prediz qualidade do relacionamento. Pratique hoje!", action: "Descreva sua prática", placeholder: "Pessoa: [nome]\nBoa notícia: ...\nMinha resposta ativa-construtiva: ..." },

@@ -592,7 +592,7 @@ export const MODULE_CINEMA_DECKS: Record<CinemaDeckId, CinemaDeckDefinition> = {
         kickerTag: "PILAR 02 · EDUCADORES & EQUIPE",
         bigStat: "7 Eixos",
         statLabel: "formação docente em Ciência da Felicidade + Estúdio IA",
-        microHook: "4x menor burnout e -59% rotatividade em culturas de bem-estar.",
+        microHook: "-78% absenteísmo e -51% rotatividade em equipes muito engajadas (Gallup, Q12 2024).",
         cameraMotion: {
           fromScale: 1.07,
           toScale: 1.01,

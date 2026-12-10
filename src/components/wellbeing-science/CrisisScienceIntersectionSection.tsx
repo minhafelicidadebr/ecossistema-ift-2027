@@ -289,8 +289,8 @@ export default function CrisisScienceIntersectionSection() {
                 Benefícios Organizacionais &amp; Econômicos
               </h3>
               <p className="text-xs text-[#4A5568] dark:text-slate-300 mt-1.5 leading-relaxed">
-                +300% inovação, +45% adaptabilidade, +21% produtividade, -59% rotatividade e 4x
-                menor burnout (síntese Delivering Happiness / Gallup / Achor / Seligman).
+                +23% lucratividade, +18% produtividade, -78% absenteísmo e -63% incidentes de
+                segurança em equipes muito engajadas (Gallup, meta-análise Q12, 2024).
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8A5A00] dark:text-[#FFBD0C] group-hover:translate-x-0.5 transition-transform">

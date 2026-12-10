@@ -182,10 +182,10 @@ export const DUAL_KINETIC_EVIDENCE: readonly KineticEvidenceItem[] = [
   {
     id: "beneficio-gallup-trabalho",
     track: "beneficios",
-    lead: "+21% produtividade",
+    lead: "+23% lucratividade",
     quoteOrFact:
-      "“Equipes com alto engajamento e bem-estar registram +21% de produtividade, -37% de absenteísmo e -51% de rotatividade.”",
-    source: "Gallup Q12 Meta-Analysis · Psicologia Positiva",
+      "“Equipes no quartil superior de engajamento registram, em média, +23% de lucratividade, +18% de produtividade em vendas, -78% de absenteísmo e -21% a -51% de rotatividade.”",
+    source: "Gallup, meta-análise Q12 (11ª ed., 2024)",
     isQuote: true,
   },
   {

@@ -1,5 +1,5 @@
 // Eixo 3: A Ciência da Felicidade e o Progresso Socioeconômico
-// Protocolo anti-alucinação: referências verificáveis
+// Referências revisadas em auditoria de fontes (dez/2026). Números sem fonte primária localizada foram retirados.
 
 import type { ModuleContent, QuizQuestion, Flashcard, Scenario, Debate, Poem, Video, Evidence, TrailStep } from "./axis1Content.ts";
 
@@ -11,7 +11,7 @@ export const axis3Modules: ModuleContent[] = [
 • **+13% de produtividade em campo** — estudo quasi-experimental com trabalhadores da British Telecom demonstrou 13% mais vendas nas semanas em que reportavam maior felicidade (Bellet, De Neve & Ward, 2024, *Management Science*)
 • **4:1 de ROI em saúde mental** — cada US$ 1 investido em prevenção e tratamento de depressão e ansiedade retorna US$ 4 em saúde e capacidade produtiva em 36 países (Chisholm et al., 2016, *The Lancet Psychiatry* / OMS)
 • **Meta-análise de 225 estudos** — afeto positivo frequente precede e se correlaciona consistentemente a melhores avaliações de desempenho, renda e saúde (Lyubomirsky, King & Diener, 2005, *Psychological Bulletin*)
-• **-37% de turnover / +23% lucratividade** — equipes no quartil superior de engajamento superam pares em retenção e resultado financeiro (Gallup, 2022/2023)
+• **+23% de lucratividade e 21% a 51% menos rotatividade** — unidades no quartil superior de engajamento, comparadas às do quartil inferior (Gallup, meta-análise Q12, 11ª ed., 2024; associação, não prova de causa)
 • **Melhor precisão diagnóstica** — afeto positivo moderado amplia flexibilidade cognitiva e integração clínica (Isen, Rosenzweig & Young, 1991)
 
 **O custo do desengajamento:**
@@ -21,7 +21,7 @@ Gallup (2023) estima que o desengajamento custa à economia global US$ 8,8 trilh
   },
   {
     id: "m3-2", title: "Psicologia do Flow e Alta Performance", subtitle: "Csikszentmihalyi e o estado ótimo de engajamento", icon: "⚡",
-    content: `**Mihaly Csikszentmihalyi** (1990) descobriu que o estado de Flow — imersão total em uma atividade desafiadora — é o preditor mais forte de satisfação no trabalho e performance excepcional.
+    content: `**Mihaly Csikszentmihalyi** (1990) descreveu o estado de Flow — imersão total em uma atividade desafiadora — e o associou a experiências de alta satisfação e desempenho.
 
 **As 8 condições do Flow:**
 1. Metas claras a cada passo
@@ -34,13 +34,12 @@ Gallup (2023) estima que o desengajamento custa à economia global US$ 8,8 trilh
 8. Distorção da percepção temporal
 
 **Impacto organizacional:**
-• McKinsey (2013): executivos em Flow são **5x mais produtivos**
-• Csikszentmihalyi & LeFevre (1989): Flow ocorre **3x mais no trabalho** que no lazer
-• Nakamura & Csikszentmihalyi (2002): Flow correlaciona com **r=0.72** com engajamento no trabalho
+• McKinsey (2013): executivos **relataram** ser até 5x mais produtivos em estado de Flow (autoavaliação em pesquisa da consultoria, não medida objetiva)
+• Csikszentmihalyi & LeFevre (1989): experiências de Flow foram cerca de **3x mais frequentes no trabalho** que no lazer
 
 **Flow em equipes (Group Flow):**
 Keith Sawyer (2007) estudou improvisação em jazz e descobriu que o Group Flow ocorre quando há: propósito compartilhado, escuta profunda, e confiança para errar.`,
-    keyInsight: "Flow não é acidente — é arquitetável. Organizações que criam condições para Flow regular reportam 5x mais produtividade e significativamente maior retenção de talentos.",
+    keyInsight: "Flow não é acidente: suas condições (metas claras, feedback, desafio à altura da habilidade, poucas interrupções) podem ser favorecidas pelo desenho do trabalho.",
     scientist: "Mihaly Csikszentmihalyi", reference: "Csikszentmihalyi, M. (1990). Flow: The Psychology of Optimal Experience. Harper & Row."
   },
   {
@@ -55,10 +54,10 @@ Keith Sawyer (2007) estudou improvisação em jazz e descobriu que o Group Flow 
 • **O — Optimism (Otimismo)** — Atribuição causal flexível. Seligman (1991): otimistas aprendidos vendem 37% mais que pessimistas
 
 **Meta-análise de Avey et al. (2011):**
-51 estudos independentes confirmaram que PsyCap correlaciona com: +performance (r=0.26), +satisfação (r=0.32), +comprometimento (r=0.31), -turnover (r=-0.18), -estresse (r=-0.24).
+51 amostras independentes: PsyCap associou-se a melhor desempenho (r ≈ 0,26), a mais satisfação e comprometimento e a menos intenção de saída e estresse.
 
-A melhor notícia: PsyCap pode ser desenvolvido com intervenções curtas (2-3h), com efeitos duradouros.`,
-    keyInsight: "PsyCap (HERO) é o melhor preditor de performance organizacional — superando educação, experiência e inteligência. E pode ser desenvolvido em intervenções de 2-3 horas.",
+PsyCap é tratado como desenvolvível: micro-intervenções de 1 a 3 horas mostraram ganhos em estudos iniciais (Luthans et al., 2006), resultado que ainda pede replicação.`,
+    keyInsight: "PsyCap (HERO) associa-se a desempenho e satisfação no trabalho (Avey et al., 2011) e, diferentemente de traços fixos, pode ser desenvolvido, embora as evidências de intervenção ainda sejam iniciais.",
     scientist: "Fred Luthans", reference: "Luthans, F. et al. (2007). Psychological Capital. Oxford University Press."
   },
   {
@@ -89,16 +88,16 @@ Após estudar 180 equipes, Google concluiu que segurança psicológica é o **fa
 **Evidências macroeconômicas:**
 • **Helliwell (2024)**: os 6 fatores que explicam 75% da variação de felicidade entre nações: PIB per capita, suporte social, expectativa de vida saudável, liberdade de escolha, generosidade, ausência de corrupção
 • **Stiglitz-Sen-Fitoussi (2009)**: relatório encomendado por Sarkozy que formalizou a inadequação do PIB como medida de progresso
-• **Layard & Clark (2014)**: tratamento psicológico para depressão e ansiedade tem ROI de 2:1 para o Estado (custo recuperado via produtividade e redução de benefícios)
+• **Layard & Clark (2014, *Thrive*)**: argumentam que a terapia psicológica para depressão e ansiedade tende a se pagar para o Estado, pela volta ao trabalho e menor gasto com benefícios
 
 **Políticas baseadas em bem-estar:**
 • **Nova Zelândia (2019)**: primeiro "Wellbeing Budget" — orçamento nacional guiado por bem-estar
 • **Islândia (2019)**: indicadores de bem-estar integrados ao orçamento
 • **Escócia (2018)**: "Wellbeing Economy Governments" (WEGo) — aliança de governos
-• **Finlândia**: consistentemente #1 no WHR por 7 anos consecutivos
+• **Finlândia**: 1º lugar no World Happiness Report por vários anos seguidos desde 2018
 
 **O argumento econômico:**
-Investir em saúde mental gera retorno de US$4 para cada US$1 investido (OMS, 2016). Programas de bem-estar corporativo economizam US$3.27 em custos médicos para cada US$1 investido (Harvard, 2010).`,
+Investir em saúde mental gera retorno de US$4 para cada US$1 investido (OMS, 2016). Uma meta-análise de programas de bem-estar corporativo estimou economia de US$3,27 em custos médicos por US$1 investido (Baicker, Cutler & Song, 2010, *Health Affairs*); porém um ensaio randomizado posterior não encontrou redução significativa de custos em 18 meses (Song & Baicker, 2019, *JAMA*).`,
     keyInsight: "Cada US$1 investido em saúde mental retorna US$4 em produtividade. A felicidade não é custo — é o melhor investimento macroeconômico disponível.",
     scientist: "Richard Layard", reference: "Layard, R. (2005). Happiness: Lessons from a New Science. Penguin Press."
   },
@@ -110,7 +109,7 @@ export const axis3Quiz: QuizQuestion[] = [
   { id: "q3-1c", moduleId: "m3-1", question: "O que Chisholm et al. (2016, The Lancet Psychiatry / OMS) encontraram ao analisar 36 países?", options: ["Retorno de US$ 1 para US$ 1", "Retorno de US$ 4 em saúde e produtividade para cada US$ 1 investido em saúde mental", "Sem impacto econômico mensurável", "Retorno apenas em países nórdicos"], correct: 1, explanation: "Chisholm et al. (2016, The Lancet Psychiatry) demonstraram ROI médio de 4:1 no tratamento em escala de depressão e ansiedade.", difficulty: "intermediate", source: "Chisholm et al. (2016). The Lancet Psychiatry." },
   { id: "q3-1d", moduleId: "m3-1", question: "A meta-análise de Lyubomirsky, King & Diener (2005, 225 estudos) concluiu que:", options: ["Sucesso sempre vem antes da felicidade", "Afeto positivo frequente precede e fortalece diversos resultados de sucesso e saúde", "Apenas renda determina desempenho", "Emoções positivas não influenciam trabalho"], correct: 1, explanation: "Lyubomirsky, King & Diener (2005, Psychological Bulletin) mostraram em 225 estudos que bem-estar frequentemente antecede conquistas profissionais e saúde.", difficulty: "basic", source: "Lyubomirsky, King & Diener (2005). Psychological Bulletin." },
 
-  { id: "q3-2a", moduleId: "m3-2", question: "McKinsey (2013) descobriu que executivos em Flow são quanto mais produtivos?", options: ["2x", "3x", "5x", "10x"], correct: 2, explanation: "Pesquisa McKinsey: top executives em estado de Flow são 5x mais produtivos que a média.", difficulty: "basic", source: "McKinsey Quarterly (2013). Increasing the Meaning Quotient of Work." },
+  { id: "q3-2a", moduleId: "m3-2", question: "Na pesquisa da McKinsey (2013), quanto mais produtivos os executivos disseram ser quando em Flow?", options: ["2x", "3x", "5x", "10x"], correct: 2, explanation: "Executivos relataram ser até 5x mais produtivos em Flow. É autoavaliação em pesquisa de consultoria, não medida objetiva de produtividade.", difficulty: "basic", source: "McKinsey Quarterly (2013). Increasing the Meaning Quotient of Work." },
   { id: "q3-2b", moduleId: "m3-2", question: "Quantas condições para o Flow Csikszentmihalyi identificou?", options: ["4", "6", "8", "10"], correct: 2, explanation: "Csikszentmihalyi definiu 8 condições: metas claras, feedback imediato, equilíbrio desafio-habilidade, fusão ação-consciência, exclusão de distrações, sem medo de falhar, perda de autoconsciência, distorção temporal.", difficulty: "intermediate", source: "Csikszentmihalyi, M. (1990). Flow." },
   { id: "q3-2c", moduleId: "m3-2", question: "Flow ocorre mais no trabalho ou no lazer, segundo Csikszentmihalyi?", options: ["Igual em ambos", "2x mais no lazer", "3x mais no trabalho", "5x mais no lazer"], correct: 2, explanation: "Csikszentmihalyi & LeFevre (1989): Flow ocorre 3x mais no trabalho que no lazer, contraintuitivamente.", difficulty: "intermediate", source: "Csikszentmihalyi, M. & LeFevre, J. (1989). Journal of Personality and Social Psychology." },
   { id: "q3-2d", moduleId: "m3-2", question: "Keith Sawyer estudou Group Flow a partir de qual contexto?", options: ["Equipes de cirurgia", "Times de futebol", "Improvisação de jazz", "Startups de tecnologia"], correct: 2, explanation: "Sawyer (2007) estudou jazz improvisation para entender como o Flow emerge em grupos.", difficulty: "basic", source: "Sawyer, R.K. (2007). Group Genius. Basic Books." },
@@ -123,12 +122,12 @@ export const axis3Quiz: QuizQuestion[] = [
   { id: "q3-4a", moduleId: "m3-4", question: "O Projeto Aristotle do Google identificou qual fator #1 para equipes eficazes?", options: ["QI médio da equipe", "Segurança psicológica", "Clareza de papéis", "Diversidade de habilidades"], correct: 1, explanation: "Após estudar 180 equipes, Google concluiu: segurança psicológica é o fator mais importante.", difficulty: "basic", source: "Duhigg, C. (2016). What Google Learned From Its Quest to Build the Perfect Team. NYT." },
   { id: "q3-4b", moduleId: "m3-4", question: "No estudo seminal de Amy Edmondson (1999, Administrative Science Quarterly), qual mecanismo ligou segurança psicológica à alta performance?", options: ["Redução de salários", "Comportamentos de aprendizado da equipe (feedback, admitir erros e experimentar)", "Eliminação de metas", "Aumento da competição interna"], correct: 1, explanation: "Edmondson (1999) demonstrou em 51 equipes que segurança psicológica impulsiona comportamentos de aprendizado coletivo, elevando a performance.", difficulty: "intermediate", source: "Edmondson, A.C. (1999). Administrative Science Quarterly." },
   { id: "q3-4c", moduleId: "m3-4", question: "O primeiro passo para construir segurança psicológica é:", options: ["Definir regras rígidas", "Líderes modelam vulnerabilidade", "Contratar apenas os melhores", "Eliminar conflitos"], correct: 1, explanation: "Edmondson ensina que líderes devem admitir erros primeiro para criar segurança para que outros façam o mesmo.", difficulty: "basic", source: "Edmondson, A.C. (2019). The Fearless Organization." },
-  { id: "q3-4d", moduleId: "m3-4", question: "Meta-análise de Frazier et al. (2017) mostrou correlação de segurança psicológica com aprendizado de:", options: ["r=0.21", "r=0.36", "r=0.49", "r=0.65"], correct: 2, explanation: "Segurança psicológica correlaciona r=0.49 com aprendizado e r=0.36 com performance.", difficulty: "advanced", source: "Frazier, M.L. et al. (2017). Journal of Applied Psychology." },
+  { id: "q3-4d", moduleId: "m3-4", question: "Meta-análise de Frazier et al. (2017) mostrou correlação de segurança psicológica com aprendizado de:", options: ["r=0.21", "r=0.36", "r=0.49", "r=0.65"], correct: 2, explanation: "Segurança psicológica correlaciona r=0.49 com aprendizado e r=0.36 com performance.", difficulty: "advanced", source: "Frazier, M.L. et al. (2017). Psychological safety: A meta-analytic review and extension. Personnel Psychology, 70(1), 113–165." },
 
   { id: "q3-5a", moduleId: "m3-5", question: "A Nova Zelândia lançou o primeiro 'Wellbeing Budget' em que ano?", options: ["2015", "2017", "2019", "2021"], correct: 2, explanation: "Em 2019, a primeira-ministra Jacinda Ardern lançou o primeiro orçamento nacional guiado por indicadores de bem-estar.", difficulty: "basic", source: "New Zealand Treasury (2019). Wellbeing Budget." },
   { id: "q3-5b", moduleId: "m3-5", question: "A OMS (2016) estima que cada US$1 em saúde mental retorna:", options: ["US$1.50", "US$2", "US$4", "US$7"], correct: 2, explanation: "A OMS estimou retorno de US$4 para cada US$1 investido em tratamento de depressão e ansiedade.", difficulty: "intermediate", source: "WHO (2016). Investing in treatment for depression and anxiety." },
   { id: "q3-5c", moduleId: "m3-5", question: "Quantos fatores explicam 75% da variação de felicidade entre nações (Helliwell)?", options: ["3", "4", "6", "8"], correct: 2, explanation: "6 fatores: PIB per capita, suporte social, expectativa de vida, liberdade, generosidade e ausência de corrupção.", difficulty: "intermediate", source: "Helliwell, J.F. (2024). World Happiness Report." },
-  { id: "q3-5d", moduleId: "m3-5", question: "Programas de bem-estar corporativo economizam em custos médicos (Harvard, 2010):", options: ["US$1.50:1", "US$2.50:1", "US$3.27:1", "US$5:1"], correct: 2, explanation: "Meta-análise de Harvard: cada US$1 em bem-estar corporativo economiza US$3.27 em custos médicos.", difficulty: "advanced", source: "Baicker, K. et al. (2010). Health Affairs." },
+  { id: "q3-5d", moduleId: "m3-5", question: "Programas de bem-estar corporativo economizam em custos médicos (Harvard, 2010):", options: ["US$1.50:1", "US$2.50:1", "US$3.27:1", "US$5:1"], correct: 2, explanation: "Baicker, Cutler & Song (2010) estimaram US$3,27 de economia em custos médicos por US$1. Atenção: o ensaio randomizado de Song & Baicker (2019, JAMA) não encontrou redução significativa de custos em 18 meses.", difficulty: "advanced", source: "Baicker, K., Cutler, D. & Song, Z. (2010). Health Affairs, 29(2); Song, Z. & Baicker, K. (2019). JAMA, 321(15)." },
 ];
 
 export const axis3Flashcards: Flashcard[] = [
@@ -136,7 +135,7 @@ export const axis3Flashcards: Flashcard[] = [
   { moduleId: "m3-1", front: "Custo do Desengajamento", back: "Gallup (2023): desengajamento global custa US$ 8,8 trilhões/ano — cerca de 9% do PIB mundial." },
   { moduleId: "m3-1", front: "ROI em Saúde Mental (OMS)", back: "Chisholm et al. (2016, The Lancet Psychiatry): cada US$ 1 investido em tratamento de depressão e ansiedade retorna US$ 4." },
   { moduleId: "m3-1", front: "Afeto Positivo e Sucesso", back: "Lyubomirsky, King & Diener (2005, 225 estudos): bem-estar frequente frequentemente precede sucesso profissional e saúde." },
-  { moduleId: "m3-2", front: "Estado de Flow", back: "Csikszentmihalyi (1990): imersão total quando habilidade encontra desafio. 8 condições, 5x mais produtividade." },
+  { moduleId: "m3-2", front: "Estado de Flow", back: "Csikszentmihalyi (1990): imersão total quando habilidade encontra desafio. 8 condições descritas pelo autor." },
   { moduleId: "m3-2", front: "Canal de Flow", back: "Zona entre tédio (habilidade > desafio) e ansiedade (desafio > habilidade). Equilíbrio gera Flow." },
   { moduleId: "m3-2", front: "Flow no trabalho vs. lazer", back: "Csikszentmihalyi & LeFevre (1989): Flow ocorre 3x mais no trabalho que no lazer." },
   { moduleId: "m3-2", front: "Group Flow", back: "Keith Sawyer (2007): Flow coletivo requer propósito compartilhado, escuta profunda e confiança para errar." },
@@ -156,13 +155,13 @@ export const axis3Flashcards: Flashcard[] = [
 
 export const axis3Scenarios: Scenario[] = [
   { id: "s3-1", moduleId: "m3-1", title: "CEO e o Corte de Custos", context: "A empresa está em crise financeira. O CFO propõe cortar 100% do orçamento de bem-estar (programas de mindfulness, ginástica, apoio psicológico). Como CEO, o que você decide?", options: [
-    { text: "Cortar 100% como proposto", outcome: "Gallup demonstra que desengajamento custa 9% do PIB. Cortar bem-estar economiza no curto prazo mas aumenta turnover (+37%), absenteísmo e custos médicos.", score: "P:1 E:2 R:1 M:1 A:3 V:1", perma: "Destrói todas as dimensões PERMA+V" },
-    { text: "Manter os programas mais impactantes (ROI comprovado) e cortar os demais", outcome: "Estratégico! Harvard (2010) mostra ROI de 3.27:1 em bem-estar. Priorizar programas com evidência preserva o capital psicológico da organização.", score: "P:7 E:7 R:6 M:7 A:8 V:7", perma: "Equilibra A (Resultado) com P e V" },
+    { text: "Cortar 100% como proposto", outcome: "Gallup demonstra que desengajamento custa 9% do PIB. Cortar bem-estar economiza no curto prazo, mas tende a piorar engajamento, rotatividade e absenteísmo.", score: "P:1 E:2 R:1 M:1 A:3 V:1", perma: "Destrói todas as dimensões PERMA+V" },
+    { text: "Manter os programas mais impactantes (ROI comprovado) e cortar os demais", outcome: "Estratégico! Baicker et al. (2010) estimaram retorno de 3,27:1, mas um ensaio randomizado (Song & Baicker, 2019) não confirmou economia em 18 meses: avalie cada programa. Priorizar programas com evidência preserva o capital psicológico da organização.", score: "P:7 E:7 R:6 M:7 A:8 V:7", perma: "Equilibra A (Resultado) com P e V" },
     { text: "Triplicar o investimento em bem-estar para compensar a crise", outcome: "Intenção boa mas desalinhada com realidade financeira. Investimento deve ser proporcional e baseado em evidência, não reativo.", score: "P:6 E:4 R:5 M:6 A:3 V:7", perma: "Bom em V mas prejudica A (viabilidade)" },
   ]},
   { id: "s3-2", moduleId: "m3-2", title: "Arquitetando Flow na Equipe", context: "Você é gerente de uma equipe de desenvolvimento. Os membros reclamam de reuniões constantes (6h/dia) que impedem trabalho profundo. Como você reestrutura?", options: [
     { text: "Eliminar todas as reuniões", outcome: "Extremo: sem alinhamento, equipe perde coesão. Flow requer metas claras e feedback, que reuniões estratégicas fornecem.", score: "P:4 E:6 R:2 M:3 A:4 V:5", perma: "Melhora E mas destrói R e comunicação" },
-    { text: "Criar 'blocos de foco' de 3h sem interrupções + reuniões curtas (15min standup)", outcome: "Perfeito! Csikszentmihalyi demonstrou que Flow requer ~25 min para iniciar. Blocos de 3h permitem 2+ ciclos de Flow diários.", score: "P:8 E:9 R:7 M:7 A:9 V:7", perma: "Maximiza E (Flow) e A (Produtividade)" },
+    { text: "Criar 'blocos de foco' de 3h sem interrupções + reuniões curtas (15min standup)", outcome: "Perfeito! Flow depende de concentração sem interrupções (Csikszentmihalyi, 1990); blocos de foco protegidos criam essa condição.", score: "P:8 E:9 R:7 M:7 A:9 V:7", perma: "Maximiza E (Flow) e A (Produtividade)" },
     { text: "Manter as reuniões mas torná-las opcionais", outcome: "Reuniões opcionais geram FOMO e exclusão informacional. Melhor ter menos reuniões, mas obrigatórias e objetivas.", score: "P:5 E:5 R:4 M:4 A:5 V:5", perma: "Mediano em todas dimensões" },
   ]},
   { id: "s3-3", moduleId: "m3-3", title: "Desenvolvendo PsyCap", context: "Sua equipe apresenta baixo otimismo após um projeto fracassado. O estilo explicativo é predominantemente pessimista. Como líder, qual intervenção você aplica?", options: [
@@ -177,7 +176,7 @@ export const axis3Scenarios: Scenario[] = [
   ]},
   { id: "s3-5", moduleId: "m3-5", title: "Orçamento de Bem-estar Municipal", context: "Como secretário de planejamento, você deve escolher entre 3 investimentos com mesmo custo. Os dados do WHR indicam que suporte social é o principal preditor de felicidade na sua região.", options: [
     { text: "Shopping center para gerar empregos", outcome: "Empregos são importantes (ODS 8), mas shoppings isolados não criam capital social. Layard demonstra que conexão social supera renda como preditor de felicidade.", score: "P:4 E:4 R:2 M:3 A:5 V:3", perma: "Foco em A econômico, negligencia R" },
-    { text: "Centro comunitário com programas de saúde mental, cultura e esporte", outcome: "Alinhado com evidência! Centros comunitários criam 'terceiros lugares' que Helliwell demonstrou correlacionar r=0.58 com satisfação de vida.", score: "P:8 E:7 R:9 M:8 A:7 V:8", perma: "Maximiza R e ativa todas as dimensões PERMA+V" },
+    { text: "Centro comunitário com programas de saúde mental, cultura e esporte", outcome: "Alinhado com evidência! Centros comunitários criam 'terceiros lugares' de convivência, e o apoio social é um dos fatores mais fortes da satisfação de vida no World Happiness Report.", score: "P:8 E:7 R:9 M:8 A:7 V:8", perma: "Maximiza R e ativa todas as dimensões PERMA+V" },
     { text: "Viaduto para reduzir trânsito", outcome: "Reduzir deslocamento ajuda (Montgomery), mas viadutos fragmentam bairros e destroem espaços de convivência. Solução limitada.", score: "P:4 E:4 R:2 M:3 A:5 V:3", perma: "Pode melhorar V mas prejudica R" },
   ]},
 ];
@@ -206,15 +205,15 @@ export const axis3Debates: Debate[] = [
 ];
 
 export const axis3Poems: Poem[] = [
-  { moduleId: "m3-1", title: "A Vantagem da Alegria", author: "Comitê Pedagógico IBC", verses: ["Achor descobriu numa Harvard gelada:", "A alegria não é a chegada,", "É o motor que impulsiona a jornada —", "Trinta e um por cento mais estrada.", "", "Não espere o sucesso para sorrir,", "Sorria e o sucesso vai surgir.", "Fredrickson provou: a mente se expande", "Quando o coração é grande."], reflection: "Você espera resultados para se sentir feliz, ou cultiva felicidade para gerar resultados? Como inverter essa ordem no seu dia?", concept: "Happiness Advantage (Achor, 2010)" },
+  { moduleId: "m3-1", title: "A Vantagem da Alegria", author: "Comitê Pedagógico IBC", verses: ["Achor descobriu numa Harvard gelada:", "A alegria não é a chegada,", "É o motor que impulsiona a jornada —", "Que abre caminho e alarga a estrada.", "", "Não espere o sucesso para sorrir,", "Sorria e o sucesso vai surgir.", "Fredrickson provou: a mente se expande", "Quando o coração é grande."], reflection: "Você espera resultados para se sentir feliz, ou cultiva felicidade para gerar resultados? Como inverter essa ordem no seu dia?", concept: "Happiness Advantage (Achor, 2010)" },
   { moduleId: "m3-2", title: "O Rio que Para o Tempo", author: "Comitê Pedagógico IBC", verses: ["Csikszentmihalyi viu no rio do Flow", "Que o tempo não existe no agora profundo.", "Quando a mão encontra o desafio certo,", "A alma se faz inteira num instante aberto.", "", "Não é trabalho, não é lazer —", "É ser aquilo que se quer fazer.", "O canal é estreito entre tédio e medo,", "Mas quem nele navega, encontra o segredo."], reflection: "Quando foi a última vez que você perdeu completamente a noção do tempo numa atividade? O que pode fazer para criar mais desses momentos?", concept: "Estado de Flow (Csikszentmihalyi, 1990)" },
-  { moduleId: "m3-3", title: "HERO Interior", author: "Comitê Pedagógico IBC", verses: ["Dentro de cada peito mora um HERO:", "Esperança que traça novos caminhos,", "Eficácia que enfrenta sem rodeios,", "Resiliência que brota dos espinhos.", "", "E o Otimismo — aprendido, não ingênuo —", "Que vê no fracasso um rascunho do gênio.", "Luthans mediu: em duas, três horas", "O Capital Psicológico se implora."], reflection: "Qual dos 4 pilares do PsyCap (HERO) é seu mais forte? E qual precisa de mais desenvolvimento?", concept: "Capital Psicológico — HERO (Luthans, 2007)" },
+  { moduleId: "m3-3", title: "HERO Interior", author: "Comitê Pedagógico IBC", verses: ["Dentro de cada peito mora um HERO:", "Esperança que traça novos caminhos,", "Eficácia que enfrenta sem rodeios,", "Resiliência que brota dos espinhos.", "", "E o Otimismo — aprendido, não ingênuo —", "Que vê no fracasso um rascunho do gênio.", "Luthans propôs: em poucas horas", "O Capital Psicológico se implora."], reflection: "Qual dos 4 pilares do PsyCap (HERO) é seu mais forte? E qual precisa de mais desenvolvimento?", concept: "Capital Psicológico — HERO (Luthans, 2007)" },
   { moduleId: "m3-4", title: "A Organização sem Medo", author: "Comitê Pedagógico IBC", verses: ["Edmondson pergunta: em sua equipe,", "Errar é vergonha ou aprendizado?", "Google descobriu: o segredo é simples —", "Segurança para ser vulnerável, sem cuidado.", "", "Aristotle mostrou que talento não basta:", "Confiança é a argamassa que não gasta.", "O líder que primeiro admite falha", "É o que mais colhe quando a ideia trabalha."], reflection: "Em qual ambiente profissional você se sente mais seguro para errar? O que esse ambiente tem de diferente?", concept: "Segurança Psicológica (Edmondson, 2019)" },
-  { moduleId: "m3-5", title: "Orçamento da Alma", author: "Comitê Pedagógico IBC", verses: ["Nova Zelândia ousou o impossível:", "Medir progresso pelo que é sensível.", "Não só o PIB, fria matemática,", "Mas saúde, conexão — vida prática.", "", "Layard grita: cada dólar em mente", "Retorna quatro vezes mais à gente.", "O orçamento que importa de verdade", "É o que investe em felicidade."], reflection: "Se você fosse criar um 'orçamento pessoal de bem-estar', como distribuiria seu tempo e recursos entre as dimensões PERMA+V?", concept: "Economia da Felicidade (Layard, 2005)" },
+  { moduleId: "m3-5", title: "Orçamento da Alma", author: "Comitê Pedagógico IBC", verses: ["Nova Zelândia ousou o impossível:", "Medir progresso pelo que é sensível.", "Não só o PIB, fria matemática,", "Mas saúde, conexão — vida prática.", "", "A OMS mostra: cada dólar em mente", "Retorna quatro vezes mais à gente.", "O orçamento que importa de verdade", "É o que investe em felicidade."], reflection: "Se você fosse criar um 'orçamento pessoal de bem-estar', como distribuiria seu tempo e recursos entre as dimensões PERMA+V?", concept: "Economia da Felicidade (Layard, 2005)" },
 ];
 
 export const axis3Videos: Video[] = [
-  { moduleId: "m3-1", title: "The Happy Secret to Better Work", speaker: "Shawn Achor", platform: "TED", duration: "12 min", url: "https://www.ted.com/talks/shawn_achor_the_happy_secret_to_better_work", topic: "Felicidade como precursora do sucesso", relevance: "Achor apresenta evidências de que felicidade causa produtividade, não o contrário" },
+  { moduleId: "m3-1", title: "The Happy Secret to Better Work", speaker: "Shawn Achor", platform: "TED", duration: "12 min", url: "https://www.ted.com/talks/shawn_achor_the_happy_secret_to_better_work", topic: "Felicidade como precursora do sucesso", relevance: "Achor defende que a felicidade pode preceder o sucesso; a evidência que ele cita é sobretudo correlacional" },
   { moduleId: "m3-2", title: "Flow, the Secret to Happiness", speaker: "Mihaly Csikszentmihalyi", platform: "TED", duration: "19 min", url: "https://www.ted.com/talks/mihaly_csikszentmihalyi_flow_the_secret_to_happiness", topic: "Estado de Flow e felicidade", relevance: "O próprio criador do conceito de Flow explica como alcançar o estado ótimo de engajamento" },
   { moduleId: "m3-3", title: "The Skill of Self-Confidence", speaker: "Ivan Joseph", platform: "TEDx", duration: "14 min", url: "https://www.youtube.com/watch?v=w-HYZv6HzAs", topic: "Autoeficácia e capital psicológico", relevance: "Joseph demonstra como desenvolver autoeficácia — um dos pilares do PsyCap (HERO)" },
   { moduleId: "m3-4", title: "Building a Psychologically Safe Workplace", speaker: "Amy Edmondson", platform: "TEDx", duration: "12 min", url: "https://www.youtube.com/watch?v=LhoLuui9gX8", topic: "Segurança psicológica", relevance: "Edmondson explica como criar ambientes onde pessoas podem tomar riscos sem medo" },
@@ -224,14 +223,14 @@ export const axis3Videos: Video[] = [
 export const axis3Evidences: Evidence[] = [
   { moduleId: "m3-1", title: "Produtividade em campo e bem-estar", stat: "+13%", source: "Bellet, De Neve & Ward (2024)", institution: "Oxford Saïd / Erasmus / MIT", detail: "Management Science 70(3): trabalhadores mais felizes registraram 13% mais vendas semanais.", category: "Produtividade" },
   { moduleId: "m3-1", title: "Custo global do desengajamento", stat: "US$8.8T", source: "Gallup (2023)", institution: "Gallup Inc.", detail: "Desengajamento custa US$8.8 trilhões/ano — 9% do PIB mundial.", category: "Economia" },
-  { moduleId: "m3-2", title: "Executivos em Flow", stat: "5x", source: "McKinsey (2013)", institution: "McKinsey & Company", detail: "Top executivos em estado de Flow reportam até 5x mais produtividade percebida.", category: "Performance" },
+  { moduleId: "m3-2", title: "Executivos em Flow", stat: "5x", source: "McKinsey (2013)", institution: "McKinsey & Company", detail: "Autoavaliação em pesquisa da consultoria: executivos relatam ser até 5x mais produtivos em Flow (não é medida objetiva).", category: "Performance" },
   { moduleId: "m3-2", title: "Flow no trabalho vs. lazer", stat: "3x mais", source: "Csikszentmihalyi & LeFevre (1989)", institution: "University of Chicago", detail: "Flow ocorre 3x mais no trabalho que no lazer, contraintuitivamente.", category: "Flow" },
-  { moduleId: "m3-3", title: "PsyCap e satisfação no trabalho", stat: "r=0.32", source: "Avey et al. (2011)", institution: "Central Washington University", detail: "Meta-análise de 51 estudos: PsyCap correlaciona r=0.32 com satisfação no trabalho.", category: "Capital Psicológico" },
+  { moduleId: "m3-3", title: "PsyCap e desempenho no trabalho", stat: "r≈0.26", source: "Avey et al. (2011)", institution: "Central Washington University (Human Resource Development Quarterly)", detail: "Meta-análise de 51 amostras: PsyCap associa-se a melhor desempenho, mais satisfação e comprometimento e menos intenção de saída.", category: "Capital Psicológico" },
   { moduleId: "m3-3", title: "Otimistas vendem mais", stat: "+37%", source: "Seligman (1991)", institution: "University of Pennsylvania", detail: "Vendedores com estilo explicativo otimista venderam 37% mais na MetLife.", category: "Vendas" },
   { moduleId: "m3-4", title: "Segurança psicológica e aprendizado", stat: "r=0.49", source: "Frazier et al. (2017)", institution: "Personnel Psychology", detail: "Meta-análise (136 amostras): segurança psicológica correlaciona r=0.49 com aprendizado em equipes.", category: "Aprendizado" },
   { moduleId: "m3-4", title: "Cultura de confiança e engajamento", stat: "+76%", source: "Zak (2017, HBR)", institution: "Claremont Graduate University", detail: "Organizações de alta confiança reportam +76% de engajamento em comparação às de baixa confiança.", category: "Organizacional" },
   { moduleId: "m3-5", title: "ROI de saúde mental", stat: "4:1", source: "Chisholm et al. (2016, Lancet)", institution: "World Health Organization", detail: "Cada US$1 investido em tratamento de depressão e ansiedade retorna US$4 em 36 países.", category: "Saúde Pública" },
-  { moduleId: "m3-5", title: "ROI de bem-estar corporativo", stat: "3.27:1", source: "Baicker et al. (2010)", institution: "Harvard University", detail: "Meta-análise: cada US$1 em bem-estar corporativo economiza US$3.27 em custos médicos.", category: "Organizacional" },
+  { moduleId: "m3-5", title: "ROI de bem-estar corporativo: estimativa e contraprova", stat: "3.27:1 (não confirmado em ECR)", source: "Baicker et al. (2010) · Song & Baicker (2019)", institution: "Harvard University (Health Affairs · JAMA)", detail: "A meta-análise de 2010 estimou US$3,27 de economia médica por US$1; o ensaio randomizado de 2019 não encontrou redução significativa de custos em 18 meses.", category: "Organizacional" },
 ];
 
 export const axis3TrailSteps: TrailStep[] = [

@@ -788,9 +788,9 @@ export default function PropositoMetodologicoPage() {
               </div>
               <div className="lg:col-span-5">
                 <p className="text-sm sm:text-base text-[#4A5568] dark:text-slate-300 leading-relaxed">
-                  Síntese divulgada por <strong>Delivering Happiness</strong>, com referências a
-                  pesquisas de <strong>Gallup, Shawn Achor e Martin Seligman</strong> — provando que
-                  cuidado humano e sustentabilidade econômica caminham na mesma direção.
+                  Comparação entre equipes do quartil superior e do inferior de engajamento na{" "}
+                  <strong>meta-análise Q12 da Gallup (11ª ed., 2024)</strong> — associações que
+                  indicam que cuidado humano e sustentabilidade econômica caminham na mesma direção.
                 </p>
               </div>
             </div>

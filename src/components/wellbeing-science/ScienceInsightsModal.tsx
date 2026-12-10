@@ -398,13 +398,12 @@ export default function ScienceInsightsModal({
             <>
               <p className="text-sm text-[#4A5568] dark:text-slate-300 leading-relaxed">
                 Promover bem-estar baseado em evidências não é apenas um compromisso humano — gera
-                retorno mensurável em escolas, redes públicas e empresas. Síntese divulgada por{" "}
-                <strong className="text-[#162033] dark:text-white">Delivering Happiness</strong>,
-                com referências a pesquisas de{" "}
+                retorno mensurável em escolas, redes públicas e empresas. Comparação entre equipes
+                do quartil superior e do inferior de engajamento na{" "}
                 <strong className="text-[#162033] dark:text-white">
-                  Gallup, Shawn Achor e Martin Seligman
-                </strong>
-                :
+                  meta-análise Q12 da Gallup (11ª ed., 2024)
+                </strong>{" "}
+                — associações observadas, não efeito garantido:
               </p>
 
               <div className="grid md:grid-cols-2 gap-5">

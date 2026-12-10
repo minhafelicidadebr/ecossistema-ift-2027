@@ -43,7 +43,7 @@ const COST_ITEMS: CostCardItem[] = [
     detail:
       "Impacto agregado estimado em produtividade, absenteísmo e presenteísmo — não apenas gasto médico direto.",
     source: "OMS · Materiais Sodexo (2024)",
-    linkedBenefitIds: ["produtividade", "adaptabilidade", "absenteismo"],
+    linkedBenefitIds: ["produtividade", "lucratividade", "absenteismo"],
     accentTone: "red",
   },
   {
@@ -66,7 +66,7 @@ const COST_ITEMS: CostCardItem[] = [
     detail:
       "Sem prevenção estrutural no desenho do trabalho, o custo econômico cresce exponencialmente até o fim da década.",
     source: "Fórum Econômico Mundial · The Lancet Commission",
-    linkedBenefitIds: ["inovacao", "adaptabilidade", "seguranca"],
+    linkedBenefitIds: ["bemestar", "lucratividade", "seguranca"],
     accentTone: "red",
   },
   {
@@ -86,41 +86,41 @@ const COST_ITEMS: CostCardItem[] = [
 const BENEFIT_ITEMS: BenefitCardItem[] = [
   {
     id: "produtividade",
-    metric: "+21%",
-    label: "Produtividade",
-    sublabel: "Equipes com alto engajamento e bem-estar",
+    metric: "+18%",
+    label: "Produtividade (vendas)",
+    sublabel: "Equipes do quartil superior de engajamento",
     icon: Gauge,
     tone: "emerald",
   },
   {
-    id: "adaptabilidade",
-    metric: "+45%",
-    label: "Adaptabilidade à mudança",
-    sublabel: "Resiliência coletiva em transições",
+    id: "lucratividade",
+    metric: "+23%",
+    label: "Lucratividade",
+    sublabel: "Equipes do quartil superior de engajamento",
     icon: GitBranch,
     tone: "sky",
   },
   {
-    id: "inovacao",
-    metric: "+300%",
-    label: "Inovação",
-    sublabel: "Segurança psicológica e autonomia criativa",
+    id: "bemestar",
+    metric: "+70%",
+    label: "Colaboradores prosperando",
+    sublabel: "Bem-estar em equipes muito engajadas",
     icon: Lightbulb,
     tone: "rose",
   },
   {
     id: "absenteismo",
-    metric: "-37%",
+    metric: "-78%",
     label: "Absenteísmo",
-    sublabel: "Menor incidência de faltas evitáveis",
+    sublabel: "Equipes do quartil superior de engajamento",
     icon: UserMinus,
     tone: "amber",
   },
   {
     id: "seguranca",
-    metric: "-48%",
+    metric: "-63%",
     label: "Incidentes de segurança",
-    sublabel: "Atenção plena e menos erros operacionais",
+    sublabel: "Equipes do quartil superior de engajamento",
     icon: ShieldCheck,
     tone: "emerald",
   },
@@ -128,7 +128,7 @@ const BENEFIT_ITEMS: BenefitCardItem[] = [
     id: "rotatividade",
     metric: "-51%",
     label: "Rotatividade",
-    sublabel: "Retenção de talentos e memória institucional",
+    sublabel: "Organizações de baixa rotatividade (alta rotatividade: -21%)",
     icon: LogOut,
     tone: "sky",
   },
@@ -434,9 +434,9 @@ export default function SilentCostToFlourishingMatrix() {
           </div>
 
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed -mt-1.5">
-            Compilação ilustrativa de indicadores citados na literatura de bem-estar organizacional
-            (Gallup, Shawn Achor, Martin Seligman e OMS) — estudos distintos, não é medição única
-            nem garantia de retorno.
+            Comparação entre equipes do quartil superior e do inferior de engajamento na meta-análise
+            Q12 da Gallup (11ª edição, 2024). São associações observadas, não efeito garantido de um
+            programa nem garantia de retorno.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -499,9 +499,9 @@ export default function SilentCostToFlourishingMatrix() {
           </div>
 
           <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-1 leading-relaxed">
-            Fontes de referência: Gallup (Q12 Meta-Analysis), Shawn Achor (The Happiness Advantage),
-            Martin Seligman (PERMA) e OMS. Resultados variam conforme contexto, liderança e maturidade
-            do PGR.
+            Fonte: Gallup, The Relationship Between Engagement at Work and Organizational Outcomes
+            (Q12 Meta-Analysis, 11ª ed., 2024). Resultados variam conforme contexto, liderança e
+            maturidade do PGR.
           </p>
         </div>
       </div>

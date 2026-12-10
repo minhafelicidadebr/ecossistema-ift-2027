@@ -371,8 +371,9 @@ export default function EscolasCrisisScienceSection({
                 Benefícios Institucionais &amp; NR-1
               </h3>
               <p className="text-xs text-[#4A5568] dark:text-slate-300 mt-1.5 leading-relaxed">
-                +300% inovação, +45% adaptabilidade, +21% produtividade, -59% rotatividade e 4x
-                menor burnout — conectados à gestão de riscos psicossociais.
+                +23% lucratividade, +18% produtividade, -78% absenteísmo e -63% incidentes de
+                segurança em equipes muito engajadas (Gallup, Q12 2024) — conectados à gestão de
+                riscos psicossociais.
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8A5A00] dark:text-[#FFBD0C] group-hover:translate-x-0.5 transition-transform">
