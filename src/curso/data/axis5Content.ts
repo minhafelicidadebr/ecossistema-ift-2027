@@ -1,4 +1,5 @@
 // Eixo 5: Felicidade como Direito Constitucional e Humano
+// Referências revisadas em auditoria de fontes (dez/2026). Números sem fonte primária localizada foram retirados.
 import type { ModuleContent, QuizQuestion, Flashcard, Scenario, Debate, Poem, Video, Evidence, TrailStep } from "./axis1Content.ts";
 
 export const axis5Modules: ModuleContent[] = [
@@ -15,7 +16,7 @@ export const axis5Modules: ModuleContent[] = [
 • **2012** — Primeiro World Happiness Report
 
 **PEC da Felicidade no Brasil:**
-O Senador Cristovam Buarque propôs a PEC da Felicidade para incluir "a busca da felicidade" entre os direitos sociais do Art. 6° da Constituição Federal.
+O Senador Cristovam Buarque propôs a PEC da Felicidade (PEC 19/2010) para incluir "a busca da felicidade" entre os direitos sociais do Art. 6° da Constituição Federal. A proposta foi arquivada sem ser aprovada.
 
 **Martha Nussbaum — Capabilities Approach:**
 Nussbaum (2011) propôs 10 Capacidades Centrais que o Estado deve garantir para que cada pessoa possa florescer, incluindo: vida, saúde corporal, integridade, emoções, razão prática, afiliação, e controle sobre o ambiente.`, keyInsight: "O direito à felicidade não é utopia: está inscrito em constituições de múltiplas nações e na própria resolução da ONU de 2011.", scientist: "Martha Nussbaum", reference: "Nussbaum, M. (2011). Creating Capabilities. Harvard University Press." },
@@ -43,8 +44,7 @@ As capacidades de Nussbaum mapean diretamente para PERMA+V: Emoções→P, Jogo�
     content: `A **Declaração Universal dos Direitos Humanos** (1948) não menciona "felicidade" diretamente, mas seus 30 artigos criam condições para o florescimento humano.
 
 **Pesquisa empírica:**
-• **Ott (2010)** — Analisou 127 países: correlação r=0.69 entre cumprimento de direitos humanos e felicidade nacional
-• **Diener & Tov (2007)** — Direitos civis e políticos correlacionam r=0.54 com satisfação de vida
+• **Ott (2010)** — Em 127 países, a felicidade média associou-se fortemente à qualidade técnica de governo (r ≈ 0,75); a qualidade democrática também se associou (r ≈ 0,60), com peso maior nos países mais ricos
 • **Helliwell (2024)** — Liberdade de escolha é um dos 6 fatores que explicam 75% da variação de felicidade entre nações
 
 **Artigos da DUDH mais correlacionados com bem-estar:**
@@ -56,7 +56,7 @@ As capacidades de Nussbaum mapean diretamente para PERMA+V: Emoções→P, Jogo�
 • Art. 26 (Educação) → E + M + A
 
 **Implicação política:**
-Se felicidade correlaciona r=0.69 com direitos humanos, então promover direitos humanos É promover felicidade — e vice-versa.`, keyInsight: "Ott (2010) demonstrou que cumprir direitos humanos e promover felicidade são essencialmente a mesma política com métricas diferentes.", scientist: "Jan Ott", reference: "Ott, J. (2010). Good governance and happiness in nations. Journal of Happiness Studies, 11(5)." },
+Se boa governança e felicidade andam juntas, promover direitos e instituições de qualidade tende também a promover bem-estar. As correlações não provam causa, mas apontam na mesma direção.`, keyInsight: "Ott (2010) mostrou que a qualidade de governo é um dos correlatos mais fortes da felicidade das nações: instituições que funcionam e direitos respeitados criam o chão para o bem-estar.", scientist: "Jan Ott", reference: "Ott, J.C. (2010). Good governance and happiness in nations: technical quality precedes democracy and quality beats size. Journal of Happiness Studies, 11(3), 353–368." },
   { id: "m5-4", title: "Políticas Públicas de Bem-estar", subtitle: "Do Butão à Nova Zelândia: modelos aplicados", icon: "🏛️",
     content: `Diversos países implementaram políticas públicas explicitamente orientadas por bem-estar:
 
@@ -65,17 +65,17 @@ Se felicidade correlaciona r=0.69 com direitos humanos, então promover direitos
 🇧🇹 **Butão — FNB (desde 1972):**
 • 9 domínios, 33 indicadores, 124 variáveis
 • GNH Policy Screening Tool: toda nova política é avaliada pelo impacto no FNB
-• Resultado: 91% da população se declara "feliz" ou "muito feliz"
+• Pesquisa FNB 2015: 91,2% da população foi classificada como "feliz" em algum grau pelo próprio índice FNB (critério técnico do índice, não autodeclaração)
 
 🇳🇿 **Nova Zelândia — Wellbeing Budget (2019):**
 • Primeiro orçamento nacional guiado por 12 domínios de bem-estar
 • Prioridades: saúde mental, pobreza infantil, violência doméstica, meio ambiente
 • Alocou NZ$1.9 bilhão em saúde mental após análise de bem-estar
 
-🇫🇮 **Finlândia — #1 no WHR por 7 anos:**
+🇫🇮 **Finlândia — 1º lugar no WHR em edições seguidas desde 2018:**
 • Educação gratuita e de alta qualidade
 • Sistema de saúde universal
-• Alta confiança institucional (78%)
+• Alta confiança nas instituições e entre pessoas
 • "Society of trust" como base do bem-estar
 
 🇦🇪 **Emirados Árabes — Ministério da Felicidade (2016):**
@@ -84,7 +84,7 @@ Se felicidade correlaciona r=0.69 com direitos humanos, então promover direitos
 • Happiness meters em serviços públicos
 
 **WEGo — Wellbeing Economy Governments:**
-Aliança formada por Escócia, Nova Zelândia, Islândia, País de Gales e Finlândia para compartilhar práticas de governança orientada por bem-estar.`, keyInsight: "A Nova Zelândia alocou NZ$1.9 bilhão em saúde mental PORQUE o Wellbeing Budget revelou que era a prioridade #1 dos cidadãos — demonstrando o poder de medir o que importa.", scientist: "Jacinda Ardern", reference: "New Zealand Treasury (2019). The Wellbeing Budget 2019." },
+Aliança formada por Escócia, Nova Zelândia, Islândia, País de Gales e Finlândia para compartilhar práticas de governança orientada por bem-estar.`, keyInsight: "A Nova Zelândia alocou NZ$1,9 bilhão em saúde mental no Wellbeing Budget 2019, uma das prioridades definidas a partir de evidências sobre bem-estar, mostrando o poder de medir o que importa.", scientist: "Jacinda Ardern", reference: "New Zealand Treasury (2019). The Wellbeing Budget 2019." },
   { id: "m5-5", title: "Felicidade, Justiça Social e Equidade", subtitle: "Desigualdade como a maior barreira à felicidade coletiva", icon: "🤝",
     content: `**Richard Wilkinson & Kate Pickett** ("The Spirit Level", 2009) demonstraram com dados de 23 países que **desigualdade** — não pobreza absoluta — é a maior corrosora do bem-estar social.
 
@@ -117,14 +117,14 @@ export const axis5Quiz: QuizQuestion[] = [
   { id: "q5-2c", moduleId: "m5-2", question: "Qual capacidade de Nussbaum corresponde a 'lazer e recreação'?", options: ["Integridade Corporal", "Jogo", "Afiliação", "Sentidos"], correct: 1, explanation: "A capacidade 'Jogo' inclui lazer, diversão e recreação como direito fundamental.", difficulty: "basic", source: "Nussbaum, M. (2011). Creating Capabilities." },
   { id: "q5-2d", moduleId: "m5-2", question: "Sen (1999) define desenvolvimento como:", options: ["Crescimento do PIB", "Industrialização", "Expansão das liberdades reais", "Redução da pobreza"], correct: 2, explanation: "'Development as Freedom' — desenvolvimento é a expansão das liberdades substantivas.", difficulty: "basic", source: "Sen, A. (1999). Development as Freedom." },
 
-  { id: "q5-3a", moduleId: "m5-3", question: "Ott (2010) encontrou correlação entre direitos humanos e felicidade de:", options: ["r=0.34", "r=0.52", "r=0.69", "r=0.85"], correct: 2, explanation: "Análise de 127 países: r=0.69 entre cumprimento de direitos humanos e felicidade nacional.", difficulty: "intermediate", source: "Ott, J. (2010). Journal of Happiness Studies." },
+  { id: "q5-3a", moduleId: "m5-3", question: "Em 127 países, Ott (2010) encontrou que a felicidade média se associa mais fortemente a qual aspecto do governo?", options: ["Tamanho do governo", "Qualidade técnica do governo (eficácia, Estado de direito, controle da corrupção)", "Número de ministérios", "Gasto militar"], correct: 1, explanation: "A qualidade técnica de governo teve correlação de cerca de 0,75 com a felicidade média; a qualidade democrática também se associou, com peso maior nos países mais ricos. O subtítulo do artigo resume: qualidade vence tamanho.", difficulty: "intermediate", source: "Ott, J.C. (2010). Journal of Happiness Studies, 11(3), 353–368." },
   { id: "q5-3b", moduleId: "m5-3", question: "A Declaração Universal dos Direitos Humanos tem quantos artigos?", options: ["20", "25", "30", "35"], correct: 2, explanation: "A DUDH (1948) contém 30 artigos que estabelecem direitos fundamentais de toda pessoa.", difficulty: "basic", source: "ONU. DUDH (1948)." },
-  { id: "q5-3c", moduleId: "m5-3", question: "Diener & Tov (2007) mostraram que direitos civis correlacionam com satisfação em:", options: ["r=0.34", "r=0.44", "r=0.54", "r=0.64"], correct: 2, explanation: "Direitos civis e políticos correlacionam r=0.54 com satisfação de vida.", difficulty: "advanced", source: "Diener, E. & Tov, W. (2007). Social Indicators Research." },
+  { id: "q5-3c", moduleId: "m5-3", question: "Qual destes NÃO é um dos 6 fatores usados pelo World Happiness Report para explicar diferenças de felicidade entre países?", options: ["Liberdade de escolha", "Apoio social", "Percepção de corrupção", "Tamanho do território"], correct: 3, explanation: "Os 6 fatores são PIB per capita, apoio social, expectativa de vida saudável, liberdade de escolha, generosidade e percepção de corrupção.", difficulty: "advanced", source: "Helliwell, J.F. et al. (2024). World Happiness Report 2024." },
   { id: "q5-3d", moduleId: "m5-3", question: "Qual dos 6 fatores do WHR está relacionado a direitos políticos?", options: ["Generosidade", "Suporte social", "Liberdade de escolha", "PIB per capita"], correct: 2, explanation: "Liberdade de escolha (liberdade civil e política) é um dos 6 fatores que explicam felicidade entre nações.", difficulty: "basic", source: "Helliwell, J.F. (2024). World Happiness Report." },
 
   { id: "q5-4a", moduleId: "m5-4", question: "O FNB do Butão mede quantos domínios?", options: ["5", "7", "9", "12"], correct: 2, explanation: "O FNB mede 9 domínios: bem-estar psicológico, saúde, educação, governança, etc.", difficulty: "basic", source: "Centre for Bhutan & GNH Studies." },
   { id: "q5-4b", moduleId: "m5-4", question: "A Nova Zelândia alocou quanto em saúde mental no Wellbeing Budget?", options: ["NZ$500 milhões", "NZ$1 bilhão", "NZ$1.9 bilhão", "NZ$3 bilhões"], correct: 2, explanation: "O Wellbeing Budget 2019 alocou NZ$1.9 bilhão em saúde mental após análise de prioridades.", difficulty: "intermediate", source: "New Zealand Treasury (2019)." },
-  { id: "q5-4c", moduleId: "m5-4", question: "Quantos anos consecutivos a Finlândia liderou o World Happiness Report?", options: ["3", "5", "7", "9"], correct: 2, explanation: "A Finlândia é #1 no WHR por 7 anos consecutivos (2018-2024).", difficulty: "basic", source: "World Happiness Report (2024)." },
+  { id: "q5-4c", moduleId: "m5-4", question: "Desde que edição do World Happiness Report a Finlândia ocupa o 1º lugar seguidamente?", options: ["2012", "2015", "2018", "2023"], correct: 2, explanation: "A Finlândia lidera o ranking em todas as edições desde 2018.", difficulty: "basic", source: "World Happiness Report (edições 2018 em diante)." },
   { id: "q5-4d", moduleId: "m5-4", question: "WEGo (Wellbeing Economy Governments) inclui quais países?", options: ["EUA, UK, Canadá", "Escócia, NZ, Islândia, País de Gales, Finlândia", "Butão, Índia, Nepal", "Dinamarca, Suécia, Noruega"], correct: 1, explanation: "WEGo: aliança de Escócia, Nova Zelândia, Islândia, País de Gales e Finlândia.", difficulty: "intermediate", source: "WEGo Alliance." },
 
   { id: "q5-5a", moduleId: "m5-5", question: "Wilkinson & Pickett (2009) demonstraram que o principal corrosor do bem-estar social é:", options: ["Pobreza absoluta", "Desigualdade", "Desemprego", "Criminalidade"], correct: 1, explanation: "The Spirit Level: desigualdade — não pobreza absoluta — é a maior corrosora do bem-estar.", difficulty: "basic", source: "Wilkinson, R. & Pickett, K. (2009). The Spirit Level." },
@@ -136,20 +136,20 @@ export const axis5Quiz: QuizQuestion[] = [
 export const axis5Flashcards: Flashcard[] = [
   { moduleId: "m5-1", front: "Pursuit of Happiness (1776)", back: "Thomas Jefferson inscreveu 'Life, Liberty, and the pursuit of Happiness' na Declaração de Independência dos EUA." },
   { moduleId: "m5-1", front: "Resolução ONU 65/309", back: "Resolução de 2011 reconhece felicidade como 'objetivo humano fundamental' e convida nações a medi-la." },
-  { moduleId: "m5-1", front: "PEC da Felicidade (Brasil)", back: "Proposta de emenda constitucional para incluir 'busca da felicidade' no Art. 6° da CF." },
+  { moduleId: "m5-1", front: "PEC da Felicidade (Brasil)", back: "PEC 19/2010, que propunha incluir a 'busca da felicidade' no Art. 6° da CF. Foi arquivada sem aprovação." },
   { moduleId: "m5-1", front: "Buen Vivir / Sumak Kawsay", back: "Conceito andino inscrito na Constituição do Equador (2008): harmonia com natureza e comunidade como direito." },
   { moduleId: "m5-2", front: "Capabilities Approach", back: "Sen & Nussbaum: o Estado deve garantir CAPACIDADES para florescer, não impor felicidade." },
   { moduleId: "m5-2", front: "10 Capacidades de Nussbaum", back: "Vida, Saúde, Integridade, Sentidos/Pensamento, Emoções, Razão Prática, Afiliação, Outras Espécies, Jogo, Controle." },
   { moduleId: "m5-2", front: "Development as Freedom (Sen)", back: "Sen (1999): desenvolvimento é expansão das liberdades substantivas, não crescimento do PIB." },
   { moduleId: "m5-2", front: "Limiar Mínimo", back: "Nussbaum: não basta média alta — CADA pessoa deve ter limiar mínimo de CADA capacidade." },
-  { moduleId: "m5-3", front: "Direitos Humanos e Felicidade r=0.69", back: "Ott (2010): correlação de 0.69 entre cumprimento de direitos humanos e felicidade em 127 países." },
+  { moduleId: "m5-3", front: "Boa governança e felicidade", back: "Ott (2010), 127 países: qualidade técnica de governo correlaciona cerca de 0,75 com a felicidade média." },
   { moduleId: "m5-3", front: "DUDH (1948)", back: "30 artigos da Declaração Universal dos Direitos Humanos criam condições para florescimento." },
   { moduleId: "m5-3", front: "Liberdade e Bem-estar", back: "Helliwell: liberdade de escolha é um dos 6 fatores que explicam 75% da variação de felicidade." },
-  { moduleId: "m5-3", front: "Direitos Civis r=0.54", back: "Diener & Tov (2007): direitos civis e políticos correlacionam r=0.54 com satisfação de vida." },
+  { moduleId: "m5-3", front: "Desenvolvimento como liberdade", back: "Amartya Sen (1999): o desenvolvimento deve ser medido pela expansão das liberdades reais das pessoas, não só pela renda." },
   { moduleId: "m5-4", front: "Wellbeing Budget (NZ)", back: "Nova Zelândia (2019): primeiro orçamento nacional guiado por bem-estar. NZ$1.9 bi em saúde mental." },
-  { moduleId: "m5-4", front: "Finlândia #1 (7 anos)", back: "Finlândia lidera o World Happiness Report por 7 anos consecutivos. Base: educação, saúde universal, confiança." },
+  { moduleId: "m5-4", front: "Finlândia #1 desde 2018", back: "Finlândia lidera o World Happiness Report em todas as edições desde 2018. Base: educação, saúde universal, confiança." },
   { moduleId: "m5-4", front: "WEGo Alliance", back: "Escócia, NZ, Islândia, País de Gales, Finlândia: aliança de governos orientados por bem-estar." },
-  { moduleId: "m5-4", front: "GNH Policy Screening Tool", back: "No Butão, TODA nova política é avaliada pelo impacto no FNB antes de implementação." },
+  { moduleId: "m5-4", front: "GNH Policy Screening Tool", back: "No Butão, propostas de política pública passam por uma triagem de impacto no FNB antes de serem adotadas." },
   { moduleId: "m5-5", front: "The Spirit Level", back: "Wilkinson & Pickett (2009): desigualdade (não pobreza) é a maior corrosora do bem-estar social." },
   { moduleId: "m5-5", front: "Desigualdade afeta TODOS", back: "Em países mais desiguais, até os ricos têm piores indicadores de saúde (Wilkinson)." },
   { moduleId: "m5-5", front: "5x mais homicídios", back: "Países mais desiguais têm 5x mais homicídios que países igualitários (Spirit Level)." },
@@ -168,13 +168,13 @@ export const axis5Scenarios: Scenario[] = [
     { text: "Campanha de comunicação 'Seja feliz'", outcome: "Superficial. Campanhas sem estrutura não mudam condições reais. Nussbaum: capacidades requerem recursos materiais e institucionais, não slogans.", score: "P:3 E:2 R:2 M:3 A:2 V:2", perma: "Ilusão de P sem substância em nenhuma dimensão" },
   ]},
   { id: "s5-3", moduleId: "m5-3", title: "Direitos Humanos e Dados de Felicidade", context: "Um país tem bons indicadores econômicos mas baixa felicidade. Investigação revela: liberdade de expressão e participação política são restringidas.", options: [
-    { text: "Focar apenas em mais crescimento econômico", outcome: "PIB alto não compensa liberdades cerceadas. Ott (2010): r=0.69 entre direitos humanos e felicidade. Sem liberdade, riqueza gera desconfiança.", score: "P:3 E:3 R:2 M:3 A:5 V:3", perma: "Ignora R e M, que requerem liberdade" },
-    { text: "Pressionar por reformas de liberdade civil e participação política", outcome: "Alinhado com evidência! Diener & Tov: direitos civis correlacionam r=0.54 com satisfação. Sen: desenvolvimento é liberdade.", score: "P:8 E:7 R:8 M:9 A:7 V:7", perma: "Ativa M (participação), R (confiança) e P" },
+    { text: "Focar apenas em mais crescimento econômico", outcome: "PIB alto não compensa liberdades cerceadas. Ott (2010): qualidade de governo é um dos correlatos mais fortes da felicidade das nações.", score: "P:3 E:3 R:2 M:3 A:5 V:3", perma: "Ignora R e M, que requerem liberdade" },
+    { text: "Pressionar por reformas de liberdade civil e participação política", outcome: "Alinhado com evidência! Ott (2010): a qualidade democrática associa-se à felicidade, sobretudo em países mais ricos. Sen: desenvolvimento é liberdade.", score: "P:8 E:7 R:8 M:9 A:7 V:7", perma: "Ativa M (participação), R (confiança) e P" },
     { text: "Implementar apenas programas de bem-estar sem mudanças políticas", outcome: "Programas de bem-estar em contextos autoritários são 'maquiagem'. Helliwell: confiança institucional requer liberdade e transparência.", score: "P:4 E:4 R:3 M:3 A:4 V:5", perma: "V pode melhorar mas R e M permanecem bloqueados" },
   ]},
   { id: "s5-4", moduleId: "m5-4", title: "Criando o Wellbeing Budget", context: "Seu país vai implementar um Wellbeing Budget inspirado na Nova Zelândia. Como definir as prioridades?", options: [
     { text: "Usar apenas PIB e indicadores econômicos tradicionais", outcome: "Contradiz o próprio conceito de Wellbeing Budget. O objetivo é ir ALÉM do PIB.", score: "P:2 E:2 R:2 M:2 A:4 V:2", perma: "Não ativa nenhuma dimensão PERMA+V adequadamente" },
-    { text: "Consultar cidadãos sobre prioridades de bem-estar + medir com framework multidimensional (OCDE/FNB)", outcome: "Modelo NZ! Participação cidadã + dados multidimensionais revelam necessidades reais. NZ descobriu que saúde mental era prioridade #1.", score: "P:8 E:8 R:9 M:9 A:8 V:8", perma: "R (participação) e M (propósito público) maximizados" },
+    { text: "Consultar cidadãos sobre prioridades de bem-estar + medir com framework multidimensional (OCDE/FNB)", outcome: "Modelo NZ! Participação cidadã + dados multidimensionais revelam necessidades reais. A NZ colocou a saúde mental entre as prioridades do orçamento.", score: "P:8 E:8 R:9 M:9 A:8 V:8", perma: "R (participação) e M (propósito público) maximizados" },
     { text: "Copiar exatamente as prioridades da Nova Zelândia", outcome: "Cada país tem contexto único. O PROCESSO de consulta é tão importante quanto as prioridades resultantes.", score: "P:5 E:4 R:4 M:5 A:5 V:5", perma: "Razoável mas perde R (participação cidadã)" },
   ]},
   { id: "s5-5", moduleId: "m5-5", title: "Desigualdade e Felicidade Corporativa", context: "Uma empresa com alta desigualdade salarial (CEO ganha 300x o operário) implementa programa de felicidade. O que deve priorizar?", options: [
@@ -194,7 +194,7 @@ export const axis5Debates: Debate[] = [
     { side: "Relativas", argument: "Imposição de valores ocidentais como 'universais' é neocolonialismo intelectual. Cada cultura tem sua concepção de boa vida. 'Jogo' e 'recreação' podem ser conceitos ocidentais." },
   ], synthesis: "Nussbaum defende 'universalismo sensível': as capacidades são universais, mas sua IMPLEMENTAÇÃO deve ser contextualizada culturalmente. O limiar mínimo é inegociável (dignidade); acima dele, há espaço para diversidade cultural." },
   { id: "d5-3", moduleId: "m5-3", topic: "Medir felicidade: avanço ou armadilha?", context: "Governos que medem felicidade ganham ferramenta poderosa — mas também um instrumento de controle.", positions: [
-    { side: "Avanço", argument: "O que não se mede, não se melhora. Helliwell: dados de felicidade revelam necessidades invisíveis ao PIB. NZ descobriu prioridade em saúde mental via Wellbeing Budget." },
+    { side: "Avanço", argument: "O que não se mede, não se melhora. Helliwell: dados de felicidade revelam necessidades invisíveis ao PIB. A NZ priorizou saúde mental no Wellbeing Budget." },
     { side: "Armadilha", argument: "Davies ('The Happiness Industry', 2015): medir felicidade pode ser usado para controle social. Governos autoritários podem manipular dados. Reduzir felicidade a números é perder o essencial." },
   ], synthesis: "A medição é necessária para políticas baseadas em evidência, mas deve ser: (1) complementar a indicadores objetivos, (2) transparente metodologicamente, (3) usada para empoderar cidadãos, não controlá-los. O framework deve combinar dados quantitativos (WHR) com qualitativos (narrativas)." },
   { id: "d5-4", moduleId: "m5-4", topic: "FNB do Butão: modelo ou exceção?", context: "O Butão é frequentemente citado como modelo, mas também tem pobreza e problemas sociais.", positions: [
@@ -210,7 +210,7 @@ export const axis5Debates: Debate[] = [
 export const axis5Poems: Poem[] = [
   { moduleId: "m5-1", title: "A Constituição da Alma", author: "Comitê Pedagógico IBC", verses: ["Jefferson escreveu com pena de águia:", "A busca da felicidade não é mágoa,", "É direito inalienável, gravado em pedra,", "Que nem rei nem tirania pode impedir.", "", "Do Butão ao Equador, de Tóquio a Brasília,", "A felicidade sai da periferia", "E entra na Constituição como semente:", "Direito de florescer para toda gente."], reflection: "Se você pudesse acrescentar um artigo à Constituição sobre felicidade, o que ele diria?", concept: "Felicidade como Direito Constitucional" },
   { moduleId: "m5-2", title: "Dez Capacidades", author: "Comitê Pedagógico IBC", verses: ["Nussbaum não pergunta 'és feliz?'", "Pergunta 'podes ser?' — sutil matiz.", "Dez capacidades como dez portais:", "Vida, saúde, sentidos — e muito mais.", "", "O limiar que ninguém deve cruzar", "Para baixo — esse é o lugar", "Onde o Estado falha em sua missão:", "Garantir a cada alma sua porção."], reflection: "Qual das 10 Capacidades de Nussbaum está mais garantida na sua vida? E qual está mais vulnerável?", concept: "Capabilities Approach (Nussbaum, 2011)" },
-  { moduleId: "m5-3", title: "Zero Vírgula Sessenta e Nove", author: "Comitê Pedagógico IBC", verses: ["Zero vírgula sessenta e nove — o número", "Que liga direitos humanos ao rumor", "Da felicidade que em cento e vinte e sete nações", "Confirma: justiça e alegria são irmãs-gêmeas.", "", "Onde há liberdade, há riso.", "Onde há dignidade, há paraíso.", "A DUDH não fala em felicidade —", "Mas cria o chão para ela, com verdade."], reflection: "Como o cumprimento de direitos humanos no seu país impacta diretamente sua capacidade de florescer?", concept: "Direitos Humanos e Felicidade (Ott, 2010)" },
+  { moduleId: "m5-3", title: "Governo que Cuida", author: "Comitê Pedagógico IBC", verses: ["Ott mediu em cento e vinte e sete nações", "O laço entre governo e corações:", "Onde o Estado é justo e eficaz,", "A vida tende a ser mais feliz e em paz.", "", "Onde há liberdade, há riso.", "Onde há dignidade, há paraíso.", "A DUDH não fala em felicidade —", "Mas cria o chão para ela, com verdade."], reflection: "Como o cumprimento de direitos humanos no seu país impacta diretamente sua capacidade de florescer?", concept: "Direitos Humanos e Felicidade (Ott, 2010)" },
   { moduleId: "m5-4", title: "Orçamento do Coração", author: "Comitê Pedagógico IBC", verses: ["Em Wellington, uma primeira-ministra ousada", "Perguntou: 'O que importa?' — e a resposta calada", "Não foi PIB, não foi taxa, não foi dado frio —", "Foi saúde da mente, contra o vazio.", "", "Um bilhão e novecentos, investidos", "Na alma de um povo comovido.", "O Wellbeing Budget provou ao mundo:", "O orçamento que cura é o mais profundo."], reflection: "Se seu município criasse um 'orçamento de bem-estar', qual seria a prioridade #1 para sua comunidade?", concept: "Wellbeing Budget (Nova Zelândia, 2019)" },
   { moduleId: "m5-5", title: "O Nível do Espírito", author: "Comitê Pedagógico IBC", verses: ["Wilkinson mediu o que ninguém queria ver:", "Não é a pobreza que faz sofrer —", "É a distância entre o chão e o teto,", "O abismo que faz do vizinho um inimigo secreto.", "", "Cinco vezes mais morte onde há mais fenda,", "Seis vezes mais prisão onde a conta assenda.", "Mas a cura é simples, embora radical:", "Igualdade faz bem — a todos, sem igual."], reflection: "Como a desigualdade no seu contexto afeta seu próprio bem-estar, mesmo que você não esteja na base da pirâmide?", concept: "The Spirit Level (Wilkinson & Pickett, 2009)" },
 ];
@@ -219,19 +219,18 @@ export const axis5Videos: Video[] = [
   { moduleId: "m5-1", title: "What Makes a Good Life?", speaker: "Robert Waldinger", platform: "TED", duration: "13 min", url: "https://www.ted.com/talks/robert_waldinger_what_makes_a_good_life_lessons_from_the_longest_study_on_happiness", topic: "Relacionamentos e felicidade", relevance: "O diretor do Estudo de Harvard mostra que relacionamentos são o maior preditor de felicidade — base para direitos" },
   { moduleId: "m5-2", title: "Human Rights", speaker: "Martha Nussbaum", platform: "YouTube", duration: "20 min", url: "https://www.youtube.com/watch?v=Qk9UrGqYXiI", topic: "Capabilities Approach", relevance: "Nussbaum explica as 10 Capacidades Centrais como fundamento para justiça e florescimento" },
   { moduleId: "m5-3", title: "Does the World Need the UN Universal Declaration of Human Rights?", speaker: "Eleanor Roosevelt Institute", platform: "YouTube", duration: "10 min", url: "https://www.youtube.com/watch?v=5RR4VXNX3jA", topic: "DUDH e bem-estar", relevance: "Como os 30 artigos da DUDH criam condições estruturais para o florescimento humano" },
-  { moduleId: "m5-4", title: "Gross National Happiness", speaker: "Tshering Tobgay", platform: "TED", duration: "19 min", url: "https://www.ted.com/talks/tshering_tobgay_this_country_isn_t_just_carbon_neutral_it_s_carbon_negative", topic: "FNB do Butão", relevance: "O ex-primeiro-ministro do Butão explica como o FNB guia políticas públicas reais" },
+  { moduleId: "m5-4", title: "This country isn't just carbon neutral — it's carbon negative", speaker: "Tshering Tobgay", platform: "TED", duration: "19 min", url: "https://www.ted.com/talks/tshering_tobgay_this_country_isn_t_just_carbon_neutral_it_s_carbon_negative", topic: "FNB do Butão", relevance: "O ex-primeiro-ministro do Butão explica como o FNB guia políticas públicas reais" },
   { moduleId: "m5-5", title: "How Economic Inequality Harms Societies", speaker: "Richard Wilkinson", platform: "TED", duration: "17 min", url: "https://www.ted.com/talks/richard_wilkinson_how_economic_inequality_harms_societies", topic: "Desigualdade e bem-estar", relevance: "Wilkinson demonstra com dados que desigualdade prejudica TODOS, inclusive os mais ricos" },
 ];
 
 export const axis5Evidences: Evidence[] = [
-  { moduleId: "m5-1", title: "Constituições com 'felicidade'", stat: "15+", source: "Comparative Constitutions Project", institution: "Various", detail: "Mais de 15 constituições nacionais mencionam felicidade ou bem-estar como direito ou objetivo.", category: "Jurídico" },
+  { moduleId: "m5-1", title: "Felicidade na Constituição do Japão", stat: "Art. 13", source: "Constituição do Japão (1947)", institution: "Governo do Japão", detail: "O Art. 13 garante o direito à vida, à liberdade e à busca da felicidade, desde que não contrarie o bem-estar público.", category: "Jurídico" },
   { moduleId: "m5-1", title: "Resolução ONU sobre felicidade", stat: "2011", source: "UN Resolution 65/309", institution: "United Nations", detail: "Resolução reconhece felicidade como 'objetivo humano fundamental' e convida nações a medi-la.", category: "Política" },
   { moduleId: "m5-2", title: "10 Capacidades de Nussbaum", stat: "10", source: "Nussbaum (2011)", institution: "University of Chicago", detail: "10 Capacidades Centrais que o Estado deve garantir como limiar mínimo para florescimento.", category: "Filosofia" },
   { moduleId: "m5-2", title: "Development as Freedom", stat: "1998", source: "Amartya Sen", institution: "Harvard/Cambridge", detail: "Nobel de Economia por demonstrar que desenvolvimento é expansão de liberdades, não crescimento do PIB.", category: "Economia" },
-  { moduleId: "m5-3", title: "Direitos humanos e felicidade", stat: "r=0.69", source: "Ott (2010)", institution: "Erasmus University", detail: "127 países: correlação de 0.69 entre cumprimento de direitos humanos e felicidade nacional.", category: "Política" },
-  { moduleId: "m5-3", title: "Direitos civis e satisfação", stat: "r=0.54", source: "Diener & Tov (2007)", institution: "University of Illinois", detail: "Direitos civis e políticos correlacionam r=0.54 com satisfação de vida.", category: "Psicologia" },
+  { moduleId: "m5-3", title: "Boa governança e felicidade", stat: "r≈0.75", source: "Ott (2010)", institution: "Erasmus University (Journal of Happiness Studies)", detail: "127 países: a qualidade técnica de governo correlaciona cerca de 0,75 com a felicidade média; a qualidade democrática também se associa.", category: "Política" },
   { moduleId: "m5-4", title: "Wellbeing Budget NZ", stat: "NZ$1.9B", source: "New Zealand Treasury (2019)", institution: "Government of New Zealand", detail: "Primeiro orçamento guiado por bem-estar alocou NZ$1.9 bilhão em saúde mental.", category: "Política" },
-  { moduleId: "m5-4", title: "Finlândia #1 por 7 anos", stat: "7 anos", source: "World Happiness Report", institution: "Oxford Wellbeing Research Centre", detail: "Finlândia lidera o ranking mundial de felicidade por 7 anos consecutivos (2018-2024).", category: "Ranking" },
+  { moduleId: "m5-4", title: "Finlândia #1 desde 2018", stat: "1º lugar", source: "World Happiness Report", institution: "Oxford Wellbeing Research Centre", detail: "A Finlândia lidera o ranking mundial de felicidade em todas as edições desde 2018.", category: "Ranking" },
   { moduleId: "m5-5", title: "Desigualdade e homicídios", stat: "5x", source: "Wilkinson & Pickett (2009)", institution: "University of York", detail: "Países mais desiguais têm 5x mais homicídios, 6x mais encarceramento.", category: "Sociologia" },
   { moduleId: "m5-5", title: "Desigualdade de felicidade", stat: "Melhor preditor", source: "Helliwell (2024)", institution: "University of British Columbia", detail: "Desigualdade de felicidade (não renda) é o melhor preditor de insatisfação social.", category: "Economia" },
 ];

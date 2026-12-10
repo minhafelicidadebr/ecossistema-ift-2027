@@ -83,34 +83,34 @@ const BENEFIT_METRICS: readonly BenefitMetric[] = [
   {
     id: "productivity",
     prefix: "+",
-    end: 21,
+    end: 18,
     suffix: "%",
-    label: "Produtividade",
+    label: "Produtividade (vendas)",
     petal: "cyan",
     icon: TrendingUp,
   },
   {
-    id: "adaptability",
+    id: "profitability",
     prefix: "+",
-    end: 45,
+    end: 23,
     suffix: "%",
-    label: "Adaptabilidade à mudança",
+    label: "Lucratividade",
     petal: "green",
     icon: Zap,
   },
   {
-    id: "innovation",
-    prefix: "+",
-    end: 300,
+    id: "quality",
+    prefix: "-",
+    end: 32,
     suffix: "%",
-    label: "Inovação",
+    label: "Defeitos de qualidade",
     petal: "sun",
     icon: Rocket,
   },
   {
     id: "absenteeism",
     prefix: "-",
-    end: 37,
+    end: 78,
     suffix: "%",
     label: "Absenteísmo",
     petal: "cyan",
@@ -119,29 +119,29 @@ const BENEFIT_METRICS: readonly BenefitMetric[] = [
   {
     id: "accidents",
     prefix: "-",
-    end: 48,
+    end: 63,
     suffix: "%",
-    label: "Acidentes de trabalho",
+    label: "Incidentes de segurança",
     petal: "green",
     icon: ShieldCheck,
   },
   {
     id: "turnover",
     prefix: "-",
-    end: 59,
+    end: 51,
     suffix: "%",
-    label: "Probabilidade de deixar a empresa",
+    label: "Rotatividade (organizações de baixa rotatividade; -21% nas de alta)",
     petal: "cyan",
     icon: LogOut,
   },
   {
-    id: "burnout",
-    prefix: "",
-    end: 4,
-    suffix: "x menor",
-    label: "Probabilidade de burnout",
+    id: "wellbeing",
+    prefix: "+",
+    end: 70,
+    suffix: "%",
+    label: "Colaboradores prosperando (bem-estar)",
     sublabel:
-      "Culturas que cultivam bem-estar sustentam alta performance com saúde emocional e segurança psicológica.",
+      "Equipes no quartil superior de engajamento, comparadas às do quartil inferior. Associação observada, não garantia de resultado.",
     petal: "sun",
     icon: Flame,
     featured: true,
@@ -427,8 +427,8 @@ export default function ImpactComparisonSection() {
                 </h3>
               </div>
               <p className="font-ui text-xs text-[#64748B] dark:text-slate-400">
-                Síntese divulgada por Delivering Happiness, com referências a pesquisas de Gallup,
-                Shawn Achor (Harvard) e Martin Seligman (UPenn).
+                Equipes no quartil superior de engajamento vs. quartil inferior — Gallup, meta-análise
+                Q12 (11ª ed., 2024). São associações, não efeito garantido de um programa.
               </p>
             </div>
 
