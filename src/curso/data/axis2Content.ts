@@ -1,5 +1,5 @@
 // Eixo 2: A Ciência da Felicidade como Vetor do Desenvolvimento Sustentável
-// Protocolo anti-alucinação: todas as referências são verificáveis
+// Referências revisadas em auditoria de fontes (dez/2026). Números sem fonte primária localizada foram retirados.
 
 import type { ModuleContent, QuizQuestion, Flashcard, Scenario, Debate, Poem, Video, Evidence, TrailStep } from "./axis1Content.ts";
 
@@ -9,19 +9,18 @@ export const axis2Modules: ModuleContent[] = [
     title: "Bem-estar Humano e os 17 ODS",
     subtitle: "O nexo entre felicidade e sustentabilidade global",
     icon: "🌍",
-    content: `A **Agenda 2030 da ONU** (2015) estabeleceu 17 Objetivos de Desenvolvimento Sustentável (ODS), e pesquisas recentes demonstram correlações robustas entre bem-estar subjetivo e progresso sustentável.
+    content: `A **Agenda 2030 da ONU** (2015) estabeleceu 17 Objetivos de Desenvolvimento Sustentável (ODS), e pesquisas recentes mostram associações entre bem-estar subjetivo e progresso sustentável.
 
 **Jeffrey Sachs** (Columbia University), co-editor do World Happiness Report, argumenta que nações com maiores índices de felicidade tendem a ter melhor desempenho nos ODS.
 
-Correlações-chave identificadas:
-• **ODS 3 (Saúde)** — Países com maior bem-estar têm expectativa de vida 7-10 anos maior (Steptoe, 2019)
-• **ODS 4 (Educação)** — Alunos felizes têm desempenho acadêmico 12% superior (Suldo et al., 2011)
-• **ODS 8 (Trabalho Decente)** — Trabalhadores satisfeitos são 21% mais produtivos (Gallup, 2023)
-• **ODS 10 (Redução das Desigualdades)** — Desigualdade de renda explica 40% da variação de felicidade entre nações (Helliwell, 2024)
-• **ODS 16 (Paz e Justiça)** — Confiança institucional correlaciona 0.78 com bem-estar nacional (Inglehart, 2018)`,
-    keyInsight: "O World Happiness Report 2024 demonstrou que os 20 países mais felizes do mundo também estão entre os 30 melhores no Índice de Desenvolvimento Sustentável.",
+Associações documentadas (em sua maioria observacionais, o que não prova causa e efeito):
+• **ODS 3 (Saúde)** — Bem-estar subjetivo associa-se a menor mortalidade e maior longevidade em coortes de longo prazo (Steptoe, 2019, *Annual Review of Public Health*)
+• **ODS 8 (Trabalho Decente)** — Unidades no quartil superior de engajamento têm, em média, 18% mais produtividade em vendas e 23% mais lucratividade que as do quartil inferior (Gallup, meta-análise Q12, 11ª ed., 2024)
+• **ODS 10 (Redução das Desigualdades)** — Países com menor desigualdade na distribuição da felicidade tendem a ter médias de bem-estar mais altas (Goff, Helliwell & Mayraz, 2018)
+• **ODS 16 (Paz e Justiça)** — A qualidade de governo associa-se fortemente à felicidade média dos países (Ott, 2010, *Journal of Happiness Studies*)`,
+    keyInsight: "De Neve & Sachs (2020, Scientific Reports) encontraram associação positiva entre desempenho nos ODS e bem-estar médio dos países, com uma ressalva importante: os ODS de consumo responsável (12) e clima (13) tendem a andar na direção contrária da felicidade atual. Conciliar os dois é o desafio.",
     scientist: "Jeffrey Sachs",
-    reference: "Sachs, J.D. (2024). World Happiness Report 2024. Wellbeing Research Centre, Oxford."
+    reference: "De Neve, J.-E. & Sachs, J.D. (2020). The SDGs and human well-being: a global analysis of synergies, trade-offs, and regional differences. Scientific Reports, 10, 15113."
   },
   {
     id: "m2-2",
@@ -33,12 +32,13 @@ Correlações-chave identificadas:
 **Evidências-chave:**
 
 • **White et al. (2019)** — Estudo com 20.000 participantes no UK mostrou que 120 minutos/semana na natureza é o limiar para benefícios significativos em saúde e bem-estar
-• **Bratman et al. (2019)** — Meta-análise de 143 estudos: contato com natureza reduz cortisol em 21%, pressão arterial em 5% e ansiedade em 28%
+• **Twohig-Bennett & Jones (2018)** — Meta-análise de 143 estudos: maior exposição a áreas verdes associou-se a menor cortisol salivar, menor frequência cardíaca e menor pressão diastólica (estudos em sua maioria observacionais)
+• **Bratman et al. (2019, *Science Advances*)** — Revisão de consenso: o contato com a natureza associa-se a mais bem-estar e melhor funcionamento cognitivo
 • **ODS 15 (Vida Terrestre)** — Biodiversidade correlaciona positivamente com bem-estar comunitário (Methorst et al., 2021)
-• **Shinrin-yoku (Banho de Floresta)** — Li (2010) demonstrou que 2h em floresta aumenta células NK em 50%, com efeitos durando 30 dias
+• **Shinrin-yoku (Banho de Floresta)** — Li (2010) relatou aumento da atividade de células NK após viagens de 2 a 3 dias em floresta, com efeito que persistiu por dias após a viagem (estudos pequenos, de 12 a 13 participantes)
 
 **Prescrição Verde (Green Prescription):**
-Programas como o neozelandês "Green Prescription" prescrevem atividade física na natureza, reduzindo custos de saúde em AU$1.000/pessoa/ano.`,
+Programas como o neozelandês "Green Prescription" encaminham pacientes da atenção primária para atividade física acompanhada, muitas vezes ao ar livre.`,
     keyInsight: "120 minutos semanais na natureza é o 'ponto de virada' para benefícios mensuráveis em saúde mental e bem-estar, segundo o maior estudo já realizado sobre o tema.",
     scientist: "Mathew P. White",
     reference: "White, M.P. et al. (2019). Spending at least 120 minutes a week in nature. Scientific Reports, 9(1)."
@@ -62,7 +62,7 @@ A **Ellen MacArthur Foundation** demonstra que a transição para economia circu
 
 **ODS 12 (Consumo Responsável) e Atualização Renda × Bem-Estar (PAA v4.0):**
 Kahneman & Deaton (2010) sugeriram inicialmente um platô emocional perto de ~US$ 75.000/ano, mas a **colaboração adversarial de Killingsworth, Kahneman & Mellers (2023, *PNAS*)** demonstrou que o bem-estar emocional continua subindo com a renda para a maioria das pessoas (~80%), estabilizando-se perto de ~US$ 100.000 apenas para a parcela menos feliz (~15–20%).`,
-    keyInsight: "O paradoxo de Easterlin (1974) revelou que, após certo limiar, crescimento econômico não gera mais felicidade — validando a necessidade de métricas além do PIB.",
+    keyInsight: "O paradoxo de Easterlin (1974) sugeriu que, no longo prazo, o crescimento da renda nacional não vem acompanhado de felicidade média proporcionalmente maior. O achado segue em debate (Stevenson & Wolfers, 2008, encontraram relação positiva entre renda e satisfação de vida), mas reforça a necessidade de métricas além do PIB.",
     scientist: "Richard Easterlin",
     reference: "Easterlin, R.A. (1974). Does Economic Growth Improve the Human Lot? Nations and Households in Economic Growth."
   },
@@ -75,18 +75,18 @@ Kahneman & Deaton (2010) sugeriram inicialmente um platô emocional perto de ~US
 
 **Princípios do Urbanismo Feliz:**
 
-1. **Mobilidade Ativa** — Cidades com infraestrutura cicloviária têm moradores 25% mais felizes (Olsson et al., 2013)
-2. **Espaços Públicos de Convivência** — Praças e parques aumentam capital social em 34% (Leyden, 2003)
-3. **Densidade Humana vs. Isolamento** — Subúrbios espalhados correlacionam com +33% depressão (Sturm & Cohen, 2004)
-4. **Acesso à Natureza Urbana** — ODS 11 (Cidades Sustentáveis): áreas verdes reduzem mortalidade em 12% (Gascon et al., 2016)
+1. **Mobilidade Ativa** — Quem vai ao trabalho a pé ou de bicicleta tende a relatar mais satisfação com o trajeto do que quem usa carro ou transporte público (Olsson et al., 2013, estudo sueco)
+2. **Espaços Públicos de Convivência** — Bairros caminháveis e de uso misto associam-se a mais capital social: conhecer vizinhos, confiar e participar (Leyden, 2003)
+3. **Espraiamento vs. Compacidade** — O espraiamento urbano associou-se a mais doenças crônicas, embora não a pior saúde mental (Sturm & Cohen, 2004)
+4. **Acesso à Natureza Urbana** — ODS 11 (Cidades Sustentáveis): mais verde residencial associou-se a mortalidade por todas as causas cerca de 8% menor (risco relativo ≈ 0,92; Gascon et al., 2016, meta-análise de estudos observacionais)
 
 **Casos de Referência:**
-• **Copenhague** — Investiu 25% do orçamento em infraestrutura cicloviária; 96% dos residentes reportam alta satisfação
-• **Medellín** — Transformação social via urbanismo: teleféricos em favelas reduziram homicídios em 66%
-• **Singapura** — "Cidade em um Jardim": 47% de cobertura verde, consistentemente top 10 em satisfação de vida
+• **Copenhague** — Referência mundial em infraestrutura cicloviária, com metas e contagens públicas no seu "Bicycle Account"
+• **Medellín** — Urbanismo social: nos bairros que receberam teleféricos (Metrocable), a queda de homicídios foi 66% maior do que em bairros de comparação (Cerdá et al., 2012)
+• **Singapura** — "Cidade em um Jardim": política de longo prazo de verde urbano integrado ao planejamento
 
 **ODS 11:** Cidades e Comunidades Sustentáveis — até 2030, garantir acesso a espaços seguros, inclusivos e verdes.`,
-    keyInsight: "O tempo de deslocamento é o fator que mais corrói a felicidade diária: cada 10 minutos extras no trânsito reduz satisfação de vida equivalente a uma redução de 19% na renda.",
+    keyInsight: "Stutzer & Frey (2008) descreveram o 'paradoxo do deslocamento': quem gasta mais tempo no trajeto relata menor satisfação de vida, e essa perda não é compensada por salário ou moradia melhores.",
     scientist: "Charles Montgomery",
     reference: "Montgomery, C. (2013). Happy City: Transforming Our Lives Through Urban Design. Farrar, Straus and Giroux."
   },
@@ -100,7 +100,7 @@ Kahneman & Deaton (2010) sugeriram inicialmente um platô emocional perto de ~US
 **Impactos Documentados:**
 
 • **Eco-ansiedade** — Hickman et al. (2021): 75% dos jovens (16-25 anos) em 10 países reportam que o futuro é "assustador" devido ao clima
-• **Calor extremo** — Burke et al. (2018): cada 1°C acima da média aumenta conflitos interpessoais em 2.4% e suicídio em 0.7%
+• **Calor extremo** — Burke et al. (2018): cada 1°C a mais na temperatura média mensal elevou a taxa de suicídio em 0,7% nos EUA e 2,1% no México; Hsiang, Burke & Miguel (2013) estimaram cerca de 4% mais violência interpessoal por desvio-padrão de aumento de temperatura
 • **Desastres naturais** — IPCC (2022): 3.3-3.6 bilhões de pessoas vivem em áreas altamente vulneráveis
 • **Migração climática** — Banco Mundial (2021): até 216 milhões de migrantes climáticos internos até 2050
 
@@ -121,8 +121,8 @@ O Acordo de Paris (2015) e o conceito de "bem-estar planetário" integram saúde
 // ===== QUIZ =====
 export const axis2Quiz: QuizQuestion[] = [
   { id: "q2-1a", moduleId: "m2-1", question: "Quantos Objetivos de Desenvolvimento Sustentável foram definidos pela Agenda 2030 da ONU?", options: ["8", "12", "17", "21"], correct: 2, explanation: "A Agenda 2030, adotada em 2015, definiu 17 ODS para transformar o mundo até 2030.", difficulty: "basic", source: "ONU. Agenda 2030 para o Desenvolvimento Sustentável (2015)." },
-  { id: "q2-1b", moduleId: "m2-1", question: "Segundo Gallup (2023), trabalhadores satisfeitos são quanto mais produtivos?", options: ["10%", "15%", "21%", "35%"], correct: 2, explanation: "O relatório Gallup State of the Global Workplace 2023 demonstrou 21% mais produtividade em equipes engajadas.", difficulty: "intermediate", source: "Gallup (2023). State of the Global Workplace." },
-  { id: "q2-1c", moduleId: "m2-1", question: "A correlação entre confiança institucional e bem-estar nacional é de:", options: ["0.34", "0.52", "0.78", "0.91"], correct: 2, explanation: "Inglehart (2018) encontrou correlação de 0.78 entre confiança nas instituições e bem-estar nacional.", difficulty: "advanced", source: "Inglehart, R. (2018). Cultural Evolution. Cambridge University Press." },
+  { id: "q2-1b", moduleId: "m2-1", question: "Na meta-análise Q12 da Gallup (2024), quanto mais lucrativas eram as unidades do quartil superior de engajamento, em relação às do quartil inferior?", options: ["5%", "10%", "23%", "50%"], correct: 2, explanation: "A 11ª edição da meta-análise Q12 (Gallup, 2024) encontrou, em média, 23% mais lucratividade e 18% mais produtividade em vendas no quartil superior de engajamento. É uma associação, não prova de causa.", difficulty: "intermediate", source: "Gallup (2024). The Relationship Between Engagement at Work and Organizational Outcomes. Q12 Meta-Analysis, 11th ed." },
+  { id: "q2-1c", moduleId: "m2-1", question: "Quantos fatores o World Happiness Report usa para explicar as diferenças de satisfação de vida entre países?", options: ["3", "6", "10", "17"], correct: 1, explanation: "PIB per capita, apoio social, expectativa de vida saudável, liberdade de escolha, generosidade e percepção de corrupção: juntos explicam cerca de três quartos da variação entre países.", difficulty: "advanced", source: "Helliwell, J.F. et al. (2024). World Happiness Report 2024, cap. 2." },
   { id: "q2-1d", moduleId: "m2-1", question: "Jeffrey Sachs é co-editor de qual publicação global sobre felicidade?", options: ["OECD Better Life Index", "World Happiness Report", "Human Development Report", "Global Wellness Index"], correct: 1, explanation: "Jeffrey Sachs (Columbia University) é co-editor do World Happiness Report desde sua primeira edição em 2012.", difficulty: "basic", source: "Sachs, J.D. (2024). World Happiness Report." },
 
   { id: "q2-2a", moduleId: "m2-2", question: "Quantos minutos semanais na natureza são necessários para benefícios significativos segundo White et al. (2019)?", options: ["30 min", "60 min", "120 min", "180 min"], correct: 2, explanation: "O estudo com 20.000 participantes identificou 120 minutos semanais como limiar para benefícios em saúde e bem-estar.", difficulty: "basic", source: "White, M.P. et al. (2019). Scientific Reports, 9(1)." },
@@ -133,15 +133,15 @@ export const axis2Quiz: QuizQuestion[] = [
   { id: "q2-3a", moduleId: "m2-3", question: "O conceito de Felicidade Nacional Bruta (FNB) foi criado em que país?", options: ["Dinamarca", "Finlândia", "Butão", "Noruega"], correct: 2, explanation: "O Butão, sob o Rei Jigme Singye Wangchuck, criou o FNB em 1972 como alternativa ao PIB.", difficulty: "basic", source: "Centre for Bhutan & GNH Studies." },
   { id: "q2-3b", moduleId: "m2-3", question: "O que a colaboração adversarial Killingsworth, Kahneman & Mellers (2023, PNAS) concluiu ao revisar o antigo limiar de US$ 75.000?", options: ["Dinheiro nunca aumenta bem-estar", "O bem-estar emocional continua subindo além de US$ 75k para a maioria (~80%), com platô apenas no grupo menos feliz (~15–20%)", "A felicidade cai drasticamente acima de US$ 75k", "Renda explica 100% da felicidade humana"], correct: 1, explanation: "A reconciliação de 2023 atualizou Kahneman & Deaton (2010): para a maioria das pessoas a felicidade emocional segue crescendo com a renda (em escala logarítmica), enquanto o platô ocorre principalmente no quintil de maior sofrimento basal.", difficulty: "intermediate", source: "Killingsworth, M.A., Kahneman, D. & Mellers, B. (2023). PNAS, 120(10)." },
   { id: "q2-3c", moduleId: "m2-3", question: "O Better Life Index da OCDE mede quantas dimensões?", options: ["8", "11", "15", "17"], correct: 1, explanation: "O Better Life Index (2011) mede 11 dimensões: habitação, renda, emprego, comunidade, educação, meio ambiente, engajamento cívico, saúde, satisfação, segurança e equilíbrio trabalho-vida.", difficulty: "intermediate", source: "OECD (2011). Better Life Index." },
-  { id: "q2-3d", moduleId: "m2-3", question: "O Paradoxo de Easterlin (1974) revelou que:", options: ["Países ricos são sempre mais felizes", "Crescimento econômico gera felicidade infinitamente", "Após certo limiar, crescimento econômico não gera mais felicidade", "Dinheiro é irrelevante para felicidade"], correct: 2, explanation: "Easterlin mostrou que, após necessidades básicas atendidas, mais crescimento econômico não se traduz em mais felicidade.", difficulty: "basic", source: "Easterlin, R.A. (1974). Nations and Households in Economic Growth." },
+  { id: "q2-3d", moduleId: "m2-3", question: "O Paradoxo de Easterlin (1974) revelou que:", options: ["Países ricos são sempre mais felizes", "Crescimento econômico gera felicidade infinitamente", "Após certo limiar, crescimento econômico não gera mais felicidade", "Dinheiro é irrelevante para felicidade"], correct: 2, explanation: "Easterlin observou que, no longo prazo, mais crescimento econômico não se traduziu em felicidade média proporcionalmente maior. O achado segue debatido (Stevenson & Wolfers, 2008).", difficulty: "basic", source: "Easterlin, R.A. (1974). Nations and Households in Economic Growth." },
 
-  { id: "q2-4a", moduleId: "m2-4", question: "Segundo Montgomery (2013), cada 10 minutos extras no trânsito equivale a qual redução na satisfação de vida?", options: ["5%", "10%", "19%", "25%"], correct: 2, explanation: "O tempo de deslocamento é o fator que mais corrói a felicidade diária: 10 min extras equivalem a -19% na renda percebida.", difficulty: "intermediate", source: "Montgomery, C. (2013). Happy City. Farrar, Straus and Giroux." },
-  { id: "q2-4b", moduleId: "m2-4", question: "Copenhague investe quanto do orçamento em infraestrutura cicloviária?", options: ["10%", "15%", "20%", "25%"], correct: 3, explanation: "Copenhague investe 25% do orçamento de transporte em ciclovias, com 96% dos residentes reportando alta satisfação.", difficulty: "intermediate", source: "City of Copenhagen. Bicycle Strategy 2025." },
-  { id: "q2-4c", moduleId: "m2-4", question: "Gascon et al. (2016) demonstraram que áreas verdes urbanas reduzem mortalidade em:", options: ["5%", "8%", "12%", "15%"], correct: 2, explanation: "A meta-análise mostrou que residir perto de áreas verdes reduz mortalidade por todas as causas em 12%.", difficulty: "advanced", source: "Gascon, M. et al. (2016). Environment International." },
-  { id: "q2-4d", moduleId: "m2-4", question: "Medellín reduziu homicídios em quanto com urbanismo social?", options: ["33%", "50%", "66%", "80%"], correct: 2, explanation: "Medellín transformou favelas com teleféricos, bibliotecas e parques, reduzindo homicídios em 66% entre 2002-2015.", difficulty: "intermediate", source: "Cerdá, M. et al. (2012). American Journal of Epidemiology." },
+  { id: "q2-4a", moduleId: "m2-4", question: "O que Stutzer & Frey (2008) chamaram de 'paradoxo do deslocamento'?", options: ["Quem se desloca mais é mais feliz", "Quem gasta mais tempo no trajeto relata menor satisfação de vida, sem compensação suficiente em salário ou moradia", "O tempo de deslocamento não afeta o bem-estar", "Só o deslocamento de carro afeta o bem-estar"], correct: 1, explanation: "Com dados do painel socioeconômico alemão, os autores mostraram que deslocamentos longos reduzem a satisfação de vida e que essa perda não é compensada por outras vantagens.", difficulty: "intermediate", source: "Stutzer, A. & Frey, B.S. (2008). Stress that Doesn't Pay: The Commuting Paradox. Scandinavian Journal of Economics, 110(2), 339–366." },
+  { id: "q2-4b", moduleId: "m2-4", question: "Qual é a tese central de Charles Montgomery em Happy City (2013)?", options: ["A felicidade urbana depende só da renda dos moradores", "O desenho urbano influencia o bem-estar: deslocamentos, convivência e acesso à natureza podem ser projetados", "Cidades maiores são sempre mais felizes", "Subúrbios dependentes do carro maximizam o bem-estar"], correct: 1, explanation: "Montgomery reúne pesquisas de psicologia e economia da felicidade para defender que decisões de urbanismo moldam o bem-estar cotidiano.", difficulty: "intermediate", source: "Montgomery, C. (2013). Happy City. Farrar, Straus and Giroux." },
+  { id: "q2-4c", moduleId: "m2-4", question: "Na meta-análise de Gascon et al. (2016), mais verde residencial associou-se a mortalidade por todas as causas cerca de quanto menor?", options: ["2%", "8%", "25%", "40%"], correct: 1, explanation: "O risco relativo combinado foi de cerca de 0,92, ou seja, aproximadamente 8% menor. Os estudos são observacionais.", difficulty: "advanced", source: "Gascon, M. et al. (2016). Residential green spaces and mortality: a systematic review. Environment International, 86, 60–67." },
+  { id: "q2-4d", moduleId: "m2-4", question: "Em Medellín, quanto maior foi a queda de homicídios nos bairros com teleférico (Metrocable) em relação a bairros de comparação?", options: ["33%", "50%", "66%", "80%"], correct: 2, explanation: "Cerdá et al. (2012) compararam bairros que receberam o Metrocable com bairros semelhantes: a queda de homicídios foi 66% maior nos bairros da intervenção.", difficulty: "intermediate", source: "Cerdá, M. et al. (2012). Reducing violence by transforming neighborhoods: a natural experiment in Medellín, Colombia. American Journal of Epidemiology, 175(10), 1045–1053." },
 
   { id: "q2-5a", moduleId: "m2-5", question: "Segundo Hickman et al. (2021), qual porcentagem de jovens consideram o futuro 'assustador' devido ao clima?", options: ["45%", "60%", "75%", "85%"], correct: 2, explanation: "Estudo em 10 países com jovens de 16-25 anos: 75% reportaram que o futuro é 'assustador' pela crise climática.", difficulty: "basic", source: "Hickman, C. et al. (2021). The Lancet Planetary Health." },
-  { id: "q2-5b", moduleId: "m2-5", question: "Burke et al. (2018) demonstraram que cada 1°C acima da média aumenta suicídio em:", options: ["0.3%", "0.5%", "0.7%", "1.0%"], correct: 2, explanation: "Análise de dados de EUA e México: cada 1°C acima da média mensal aumenta taxa de suicídio em 0.7%.", difficulty: "advanced", source: "Burke, M. et al. (2018). Nature Climate Change." },
+  { id: "q2-5b", moduleId: "m2-5", question: "Burke et al. (2018) demonstraram que cada 1°C acima da média aumenta suicídio em:", options: ["0.3%", "0.5%", "0.7%", "1.0%"], correct: 2, explanation: "Análise de dados de EUA e México: cada 1°C a mais na temperatura média mensal elevou a taxa de suicídio em 0,7% nos EUA (e 2,1% no México).", difficulty: "advanced", source: "Burke, M. et al. (2018). Nature Climate Change." },
   { id: "q2-5c", moduleId: "m2-5", question: "O Banco Mundial estima quantos migrantes climáticos internos até 2050?", options: ["50 milhões", "100 milhões", "216 milhões", "500 milhões"], correct: 2, explanation: "O relatório Groundswell (2021) projeta até 216 milhões de migrantes climáticos internos até 2050 em 6 regiões.", difficulty: "intermediate", source: "World Bank (2021). Groundswell Part 2." },
   { id: "q2-5d", moduleId: "m2-5", question: "Segundo Maria Ojala (2012), qual estratégia de enfrentamento climático associa-se simultaneamente a maior bem-estar subjetivo e engajamento ambiental em jovens?", options: ["Negação completa do problema", "Meaning-focused coping (enfrentamento focado em significado e esperança construtiva)", "Consumo contínuo de notícias catastróficas sem ação", "Isolamento social"], correct: 1, explanation: "Ojala (2012) identificou que o enfrentamento focado em significado (meaning-focused coping) associa-se a esperança construtiva, maior afeto positivo e engajamento pró-ambiental sustentado.", difficulty: "intermediate", source: "Ojala, M. (2012). Global Environmental Change / Environmental Education Research." },
 ];
@@ -149,23 +149,23 @@ export const axis2Quiz: QuizQuestion[] = [
 // ===== FLASHCARDS =====
 export const axis2Flashcards: Flashcard[] = [
   { moduleId: "m2-1", front: "ODS (Objetivos de Desenvolvimento Sustentável)", back: "17 objetivos globais da ONU (Agenda 2030, 2015) para erradicar pobreza, proteger o planeta e garantir prosperidade para todos até 2030." },
-  { moduleId: "m2-1", front: "Correlação ODS-Felicidade", back: "Os 20 países mais felizes do mundo estão entre os 30 melhores no Índice de Desenvolvimento Sustentável (WHR 2024)." },
-  { moduleId: "m2-1", front: "ODS 3 — Saúde e Bem-estar", back: "Países com maior bem-estar subjetivo têm expectativa de vida 7-10 anos maior (Steptoe, 2019)." },
+  { moduleId: "m2-1", front: "Correlação ODS-Felicidade", back: "De Neve & Sachs (2020): desempenho nos ODS associa-se a mais bem-estar médio, mas os ODS de consumo (12) e clima (13) tendem a andar na direção contrária." },
+  { moduleId: "m2-1", front: "ODS 3 — Saúde e Bem-estar", back: "Bem-estar subjetivo associa-se a menor mortalidade em coortes de longo prazo (Steptoe, 2019). A relação é observacional." },
   { moduleId: "m2-1", front: "Jeffrey Sachs", back: "Economista da Columbia University, co-editor do World Happiness Report, defende que felicidade e sustentabilidade são inseparáveis." },
   { moduleId: "m2-2", front: "Biofilia", back: "Hipótese de E.O. Wilson (1984): humanos têm tendência inata de buscar conexão com a natureza e outros seres vivos." },
   { moduleId: "m2-2", front: "Regra dos 120 minutos", back: "White et al. (2019): 120 minutos/semana na natureza é o limiar para benefícios significativos em saúde e bem-estar." },
   { moduleId: "m2-2", front: "Shinrin-yoku (Nota PAA)", back: "Banho de floresta japonês: estudos exploratórios pequenos (Li, 2010) sugerem elevação de células NK e relaxamento; evidência robusta de saúde vem de White et al. (2019, n=19.806) e Twohig-Bennett & Jones (2018, 143 estudos)." },
-  { moduleId: "m2-2", front: "Prescrição Verde", back: "Programas como o neozelandês 'Green Prescription' prescrevem atividade na natureza, reduzindo custos de saúde." },
+  { moduleId: "m2-2", front: "Prescrição Verde", back: "Programas como o neozelandês 'Green Prescription' encaminham pacientes da atenção primária para atividade física acompanhada." },
   { moduleId: "m2-3", front: "Felicidade Nacional Bruta (FNB)", back: "Índice criado pelo Butão em 1972 com 9 domínios, substituindo o PIB como medida de progresso nacional." },
   { moduleId: "m2-3", front: "Paradoxo de Easterlin", back: "Richard Easterlin (1974): após certo limiar, crescimento econômico não gera mais felicidade — o PIB não é medida suficiente." },
   { moduleId: "m2-3", front: "Better Life Index (OCDE)", back: "Índice com 11 dimensões para comparar bem-estar entre 40 países: habitação, renda, emprego, saúde, educação, etc." },
   { moduleId: "m2-3", front: "Renda e Felicidade (Atualização 2023)", back: "Killingsworth, Kahneman & Mellers (2023, PNAS) atualizaram o antigo limiar de US$ 75k: a felicidade emocional continua subindo com a renda (em log) para ~80% das pessoas, estabilizando-se apenas no grupo menos feliz." },
   { moduleId: "m2-4", front: "Happy City", back: "Charles Montgomery (2013): design urbano é determinante silencioso da felicidade — cidades podem ser projetadas para bem-estar." },
-  { moduleId: "m2-4", front: "Paradoxo do Commuting", back: "Cada 10 minutos extras no trânsito diário reduz satisfação de vida equivalente a -19% na renda (Montgomery)." },
-  { moduleId: "m2-4", front: "Efeito Copenhague", back: "25% do orçamento em ciclovias → 96% dos residentes reportam alta satisfação de vida." },
-  { moduleId: "m2-4", front: "Urbanismo Social de Medellín", back: "Teleféricos, bibliotecas e parques em favelas reduziram homicídios em 66% (2002-2015)." },
+  { moduleId: "m2-4", front: "Paradoxo do Commuting", back: "Stutzer & Frey (2008): deslocamentos longos reduzem a satisfação de vida, e a perda não é compensada por salário ou moradia melhores." },
+  { moduleId: "m2-4", front: "Efeito Copenhague", back: "Copenhague tornou a bicicleta meio de transporte cotidiano com investimento contínuo em ciclovias e acompanhamento público dos resultados." },
+  { moduleId: "m2-4", front: "Urbanismo Social de Medellín", back: "Nos bairros com teleférico, a queda de homicídios foi 66% maior que em bairros de comparação (Cerdá et al., 2012)." },
   { moduleId: "m2-5", front: "Eco-ansiedade", back: "Resposta psicológica à crise climática: 75% dos jovens (16-25) em 10 países consideram o futuro 'assustador' (Hickman et al., 2021)." },
-  { moduleId: "m2-5", front: "Calor e Violência", back: "Burke et al. (2018): cada 1°C acima da média aumenta conflitos interpessoais em 2.4% e suicídio em 0.7%." },
+  { moduleId: "m2-5", front: "Calor e Violência", back: "Burke et al. (2018): +1°C na média mensal, +0,7% na taxa de suicídio nos EUA. Hsiang, Burke & Miguel (2013): cerca de +4% de violência interpessoal por desvio-padrão de calor." },
   { moduleId: "m2-5", front: "Meaning-Focused Coping", back: "Ojala (2012): transformar preocupação climática em ação significativa e esperança construtiva associa-se a maior bem-estar subjetivo." },
   { moduleId: "m2-5", front: "Migrantes Climáticos", back: "Banco Mundial (2021): até 216 milhões de migrantes climáticos internos projetados para 2050." },
 ];
@@ -178,8 +178,8 @@ export const axis2Scenarios: Scenario[] = [
     { text: "Focar apenas em saúde pública (ODS 3)", outcome: "Saúde é fundamental (V — Vitalidade), mas insuficiente isoladamente. Bem-estar requer também educação, emprego, segurança e conexão comunitária.", score: "P:5 E:4 R:3 M:4 A:4 V:9", perma: "Forte em V (Vitalidade) mas negligencia R e M" },
   ]},
   { id: "s2-2", moduleId: "m2-2", title: "Escola sem Natureza", context: "Uma escola urbana não tem áreas verdes. Os professores reportam aumento de ansiedade e dificuldade de concentração nos alunos. Como secretário de educação, que ação você prioriza?", options: [
-    { text: "Criar um jardim escolar com participação dos alunos", outcome: "Perfeito! Combina biofilia (Wilson), aprendizado experiencial e senso de agência. Estudos mostram que jardins escolares melhoram atenção em 20% e reduzem comportamentos disruptivos.", score: "P:9 E:8 R:8 M:7 A:7 V:8", perma: "Ativa E (Engajamento), R (Comunidade) e V (Vitalidade)" },
-    { text: "Instalar mais câmeras de segurança para monitoramento", outcome: "Vigilância pode aumentar segurança percebida, mas não resolve a causa raiz. Bratman et al. (2019) mostram que a falta de natureza está diretamente ligada a problemas cognitivos.", score: "P:2 E:1 R:1 M:2 A:3 V:1", perma: "Não ativa nenhuma dimensão PERMA+V significativamente" },
+    { text: "Criar um jardim escolar com participação dos alunos", outcome: "Perfeito! Combina biofilia (Wilson), aprendizado experiencial e senso de agência. O contato com a natureza associa-se a melhor atenção e menos estresse (Bratman et al., 2019).", score: "P:9 E:8 R:8 M:7 A:7 V:8", perma: "Ativa E (Engajamento), R (Comunidade) e V (Vitalidade)" },
+    { text: "Instalar mais câmeras de segurança para monitoramento", outcome: "Vigilância pode aumentar segurança percebida, mas não resolve a causa raiz. Bratman et al. (2019) reúnem evidências de que o contato com a natureza associa-se a melhor funcionamento cognitivo e saúde mental.", score: "P:2 E:1 R:1 M:2 A:3 V:1", perma: "Não ativa nenhuma dimensão PERMA+V significativamente" },
     { text: "Aumentar a carga horária de educação física indoor", outcome: "Exercício ajuda (V), mas sem contato com áreas verdes perde-se o efeito restaurador da biofilia e da atenção descrita por Bratman et al. (2019) e White et al. (2019).", score: "P:5 E:5 R:3 M:3 A:5 V:7", perma: "Bom em V e E, mas perde efeito da biofilia" },
   ]},
   { id: "s2-3", moduleId: "m2-3", title: "Medindo Progresso Nacional", context: "Você assessora o governo federal na criação de um índice nacional de bem-estar. O Ministro da Economia insiste em usar apenas o PIB per capita.", options: [
@@ -188,7 +188,7 @@ export const axis2Scenarios: Scenario[] = [
     { text: "Usar o Índice de Desenvolvimento Humano (IDH) existente", outcome: "O IDH é melhor que o PIB isolado, mas ainda limitado a 3 dimensões (saúde, educação, renda). Não captura bem-estar subjetivo, confiança social ou sustentabilidade ambiental.", score: "P:5 E:4 R:4 M:5 A:5 V:5", perma: "Razoável mas incompleto — falta R e dimensão subjetiva" },
   ]},
   { id: "s2-4", moduleId: "m2-4", title: "Redesenho Urbano", context: "Uma cidade média quer reduzir o tempo médio de deslocamento (atualmente 75 min/dia) e aumentar satisfação dos moradores. Qual estratégia você recomenda?", options: [
-    { text: "Construir mais vias expressas para carros", outcome: "Paradoxo de Braess: mais vias geram mais tráfego (demanda induzida). Montgomery demonstra que cidades focadas em carros têm moradores 25% menos felizes.", score: "P:2 E:2 R:1 M:2 A:3 V:2", perma: "Piora R (Isolamento) e V (Sedentarismo)" },
+    { text: "Construir mais vias expressas para carros", outcome: "Paradoxo de Braess: mais vias geram mais tráfego (demanda induzida). Montgomery (2013) argumenta que cidades organizadas em torno do carro alongam deslocamentos e isolam; Stutzer & Frey (2008) mostram o custo do trajeto longo para a satisfação de vida.", score: "P:2 E:2 R:1 M:2 A:3 V:2", perma: "Piora R (Isolamento) e V (Sedentarismo)" },
     { text: "Investir em transporte público + ciclovias + uso misto do solo (residências + comércio + trabalho)", outcome: "Combinação ideal! Reduz deslocamento, aumenta atividade física, e cria 'espaços de encontro casual' que fortalecem capital social. Modelo Copenhague.", score: "P:9 E:7 R:9 M:7 A:7 V:9", perma: "Maximiza R (Encontros) e V (Mobilidade ativa)" },
     { text: "Implantar trabalho remoto obrigatório para todos", outcome: "Home office reduz deslocamento mas pode aumentar isolamento social (R). Equilíbrio é necessário: modelo híbrido com espaços de coworking de bairro seria mais eficaz.", score: "P:5 E:5 R:3 M:4 A:5 V:4", perma: "Beneficia P mas prejudica R significativamente" },
   ]},
@@ -205,10 +205,10 @@ export const axis2Debates: Debate[] = [
     { side: "Pró-PIB", argument: "O PIB é objetivo, mensurável e comparável globalmente. Crescimento econômico gera empregos, infraestrutura e reduz pobreza absoluta. Métricas subjetivas como 'felicidade' são culturalmente enviesadas." },
     { side: "Pró-FNB", argument: "O PIB ignora desigualdade, degradação ambiental e saúde mental. O Butão, com PIB modesto, tem indicadores de bem-estar superiores a países muito mais ricos. Nova Zelândia já implementou 'wellbeing budget'." },
   ], synthesis: "A evidência sugere complementaridade: PIB mede capacidade econômica, mas bem-estar requer métricas multidimensionais. O ideal é um 'dashboard' que integre PIB, saúde, educação, confiança social e sustentabilidade ambiental — como propõe o Relatório Stiglitz-Sen-Fitoussi (2009)." },
-  { id: "d2-2", moduleId: "m2-2", topic: "Natureza como luxo ou direito? O acesso desigual a áreas verdes", context: "Áreas verdes são concentradas em bairros de alta renda. Populações vulneráveis têm até 5x menos acesso a espaços naturais.", positions: [
+  { id: "d2-2", moduleId: "m2-2", topic: "Natureza como luxo ou direito? O acesso desigual a áreas verdes", context: "Áreas verdes são concentradas em bairros de alta renda. Populações vulneráveis costumam ter menos acesso a espaços naturais de qualidade.", positions: [
     { side: "Mercado decide", argument: "Áreas verdes valorizam imóveis e atraem investimento privado. O mercado é o melhor mecanismo para criar espaços verdes onde há demanda. Intervenção governamental cria ineficiências." },
     { side: "Justiça ambiental", argument: "ODS 11 estabelece que todos devem ter acesso a espaços verdes. 'Desertos verdes' em periferias são forma de desigualdade ambiental que perpetua ciclos de vulnerabilidade em saúde mental." },
-  ], synthesis: "Mitchell & Popham (2008) demonstraram que áreas verdes acessíveis reduzem a desigualdade em saúde em até 40%. O acesso equitativo à natureza é simultaneamente uma questão de justiça social e de saúde pública — não pode depender apenas do mercado." },
+  ], synthesis: "Mitchell & Popham (2008, The Lancet) mostraram que a desigualdade de mortalidade por renda era menor nas áreas mais verdes da Inglaterra do que nas menos verdes. O acesso equitativo à natureza é simultaneamente uma questão de justiça social e de saúde pública — não pode depender apenas do mercado." },
   { id: "d2-3", moduleId: "m2-3", topic: "Decrescimento vs. Crescimento Verde: Qual caminho para a sustentabilidade?",  context: "O debate entre defensores do decrescimento econômico e do crescimento verde reflete visões opostas sobre como alcançar sustentabilidade.", positions: [
     { side: "Decrescimento", argument: "Jason Hickel argumenta que crescimento infinito em planeta finito é impossível. Países ricos devem reduzir consumo para que os recursos sejam redistribuídos globalmente. Costa Rica prova que alto bem-estar é possível com baixo PIB." },
     { side: "Crescimento Verde", argument: "Inovação tecnológica pode desacoplar crescimento econômico de impacto ambiental. Energia renovável, economia circular e eficiência permitem crescer sem destruir. Decrescimento é politicamente inviável." },
@@ -216,10 +216,10 @@ export const axis2Debates: Debate[] = [
   { id: "d2-4", moduleId: "m2-4", topic: "Cidades densas vs. subúrbios verdes: Onde as pessoas são mais felizes?", context: "O debate urbanístico contrapõe a vitalidade de centros densos à tranquilidade dos subúrbios.", positions: [
     { side: "Cidades densas", argument: "Densidade gera diversidade, encontros casuais, acesso a cultura e serviços. Jane Jacobs demonstrou que bairros com usos mistos e ruas vivas são mais seguros e vibrantes." },
     { side: "Subúrbios verdes", argument: "Subúrbios oferecem mais espaço, contato com natureza, silêncio e sensação de segurança. Para famílias com crianças, quintais e ruas tranquilas são prioritários." },
-  ], synthesis: "Sturm & Cohen (2004) mostram que subúrbios espalhados correlacionam com +33% depressão, pelo isolamento e dependência do carro. A solução ideal é 'densidade com natureza': bairros compactos com abundância de parques e espaços comunitários (modelo Barcelona: 'superblocks')." },
-  { id: "d2-5", moduleId: "m2-5", topic: "Responsabilidade climática: Indivíduo vs. Sistema", context: "Empresas de combustíveis fósseis são responsáveis por 71% das emissões globais. Ainda assim, campanhas focam na 'pegada de carbono individual'.", positions: [
+  ], synthesis: "Sturm & Cohen (2004) associaram o espraiamento urbano a mais doenças crônicas, ligadas à dependência do carro. A solução ideal é 'densidade com natureza': bairros compactos com abundância de parques e espaços comunitários (modelo Barcelona: 'superblocks')." },
+  { id: "d2-5", moduleId: "m2-5", topic: "Responsabilidade climática: Indivíduo vs. Sistema", context: "O Carbon Majors Report (CDP, 2017) atribuiu a 100 produtores de combustíveis fósseis 71% das emissões industriais de gases de efeito estufa desde 1988. Ainda assim, campanhas focam na 'pegada de carbono individual'.", positions: [
     { side: "Ação individual", argument: "Mudanças comportamentais individuais (dieta, transporte, consumo) geram demanda por produtos sustentáveis, pressionam empresas e criam normas sociais. Cada ação conta e inspira outros." },
-    { side: "Mudança sistêmica", argument: "O conceito de 'pegada de carbono individual' foi criado pela BP para desviar responsabilidade. Sem regulação de empresas poluidoras e mudanças em infraestrutura, ações individuais são insuficientes." },
+    { side: "Mudança sistêmica", argument: "O conceito de 'pegada de carbono individual' foi popularizado por uma campanha publicitária da BP nos anos 2000, o que críticos leem como desvio de responsabilidade. Sem regulação de empresas poluidoras e mudanças em infraestrutura, ações individuais são insuficientes." },
   ], synthesis: "A ciência sugere complementaridade: o enfrentamento focado em significado (Ojala, 2012) sustenta esperança construtiva e bem-estar individual, mas mudanças sistêmicas (regulação, investimento público, transição energética) são necessárias para escala. O PERMA+V integra ambos: ação individual ativa M (Significado) e A (Agência), enquanto ação coletiva fortalece R (Comunidade)." },
 ];
 
@@ -234,8 +234,8 @@ export const axis2Poems: Poem[] = [
 
 // ===== VÍDEOS =====
 export const axis2Videos: Video[] = [
-  { moduleId: "m2-1", title: "Why the world's happiest countries also rank high on sustainability", speaker: "Jeffrey Sachs", platform: "TED", duration: "18 min", url: "https://www.ted.com/talks/jeffrey_sachs_the_price_of_civilization", topic: "Correlação felicidade-sustentabilidade", relevance: "Sachs demonstra com dados do WHR que felicidade e sustentabilidade se reforçam mutuamente" },
-  { moduleId: "m2-2", title: "The Nature Fix: Why Nature Makes Us Happier", speaker: "Florence Williams", platform: "TEDx", duration: "15 min", url: "https://www.youtube.com/watch?v=QlB0r5RGcJo", topic: "Biofilia e saúde mental", relevance: "Williams apresenta evidências de como 120 min/semana na natureza transformam o cérebro" },
+  { moduleId: "m2-1", title: "Creating a happier world", speaker: "Jeffrey Sachs", platform: "Action for Happiness", duration: "palestra (2017)", url: "https://www.actionforhappiness.org/talk/Creating-a-happier-world-Jeffrey-Sachs", topic: "Felicidade e desenvolvimento sustentável", relevance: "Sachs, co-editor do World Happiness Report, discute felicidade, desenvolvimento sustentável e políticas públicas" },
+  { moduleId: "m2-2", title: "Making Spaces of Awe and Restoration", speaker: "Florence Williams", platform: "TEDxNavesink", duration: "palestra TEDx", url: "https://www.youtube.com/watch?v=bmmnEJ4rtCI", topic: "Biofilia e saúde mental", relevance: "Williams, autora de The Nature Fix (2017), discute evidências sobre natureza, atenção e restauração" },
   { moduleId: "m2-3", title: "What the Social Progress Index can reveal about your country", speaker: "Michael Green", platform: "TED", duration: "15 min", url: "https://www.ted.com/talks/michael_green_what_the_social_progress_index_can_reveal_about_your_country", topic: "Métricas além do PIB", relevance: "Green apresenta o Social Progress Index como alternativa ao PIB para medir progresso real" },
   { moduleId: "m2-4", title: "4 ways to make a city more walkable", speaker: "Jeff Speck", platform: "TED", duration: "17 min", url: "https://www.ted.com/talks/jeff_speck_4_ways_to_make_a_city_more_walkable", topic: "Urbanismo e bem-estar", relevance: "Speck demonstra como cidades caminháveis promovem saúde, economia e felicidade" },
   { moduleId: "m2-5", title: "The inside story of the Paris climate agreement", speaker: "Christiana Figueres", platform: "TED", duration: "15 min", url: "https://www.ted.com/talks/christiana_figueres_the_inside_story_of_the_paris_climate_agreement", topic: "Ação climática e esperança", relevance: "Figueres mostra como ação coletiva transforma desespero em agência e significado" },
@@ -243,14 +243,14 @@ export const axis2Videos: Video[] = [
 
 // ===== EVIDÊNCIAS =====
 export const axis2Evidences: Evidence[] = [
-  { moduleId: "m2-1", title: "Top 20 países felizes são top 30 em sustentabilidade", stat: "Top 20→30", source: "World Happiness Report (2024)", institution: "Oxford Wellbeing Research Centre", detail: "Os 20 países mais felizes estão consistentemente entre os 30 melhores no Índice de Desenvolvimento Sustentável.", category: "Sustentabilidade" },
+  { moduleId: "m2-1", title: "ODS e bem-estar: sinergias e tensões", stat: "ODS 12 e 13 em tensão", source: "De Neve & Sachs (2020)", institution: "Oxford / Columbia (Scientific Reports)", detail: "Desempenho nos ODS associa-se positivamente ao bem-estar médio dos países; os ODS de consumo responsável e clima tendem a se correlacionar negativamente com a felicidade atual.", category: "Sustentabilidade" },
   { moduleId: "m2-1", title: "6 Fatores Estruturais & Desigualdade de Felicidade", stat: "~75% variância", source: "Helliwell et al. (WHR 2016–2026)", institution: "Oxford / UBC", detail: "Os 6 fatores do WHR explicam ~75% da variação de bem-estar entre nações, e menor desigualdade na distribuição de felicidade associa-se a médias nacionais mais elevadas (Goff, Helliwell & Mayraz, 2018).", category: "Economia" },
   { moduleId: "m2-2", title: "Regra dos 120 minutos na natureza", stat: "120 min/sem", source: "White et al. (2019)", institution: "University of Exeter (Scientific Reports)", detail: "Estudo com 19.806 participantes: 120 minutos/semana na natureza é o limiar associado a melhor saúde e bem-estar.", category: "Natureza" },
   { moduleId: "m2-2", title: "Áreas Verdes, Saúde & Cortisol (Síntese N1/N2)", stat: "143 estudos · 20–30 min", source: "Twohig-Bennett & Jones (2018) · Hunter et al. (2019) · Bratman et al. (2019)", institution: "UEA / Michigan / Stanford", detail: "Meta-análise de 143 estudos (Twohig-Bennett & Jones, 2018) associa áreas verdes a menor cortisol e risco cardiovascular; Hunter et al. (2019) observaram maior taxa de queda do cortisol salivar em 20–30 min na natureza.", category: "Neurociência" },
   { moduleId: "m2-3", title: "Renda e Bem-Estar Emocional (Atualização PAA)", stat: "Reconciliação 2023", source: "Killingsworth, Kahneman & Mellers (2023)", institution: "UPenn / Princeton (PNAS)", detail: "Colaboração adversarial atualiza Kahneman & Deaton (2010): o bem-estar emocional continua subindo com a renda (em escala logarítmica) para ~80% das pessoas, com platô principalmente no grupo menos feliz.", category: "Economia" },
   { moduleId: "m2-3", title: "Economia circular: benefícios para Europa", stat: "€1.8 tri", source: "Ellen MacArthur Foundation", institution: "Ellen MacArthur Foundation", detail: "Transição para economia circular pode gerar €1.8 trilhão em benefícios até 2030.", category: "Economia" },
-  { moduleId: "m2-4", title: "Áreas verdes reduzem mortalidade", stat: "-12%", source: "Gascon et al. (2016)", institution: "ISGlobal Barcelona", detail: "Residir perto de áreas verdes reduz mortalidade por todas as causas em 12%.", category: "Saúde" },
-  { moduleId: "m2-4", title: "Deslocamento e felicidade", stat: "-19%/10min", source: "Montgomery (2013)", institution: "Charles Montgomery Research", detail: "Cada 10 minutos extras no trânsito reduz satisfação equivalente a -19% na renda.", category: "Urbanismo" },
+  { moduleId: "m2-4", title: "Áreas verdes reduzem mortalidade", stat: "≈ -8% (RR 0,92)", source: "Gascon et al. (2016)", institution: "ISGlobal Barcelona", detail: "Meta-análise de estudos observacionais: mais verde residencial associou-se a mortalidade por todas as causas cerca de 8% menor.", category: "Saúde" },
+  { moduleId: "m2-4", title: "O paradoxo do deslocamento", stat: "Perda não compensada", source: "Stutzer & Frey (2008)", institution: "Universidade de Zurique (Scandinavian Journal of Economics)", detail: "Quem gasta mais tempo no trajeto relata menor satisfação de vida, e a perda não é compensada por salário ou moradia melhores.", category: "Urbanismo" },
   { moduleId: "m2-5", title: "Eco-ansiedade em jovens", stat: "75%", source: "Hickman et al. (2021)", institution: "University of Bath", detail: "75% dos jovens (16-25) em 10 países consideram o futuro 'assustador' pela crise climática.", category: "Saúde Mental" },
   { moduleId: "m2-5", title: "Migrantes climáticos projetados", stat: "216M", source: "World Bank (2021)", institution: "World Bank Group", detail: "Groundswell Part 2 projeta até 216 milhões de migrantes climáticos internos até 2050.", category: "Clima" },
 ];

@@ -186,7 +186,7 @@ export const WELLBEING_REEL_SCENES: readonly WellbeingReelScene[] = [
     motionOverlay: {
       eyebrow: "Proposta de Valor & Impacto Auditável",
       bigStat: "110.000+",
-      statCaption: "pessoas pesquisadas · 4x menor burnout · +300% inovação",
+      statCaption: "pessoas pesquisadas · -78% absenteísmo · +23% lucratividade (Gallup, Q12 2024)",
       chips: ["Mensurar → Educar", "Transformar → Evoluir"],
     },
     cameraMotion: {

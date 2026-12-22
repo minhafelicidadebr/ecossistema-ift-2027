@@ -103,8 +103,8 @@ export const FREQUENCY_SHIFT_CARDS: readonly FrequencyShiftCardItem[] = [
     crisisContext:
       "Maior volume da década no INSS, elevando custos de absenteísmo, impacto no FAP e exposição regulatória à Portaria MTE nº 1.419/2024.",
     crisisSource: "MPS / INSS Brasil (2024) · NR-1 GRO/PGR",
-    benefitStat: "+21%",
-    benefitUnit: "em produtividade e lucratividade sustentável",
+    benefitStat: "+23%",
+    benefitUnit: "de lucratividade em equipes muito engajadas",
     benefitHeadline: "Culturas de bem-estar derrubam o absenteísmo e retêm talentos",
     benefitDescription:
       "Organizações que integram ciência da felicidade e gestão preventiva de riscos psicossociais reduzem afastamentos e fortalecem engajamento real.",
@@ -121,13 +121,13 @@ export const FREQUENCY_SHIFT_CARDS: readonly FrequencyShiftCardItem[] = [
       },
       {
         label: "Absenteísmo",
-        value: "-37%",
-        note: "Com até -51% de rotatividade voluntária",
+        value: "-78%",
+        note: "Com até -51% de rotatividade (Gallup, Q12 2024)",
       },
     ],
     scientificQuote:
-      "Equipes com alto engajamento e bem-estar registram +21% de produtividade, -37% de absenteísmo e -51% de rotatividade.",
-    scientificSource: "Gallup Q12 Meta-Analysis · Psicologia Positiva nas Organizações",
+      "Equipes no quartil superior de engajamento registram, em média, +23% de lucratividade, +18% de produtividade em vendas, -78% de absenteísmo e -21% a -51% de rotatividade em relação ao quartil inferior.",
+    scientificSource: "Gallup, meta-análise Q12 (11ª ed., 2024)",
     ctaLabel: "Ver soluções NR-1 e Bem-Estar para Empresas",
   },
   {
@@ -163,9 +163,9 @@ export const FREQUENCY_SHIFT_CARDS: readonly FrequencyShiftCardItem[] = [
         note: "Zona de excelência em culturas saudáveis",
       },
       {
-        label: "Criatividade",
-        value: "3x",
-        note: "E +31% de produtividade em estado positivo",
+        label: "Produtividade em campo",
+        value: "+13%",
+        note: "Semanas mais felizes, mais vendas (Bellet, De Neve & Ward, 2024)",
       },
     ],
     scientificQuote:
